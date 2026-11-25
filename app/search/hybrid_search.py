@@ -24,7 +24,7 @@ from weaviate.classes.query import MetadataQuery, Filter
 
 from app.core.weaviate_client import get_weaviate_client, WEAVIATE_INDEX_NAME
 from app.ingestion.embedder import embed_texts
-from app.search.vector_search import vector_search
+from app.search.vector_search import vector_search, VectorSearchError
 from app.search.bm25_search import bm25_search
 from app.search.reranker import rerank_candidates
 
@@ -79,7 +79,9 @@ def hybrid_search(
     financial_year: Optional[str] = None,
     category: Optional[str] = None,
     use_reranker: bool = True,
-    client: Optional[weaviate.WeaviateClient] = None
+    force_reranker: bool = False,
+    client: Optional[weaviate.WeaviateClient] = None,
+    raise_on_error: bool = False
 ) -> List[Dict[str, Any]]:
     """
     Executes full hybrid search pipeline:
@@ -95,7 +97,9 @@ def hybrid_search(
         financial_year: Optional filter for financial year
         category: Optional filter for category
         use_reranker: Whether to apply Cross-Encoder reranking
+        force_reranker: If True, forces Cross-Encoder evaluation even if settings.USE_LOCAL_RERANKER is False
         client: Optional existing WeaviateClient
+        raise_on_error: If True, raises VectorSearchError on backend failure instead of falling back to PostgreSQL.
 
     Returns:
         List of top-k ranked passages with complete citation provenance.
@@ -192,14 +196,16 @@ def hybrid_search(
         logger.info(f"Hybrid candidate search retrieved {len(candidates)} candidates for: '{query[:60]}...'")
 
         # 4. Cross-Encoder Reranking
-        if use_reranker and candidates:
-            final_results = rerank_candidates(query, candidates, top_k=top_k)
+        if (use_reranker or force_reranker) and candidates:
+            final_results = rerank_candidates(query, candidates, top_k=top_k, force_reranker=force_reranker)
         else:
             final_results = candidates[:top_k]
 
         return final_results
 
     except Exception as e:
+        if raise_on_error:
+            raise VectorSearchError(f"Weaviate hybrid search failed: {e}") from e
         logger.warning(f"Weaviate hybrid search unavailable ({e}). Seamlessly engaging PostgreSQL neural search fallback...")
         from app.search.postgres_search import postgres_hybrid_search
         return postgres_hybrid_search(

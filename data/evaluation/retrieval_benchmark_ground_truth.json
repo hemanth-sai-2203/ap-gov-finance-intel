@@ -1,0 +1,138 @@
+[
+  {
+    "id": "AP-RET-001",
+    "query": "What are the guidelines and government orders for issue of Comprehensive Budget Release Order (CBRO) for 2026-27?",
+    "category": "policy_and_narrative",
+    "expected_answer": "Government of Andhra Pradesh issued guidelines under G.O.MS.No. 19 dated 09-04-2026 for the release of full Budget 2026-27 and issue of Comprehensive Budget Release Order (CBRO) and budget distribution for incurring expenditure.",
+    "source_document": "2026-27_Budget_2026-27_-_Release_of_full_Budget_-_Guidelines_for_issue___of_Comprehensive___Budget_R.pdf",
+    "expected_page": 1,
+    "ground_truth_excerpt": "GOVERNMENT OF ANDHRA PRADESH ABSTRACT Budget 2026-27 – Release of full Budget – Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution for incurring expenditure – Orders – Issued. FINANCE (BUDGET-I) DEPARTMENT G.O.MS.No. 19 Dated: 09-04-2026",
+    "relevant_chunk_ids": [
+      "chunk-cbro-2026-27-p1-001"
+    ],
+    "answerability_status": "answerable",
+    "verification_status": "verified_from_source_pdf"
+  },
+  {
+    "id": "AP-RET-002",
+    "query": "How is the budget released for Centrally Sponsored Schemes under the 2026-27 CBRO guidelines?",
+    "category": "department_scheme_specific",
+    "expected_answer": "In respect of Centrally Sponsored Schemes, budget will be released, except salary Heads on certain Schemes, through a special release order following the AP Appropriation Act, 2026.",
+    "source_document": "2026-27_Budget_2026-27_-_Release_of_full_Budget_-_Guidelines_for_issue___of_Comprehensive___Budget_R.pdf",
+    "expected_page": 2,
+    "ground_truth_excerpt": "In view of the AP Appropriation Act, 2026, Government after careful consideration, hereby order to release the Budget 2026-27 to the concerned Departments / CCOs for enabling them to incur expenditure against the same, duly taking into account the following:- a. In respect of the Centrally Sponsored Schemes, budget will be released, except salary Heads on certain Schemes, through a special release order.",
+    "relevant_chunk_ids": [
+      "chunk-cbro-2026-27-p2-002"
+    ],
+    "answerability_status": "answerable",
+    "verification_status": "verified_from_source_pdf"
+  },
+  {
+    "id": "AP-RET-003",
+    "query": "How is fiscal deficit defined under the Andhra Pradesh Fiscal Responsibility and Budget Management Act 2005?",
+    "category": "policy_and_narrative",
+    "expected_answer": "Under Section 2(f) of the AP FRBM Act 2005, fiscal deficit is defined as the excess of aggregate disbursements (net of debt repayments) over revenue receipts, recovery of loans and non-debt capital receipts.",
+    "source_document": "2011_frbm-act2005-modified-2011.pdf",
+    "expected_page": 2,
+    "ground_truth_excerpt": "(f) 'fiscal deficit' is the excess of aggregate disbursements (net of debt repayments) over revenue receipts, recovery of loans and non-debt capital receipts; (g) 'fiscal indicators' are such indicators as may be prescribed.",
+    "relevant_chunk_ids": [
+      "chunk-frbm-2005-p2-001"
+    ],
+    "answerability_status": "answerable",
+    "verification_status": "verified_from_source_pdf"
+  },
+  {
+    "id": "AP-RET-004",
+    "query": "What are the core public finance management principles laid down in the AP FRBM Act?",
+    "category": "policy_and_narrative",
+    "expected_answer": "The AP FRBM Act specifies stability and predictability in fiscal policy making, responsibility in the management of public finances including integrity in budget formulation, and fairness to ensure policy decisions have due regard to financial impact.",
+    "source_document": "2011_frbm-act2005-modified-2011.pdf",
+    "expected_page": 3,
+    "ground_truth_excerpt": "the conduct of fiscal policy and the state of public finances; (b) stability and predictability in fiscal policy making process and in the way fiscal policy impacts the economy; (c) responsibility in the management of public finances, including integrity in budget formulation; (d) fairness to ensure that policy decisions of the State Government have due regard to their financial implications.",
+    "relevant_chunk_ids": [
+      "chunk-frbm-2005-p3-002"
+    ],
+    "answerability_status": "answerable",
+    "verification_status": "verified_from_source_pdf"
+  },
+  {
+    "id": "AP-RET-005",
+    "query": "What was the central share utilized for Jal Jeevan Mission in AP between 2019 and 2024-25 according to the 2026-27 Budget Speech?",
+    "category": "exact_financial_figure",
+    "expected_answer": "According to the Budget Speech, only Rs. 2,255 crore of central share was utilized out of the total project cost of Rs. 26,824 crore for Jal Jeevan Mission from 15th August 2019 to 2024-25.",
+    "source_document": "2026-27_SpeechEnglish.pdf",
+    "expected_page": 11,
+    "ground_truth_excerpt": "Since the launch of Jal Jeevan Mission from 15th August 2019 to 2024-25, the previous regime utilized only Rs.2,255 crore of central share out of the total project cost Rs. 26,824 crore. States like Chhattisgarh, Jharkhand, Gujarat, Odisha, etc. had spent more than AP even with lower allocations.",
+    "relevant_chunk_ids": [
+      "chunk-speech-2026-27-p11-001"
+    ],
+    "answerability_status": "answerable",
+    "verification_status": "verified_from_source_pdf"
+  },
+  {
+    "id": "AP-RET-006",
+    "query": "How many industrial clusters are planned across Rayalaseema and neighboring districts in the 2026-27 Budget Speech?",
+    "category": "policy_and_narrative",
+    "expected_answer": "More than 200 clusters will be established spread across 303 mandals of Ananthapuramu, Annamayya, Chittoor, Kurnool, Nandyal, Prakasam, Markapuram, Sri Satya Sai, Tirupati, and YSR Kadapa districts.",
+    "source_document": "2026-27_SpeechEnglish.pdf",
+    "expected_page": 6,
+    "ground_truth_excerpt": "connectivity to enable access to global markets. More than 200 clusters will be established spread across 303 mandals of Ananthapuramu, Annamayya, Chittoor, Kurnool, Nandyal, Prakasam, Markapuram, Sri Satya Sai, Tirupati, and YSR Kadapa districts.",
+    "relevant_chunk_ids": [
+      "chunk-speech-2026-27-p6-001"
+    ],
+    "answerability_status": "answerable",
+    "verification_status": "verified_from_source_pdf"
+  },
+  {
+    "id": "AP-RET-007",
+    "query": "What is the total budget estimate allocated for School Education in 2026-27 under Major Head 2202?",
+    "category": "exact_financial_figure",
+    "expected_answer": "The budget estimate allocated for School Education in 2026-27 is Rs. 32000.50 Crores under Major Head 2202 in Demand No. XV.",
+    "source_document": "sample_ap_budget_2026_27.pdf",
+    "expected_page": 1,
+    "ground_truth_excerpt": "GOVERNMENT OF ANDHRA PRADESH BUDGET ESTIMATES 2026-27 DEMAND NO. XV - EDUCATION DEPARTMENT General Education Allocation under Major Head 2202. The total budget estimate allocated for School Education in 2026-27 is Rs. 32000.50 Crores.",
+    "relevant_chunk_ids": [
+      "chunk-sample-edu-2026-27-p1-001"
+    ],
+    "answerability_status": "answerable",
+    "verification_status": "verified_from_source_pdf"
+  },
+  {
+    "id": "AP-RET-008",
+    "query": "guidlines for CBRO and comprehnsive budgt release in AP 2026",
+    "category": "typo_synonym_entity_resolution",
+    "expected_answer": "Guidelines for issue of Comprehensive Budget Release Order (CBRO) and budget distribution were issued under G.O.MS.No. 19 dated 09-04-2026 by Finance (Budget-I) Department.",
+    "source_document": "2026-27_Budget_2026-27_-_Release_of_full_Budget_-_Guidelines_for_issue___of_Comprehensive___Budget_R.pdf",
+    "expected_page": 1,
+    "ground_truth_excerpt": "Budget 2026-27 – Release of full Budget – Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution for incurring expenditure – Orders – Issued. FINANCE (BUDGET-I) DEPARTMENT G.O.MS.No. 19 Dated: 09-04-2026",
+    "relevant_chunk_ids": [
+      "chunk-cbro-2026-27-p1-001"
+    ],
+    "answerability_status": "answerable",
+    "verification_status": "verified_from_source_pdf"
+  },
+  {
+    "id": "AP-RET-009",
+    "query": "What is the capital outlay allocated for the Indian Navy aircraft carriers in the 2026-27 Union Budget?",
+    "category": "unanswerable_abstention",
+    "expected_answer": "This query pertains to Union Government defense expenditure. The AP Public Finance Platform covers Andhra Pradesh state finances and does not contain Central Defense allocation records.",
+    "source_document": null,
+    "expected_page": null,
+    "ground_truth_excerpt": null,
+    "relevant_chunk_ids": [],
+    "answerability_status": "unanswerable",
+    "verification_status": "verified_abstention"
+  },
+  {
+    "id": "AP-RET-010",
+    "query": "What was the external foreign sovereign debt ceiling for Andhra Pradesh in fiscal year 1995?",
+    "category": "unanswerable_abstention",
+    "expected_answer": "No official record found. External sovereign borrowing is governed by the Government of India, and state financial documents from 1995 are outside the indexed repository scope.",
+    "source_document": null,
+    "expected_page": null,
+    "ground_truth_excerpt": null,
+    "relevant_chunk_ids": [],
+    "answerability_status": "unanswerable",
+    "verification_status": "verified_abstention"
+  }
+]

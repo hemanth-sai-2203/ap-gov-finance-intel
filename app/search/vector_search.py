@@ -10,12 +10,18 @@ from app.ingestion.embedder import embed_texts
 logger = logging.getLogger(__name__)
 
 
+class VectorSearchError(RuntimeError):
+    """Raised when Weaviate vector search encounters an internal or connection failure."""
+    pass
+
+
 def vector_search(
     query: str,
     top_k: int = 10,
     financial_year: Optional[str] = None,
     category: Optional[str] = None,
-    client: Optional[weaviate.WeaviateClient] = None
+    client: Optional[weaviate.WeaviateClient] = None,
+    raise_on_error: bool = False
 ) -> List[Dict[str, Any]]:
     """
     Performs dense vector similarity search against Weaviate Cloud.
@@ -26,6 +32,7 @@ def vector_search(
         financial_year: Optional year filter (e.g. '2026-27', '2021')
         category: Optional category filter (e.g. 'budget_speech', 'finance_manual', 'guidelines_circulars')
         client: Optional existing WeaviateClient instance
+        raise_on_error: If True, raises VectorSearchError on backend failure instead of returning [].
 
     Returns:
         List of structured result dictionaries with provenance metadata.
@@ -102,6 +109,8 @@ def vector_search(
 
     except Exception as e:
         logger.error(f"Error during Weaviate vector search: {e}")
+        if raise_on_error:
+            raise VectorSearchError(f"Weaviate vector search failed: {e}") from e
         return []
     finally:
         if close_client and client:

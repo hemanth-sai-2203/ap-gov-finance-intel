@@ -18,7 +18,7 @@ from unittest.mock import patch, MagicMock
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.db.models import DocumentChunkModel, DocumentModel
-from app.search.vector_search import vector_search
+from app.search.vector_search import vector_search, VectorSearchError
 
 
 class TestVectorSearchAndSchema(unittest.TestCase):
@@ -93,7 +93,46 @@ class TestVectorSearchAndSchema(unittest.TestCase):
         results = vector_search(
             query="test error handling",
             top_k=5,
-            client=mock_client
+            client=mock_client,
+            raise_on_error=False
+        )
+
+        self.assertEqual(results, [])
+
+    @patch("app.search.vector_search.embed_texts")
+    def test_vector_search_raises_vector_search_error(self, mock_embed_texts):
+        """Verifies vector search raises VectorSearchError when raise_on_error=True."""
+        mock_embed_texts.return_value = [[0.1] * 768]
+
+        mock_client = MagicMock()
+        mock_collection = MagicMock()
+        mock_collection.query.near_vector.side_effect = RuntimeError("Weaviate connection timeout")
+        mock_client.collections.get.return_value = mock_collection
+
+        with self.assertRaises(VectorSearchError):
+            vector_search(
+                query="test error handling",
+                top_k=5,
+                client=mock_client,
+                raise_on_error=True
+            )
+
+    @patch("app.search.vector_search.embed_texts")
+    def test_vector_search_zero_results_not_an_error(self, mock_embed_texts):
+        """Verifies that an empty query result is a legitimate zero-match, not an error."""
+        mock_embed_texts.return_value = [[0.1] * 768]
+
+        mock_client = MagicMock()
+        mock_collection = MagicMock()
+        # Query completes successfully with zero matched objects
+        mock_collection.query.near_vector.return_value = MagicMock(objects=[])
+        mock_client.collections.get.return_value = mock_collection
+
+        results = vector_search(
+            query="unmatched query",
+            top_k=5,
+            client=mock_client,
+            raise_on_error=True
         )
 
         self.assertEqual(results, [])

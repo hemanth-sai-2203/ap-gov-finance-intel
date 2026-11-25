@@ -17,14 +17,14 @@ DEFAULT_RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 _reranker_instance: Optional[Any] = None
 
 
-def get_reranker(model_name: str = DEFAULT_RERANKER_MODEL) -> Optional[Any]:
+def get_reranker(model_name: str = DEFAULT_RERANKER_MODEL, force: bool = False) -> Optional[Any]:
     """
     Singleton factory for CrossEncoder reranker.
-    Loads lazily on demand only if USE_LOCAL_RERANKER is True.
+    Loads lazily on demand only if USE_LOCAL_RERANKER is True or force is True.
     Gracefully falls back to None if model download fails, disabled, or memory is tight.
     """
     global _reranker_instance
-    if not settings.USE_LOCAL_RERANKER:
+    if not settings.USE_LOCAL_RERANKER and not force:
         return None
 
     if _reranker_instance is None:
@@ -46,7 +46,8 @@ def rerank_candidates(
     query: str,
     candidates: List[Dict[str, Any]],
     top_k: int = 5,
-    content_key: str = "content"
+    content_key: str = "content",
+    force_reranker: bool = False
 ) -> List[Dict[str, Any]]:
     """
     Reranks a list of candidate chunk dictionaries against the user query.
@@ -61,7 +62,7 @@ def rerank_candidates(
         return candidates
 
     try:
-        reranker = get_reranker()
+        reranker = get_reranker(force=force_reranker)
         if reranker is None:
             return candidates[:top_k]
 

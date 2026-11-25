@@ -12,6 +12,7 @@ Coordinates:
   5. Evidence Packager (builds structured provenance bundle for Phase 3 LLM Generation)
 """
 import logging
+import time
 from typing import List, Dict, Any, Optional
 from dataclasses import dataclass, field, asdict
 
@@ -47,6 +48,7 @@ class RetrievedPassage:
     rerank_score: float
     retrieval_method: str
     source_url: Optional[str] = None
+    chunk_index: Optional[int] = None
 
 
 @dataclass
@@ -262,6 +264,7 @@ def retrieve_evidence(
                     page_number=int(r.get("page_number") or 1),
                     weaviate_id=r.get("weaviate_id", ""),
                     document_id=r.get("document_id"),
+                    chunk_index=r.get("chunk_index"),
                     rerank_score=float(r.get("rerank_score", r.get("score", 0.0))),
                     retrieval_method=r.get("retrieval_method", "hybrid"),
                     source_url=r.get("source_url")
@@ -273,6 +276,95 @@ def retrieve_evidence(
 
     finally:
         pass
+
+
+def retrieve_passages_benchmark(
+    query: str,
+    alpha: float = 0.65,
+    use_reranker: bool = False,
+    top_k: int = 5,
+    candidate_pool_size: int = 30,
+    financial_year: Optional[str] = None,
+    category: Optional[str] = None,
+    client: Optional[Any] = None,
+    raise_on_error: bool = True
+) -> Dict[str, Any]:
+    """
+    Internal retrieval-only execution path for quantitative RAG benchmarking.
+    Directly exercises Weaviate retrieval (dense, sparse, hybrid) and optional
+    Cross-Encoder reranking without invoking Gemini LLM or SQL execution.
+
+    Args:
+        query: Natural language query
+        alpha: Dense/sparse balance (0.0=BM25, 1.0=Dense, 0.65=Hybrid)
+        use_reranker: Whether Cross-Encoder reranking is enabled for this run
+        top_k: Number of final passages to return (default 5)
+        candidate_pool_size: Number of initial candidates (default 30)
+        financial_year: Optional year filter
+        category: Optional category filter
+        client: Optional WeaviateClient
+        raise_on_error: Whether to raise VectorSearchError on backend failure
+
+    Returns:
+        Dict with:
+          - 'passages': List of passage dicts containing:
+              weaviate_id, document_id, title, page_number, chunk_index, rank, score, retrieval_method
+          - 'latency_ms': float execution time in milliseconds
+          - 'alpha': float
+          - 'reranker_used': bool
+          - 'candidate_count': int
+    """
+    start_time = time.perf_counter()
+
+    raw_results = hybrid_search(
+        query=query,
+        top_k=top_k,
+        alpha=alpha,
+        candidate_pool_size=candidate_pool_size,
+        financial_year=financial_year,
+        category=category,
+        use_reranker=use_reranker,
+        force_reranker=use_reranker,
+        client=client,
+        raise_on_error=raise_on_error
+    )
+
+    elapsed_ms = (time.perf_counter() - start_time) * 1000.0
+
+    passages = []
+    for rank, r in enumerate(raw_results, 1):
+        raw_t = r.get("title") or "Official AP Government Document"
+        raw_cat = r.get("category", "uncategorized")
+        raw_fy = r.get("financial_year", "N/A")
+        clean_t = sanitize_display_title(raw_t, category=raw_cat, financial_year=raw_fy)
+        decoded_content = decode_shifted_pdf_text(r.get("content", ""))
+
+        score = float(r.get("rerank_score", r.get("score", 0.0)))
+        method = "hybrid+reranker" if (use_reranker and "rerank_score" in r) else (
+            "bm25" if alpha == 0.0 else ("dense" if alpha == 1.0 else "hybrid")
+        )
+
+        passages.append({
+            "rank": rank,
+            "weaviate_id": r.get("weaviate_id", ""),
+            "document_id": r.get("document_id"),
+            "chunk_index": r.get("chunk_index"),
+            "title": clean_t,
+            "category": raw_cat,
+            "financial_year": raw_fy,
+            "page_number": int(r.get("page_number") or 1),
+            "content": decoded_content,
+            "score": score,
+            "retrieval_method": method
+        })
+
+    return {
+        "passages": passages,
+        "latency_ms": round(elapsed_ms, 2),
+        "alpha": alpha,
+        "reranker_used": use_reranker,
+        "candidate_count": len(passages)
+    }
 
 
 if __name__ == "__main__":
