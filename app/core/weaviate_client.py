@@ -34,7 +34,7 @@ def get_weaviate_client(max_retries: int = 1, retry_delay: float = 0.5):
                 cluster_url=WEAVIATE_URL,
                 auth_credentials=Auth.api_key(WEAVIATE_API_KEY),
                 additional_config=AdditionalConfig(
-                    timeout=Timeout(init=2, query=3, insert=5)
+                    timeout=Timeout(init=10, query=15, insert=15)
                 ),
                 skip_init_checks=True
             )

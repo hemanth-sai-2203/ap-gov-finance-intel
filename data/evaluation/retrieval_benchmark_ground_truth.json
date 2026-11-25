@@ -8,7 +8,7 @@
     "expected_page": 1,
     "ground_truth_excerpt": "GOVERNMENT OF ANDHRA PRADESH ABSTRACT Budget 2026-27 – Release of full Budget – Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution for incurring expenditure – Orders – Issued. FINANCE (BUDGET-I) DEPARTMENT G.O.MS.No. 19 Dated: 09-04-2026",
     "relevant_chunk_ids": [
-      "chunk-cbro-2026-27-p1-001"
+      "69a6b07d-2e0f-4253-bd90-2de75445ab2d"
     ],
     "answerability_status": "answerable",
     "verification_status": "verified_from_source_pdf"
@@ -64,7 +64,7 @@
     "expected_page": 11,
     "ground_truth_excerpt": "Since the launch of Jal Jeevan Mission from 15th August 2019 to 2024-25, the previous regime utilized only Rs.2,255 crore of central share out of the total project cost Rs. 26,824 crore. States like Chhattisgarh, Jharkhand, Gujarat, Odisha, etc. had spent more than AP even with lower allocations.",
     "relevant_chunk_ids": [
-      "chunk-speech-2026-27-p11-001"
+      "e6558528-57bb-4210-8d9f-87d0df963691"
     ],
     "answerability_status": "answerable",
     "verification_status": "verified_from_source_pdf"
@@ -106,7 +106,7 @@
     "expected_page": 1,
     "ground_truth_excerpt": "Budget 2026-27 – Release of full Budget – Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution for incurring expenditure – Orders – Issued. FINANCE (BUDGET-I) DEPARTMENT G.O.MS.No. 19 Dated: 09-04-2026",
     "relevant_chunk_ids": [
-      "chunk-cbro-2026-27-p1-001"
+      "69a6b07d-2e0f-4253-bd90-2de75445ab2d"
     ],
     "answerability_status": "answerable",
     "verification_status": "verified_from_source_pdf"
