@@ -105,11 +105,11 @@ def hybrid_search(
         List of top-k ranked passages with complete citation provenance.
     """
     close_client = False
-    if client is None:
-        client = get_weaviate_client()
-        close_client = True
-
     try:
+        if client is None:
+            client = get_weaviate_client()
+            close_client = True
+
         collection = client.collections.get(WEAVIATE_INDEX_NAME)
 
         # 1. Generate 768-dim query vector for the dense component
