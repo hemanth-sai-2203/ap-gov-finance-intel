@@ -22,7 +22,7 @@
     "expected_page": 2,
     "ground_truth_excerpt": "In view of the AP Appropriation Act, 2026, Government after careful consideration, hereby order to release the Budget 2026-27 to the concerned Departments / CCOs for enabling them to incur expenditure against the same, duly taking into account the following:- a. In respect of the Centrally Sponsored Schemes, budget will be released, except salary Heads on certain Schemes, through a special release order.",
     "relevant_chunk_ids": [
-      "chunk-cbro-2026-27-p2-002"
+      "a097b1f2-a9ee-4a53-8a85-0f83bf427e38"
     ],
     "answerability_status": "answerable",
     "verification_status": "verified_from_source_pdf"
@@ -36,7 +36,8 @@
     "expected_page": 2,
     "ground_truth_excerpt": "(f) 'fiscal deficit' is the excess of aggregate disbursements (net of debt repayments) over revenue receipts, recovery of loans and non-debt capital receipts; (g) 'fiscal indicators' are such indicators as may be prescribed.",
     "relevant_chunk_ids": [
-      "chunk-frbm-2005-p2-001"
+      "7ee3577a-0af7-4b26-8c57-3e3db60e739b",
+      "83239f5c-9ee8-453b-872b-3d8e495c8c34"
     ],
     "answerability_status": "answerable",
     "verification_status": "verified_from_source_pdf"
@@ -50,7 +51,8 @@
     "expected_page": 3,
     "ground_truth_excerpt": "the conduct of fiscal policy and the state of public finances; (b) stability and predictability in fiscal policy making process and in the way fiscal policy impacts the economy; (c) responsibility in the management of public finances, including integrity in budget formulation; (d) fairness to ensure that policy decisions of the State Government have due regard to their financial implications.",
     "relevant_chunk_ids": [
-      "chunk-frbm-2005-p3-002"
+      "2a2f36d3-2d82-4885-bdbb-d16d861d9525",
+      "f895c3ca-632c-4753-8285-0fb0482c81e5"
     ],
     "answerability_status": "answerable",
     "verification_status": "verified_from_source_pdf"
@@ -78,7 +80,7 @@
     "expected_page": 6,
     "ground_truth_excerpt": "connectivity to enable access to global markets. More than 200 clusters will be established spread across 303 mandals of Ananthapuramu, Annamayya, Chittoor, Kurnool, Nandyal, Prakasam, Markapuram, Sri Satya Sai, Tirupati, and YSR Kadapa districts.",
     "relevant_chunk_ids": [
-      "chunk-speech-2026-27-p6-001"
+      "501c274e-8a37-4c95-ac36-c221b68a46bc"
     ],
     "answerability_status": "answerable",
     "verification_status": "verified_from_source_pdf"
@@ -92,7 +94,8 @@
     "expected_page": 1,
     "ground_truth_excerpt": "GOVERNMENT OF ANDHRA PRADESH BUDGET ESTIMATES 2026-27 DEMAND NO. XV - EDUCATION DEPARTMENT General Education Allocation under Major Head 2202. The total budget estimate allocated for School Education in 2026-27 is Rs. 32000.50 Crores.",
     "relevant_chunk_ids": [
-      "chunk-sample-edu-2026-27-p1-001"
+      "3c863be0-0139-4bdd-9361-1731eac70d2a",
+      "9c459c43-1a60-4e14-a149-086a3864a804"
     ],
     "answerability_status": "answerable",
     "verification_status": "verified_from_source_pdf"

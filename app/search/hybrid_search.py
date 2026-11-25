@@ -17,6 +17,7 @@ Pipeline:
   Top-K Highest Quality Evidence Passages with Full Provenance
 """
 import os
+import time
 import logging
 from typing import List, Dict, Any, Optional
 import weaviate
@@ -113,7 +114,9 @@ def hybrid_search(
         collection = client.collections.get(WEAVIATE_INDEX_NAME)
 
         # 1. Generate 768-dim query vector for the dense component
+        t_embed_start = time.perf_counter()
         query_vector = embed_texts([query])[0]
+        embed_latency_ms = (time.perf_counter() - t_embed_start) * 1000.0
 
         # 2. Build metadata filters if specified
         filters = []
@@ -129,6 +132,7 @@ def hybrid_search(
             combined_filter = Filter.all_of(filters)
 
         # 3. Native Weaviate Hybrid Query
+        t_weaviate_start = time.perf_counter()
         response = collection.query.hybrid(
             query=query,
             vector=query_vector,
@@ -172,6 +176,8 @@ def hybrid_search(
                 ]
             )
 
+        weaviate_latency_ms = (time.perf_counter() - t_weaviate_start) * 1000.0
+
         candidates = []
         for obj in response.objects:
             p = obj.properties
@@ -196,10 +202,21 @@ def hybrid_search(
         logger.info(f"Hybrid candidate search retrieved {len(candidates)} candidates for: '{query[:60]}...'")
 
         # 4. Cross-Encoder Reranking
+        t_rerank_start = time.perf_counter()
         if (use_reranker or force_reranker) and candidates:
             final_results = rerank_candidates(query, candidates, top_k=top_k, force_reranker=force_reranker)
+            rerank_latency_ms = (time.perf_counter() - t_rerank_start) * 1000.0
         else:
             final_results = candidates[:top_k]
+            rerank_latency_ms = 0.0
+
+        latency_breakdown = {
+            "embedding_latency_ms": round(embed_latency_ms, 2),
+            "weaviate_latency_ms": round(weaviate_latency_ms, 2),
+            "rerank_latency_ms": round(rerank_latency_ms, 2)
+        }
+        for item in final_results:
+            item["latency_breakdown"] = latency_breakdown
 
         return final_results
 

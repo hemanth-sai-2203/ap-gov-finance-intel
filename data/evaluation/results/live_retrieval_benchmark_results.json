@@ -1,0 +1,2408 @@
+{
+  "benchmark_metadata": {
+    "title": "AP Government Finance Platform \u2014 Phase 2B Live Retrieval Benchmark",
+    "timestamp": "2026-11-25T17:39:51.376813+00:00",
+    "evaluation_mode": "LIVE_WEAVIATE_CLUSTER",
+    "cluster_url": "https://phw8apc4sfujulscziscuq.c0.eu-central-1.aws.weaviate.cloud",
+    "cluster_index": "GovIntelDocument",
+    "total_objects_in_index": 65653,
+    "total_questions": 10,
+    "answerable_questions": 8,
+    "unanswerable_questions": 2,
+    "warm_up_latency_ms": 34725.87,
+    "candidate_pool_size": 30,
+    "top_k": 5
+  },
+  "aggregate_metrics": {
+    "bm25_only": {
+      "config_id": "bm25_only",
+      "config_name": "BM25 Only",
+      "alpha": 0.0,
+      "use_reranker": false,
+      "evaluated_queries": 8,
+      "hits_count": 4,
+      "miss_count": 4,
+      "error_count": 0,
+      "hit_rate_at_5": 0.5,
+      "mean_recall_at_5": 0.4375,
+      "mean_precision_at_5": 0.1,
+      "mean_mrr_at_10": 0.4375,
+      "mean_ndcg_at_10": 0.4539,
+      "mean_latency_ms": 6613.61,
+      "median_latency_ms": 6368.72,
+      "mean_embedding_latency_ms": 2245.88,
+      "mean_weaviate_latency_ms": 1981.0,
+      "mean_rerank_latency_ms": 0.0
+    },
+    "dense_only": {
+      "config_id": "dense_only",
+      "config_name": "Dense Only",
+      "alpha": 1.0,
+      "use_reranker": false,
+      "evaluated_queries": 8,
+      "hits_count": 4,
+      "miss_count": 3,
+      "error_count": 1,
+      "hit_rate_at_5": 0.5,
+      "mean_recall_at_5": 0.5714,
+      "mean_precision_at_5": 0.1143,
+      "mean_mrr_at_10": 0.369,
+      "mean_ndcg_at_10": 0.4187,
+      "mean_latency_ms": 5601.93,
+      "median_latency_ms": 5150.3,
+      "mean_embedding_latency_ms": 1664.53,
+      "mean_weaviate_latency_ms": 1645.24,
+      "mean_rerank_latency_ms": 0.0
+    },
+    "native_hybrid": {
+      "config_id": "native_hybrid",
+      "config_name": "Native Hybrid",
+      "alpha": 0.65,
+      "use_reranker": false,
+      "evaluated_queries": 8,
+      "hits_count": 5,
+      "miss_count": 3,
+      "error_count": 0,
+      "hit_rate_at_5": 0.625,
+      "mean_recall_at_5": 0.5625,
+      "mean_precision_at_5": 0.125,
+      "mean_mrr_at_10": 0.375,
+      "mean_ndcg_at_10": 0.4365,
+      "mean_latency_ms": 8316.92,
+      "median_latency_ms": 7683.71,
+      "mean_embedding_latency_ms": 2815.93,
+      "mean_weaviate_latency_ms": 1531.1,
+      "mean_rerank_latency_ms": 0.0
+    },
+    "hybrid_reranker": {
+      "config_id": "hybrid_reranker",
+      "config_name": "Hybrid + Cross-Encoder",
+      "alpha": 0.65,
+      "use_reranker": true,
+      "evaluated_queries": 8,
+      "hits_count": 5,
+      "miss_count": 3,
+      "error_count": 0,
+      "hit_rate_at_5": 0.625,
+      "mean_recall_at_5": 0.625,
+      "mean_precision_at_5": 0.125,
+      "mean_mrr_at_10": 0.625,
+      "mean_ndcg_at_10": 0.625,
+      "mean_latency_ms": 15405.91,
+      "median_latency_ms": 14537.15,
+      "mean_embedding_latency_ms": 1835.4,
+      "mean_weaviate_latency_ms": 1615.39,
+      "mean_rerank_latency_ms": 9257.8
+    }
+  },
+  "evaluation_records": [
+    {
+      "question_id": "AP-RET-001",
+      "query": "What are the guidelines and government orders for issue of Comprehensive Budget Release Order (CBRO) for 2026-27?",
+      "category": "policy_and_narrative",
+      "config_id": "bm25_only",
+      "config_name": "BM25 Only",
+      "alpha": 0.0,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 7495.75,
+      "embedding_latency_ms": 1832.23,
+      "weaviate_latency_ms": 2776.91,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": true,
+        "first_relevant_rank": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "matched_chunk_id": "69a6b07d-2e0f-4253-bd90-2de75445ab2d"
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "69a6b07d-2e0f-4253-bd90-2de75445ab2d",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 1,
+          "score": 1.0,
+          "retrieval_method": "bm25",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "uuid": "a097b1f2-a9ee-4a53-8a85-0f83bf427e38",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 2,
+          "score": 0.8107,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "b48a0904-bddc-4a29-adc8-d50e43bddaf8",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 4,
+          "score": 0.8033,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "8775d531-56b0-4164-a449-7d589b37be0a",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 1,
+          "score": 0.7079,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "402fdd13-f3a7-4c81-af46-46aecf72ce95",
+          "title": "PUBLIC SERVICES \u2013 Outsourcing of certain services in Government Departments \u2013 Comprehensive Guidelines \u2013 Orders \u2013 Issued. Dated 01-11-2008.",
+          "page_number": 1,
+          "score": 0.6318,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-002",
+      "query": "How is the budget released for Centrally Sponsored Schemes under the 2026-27 CBRO guidelines?",
+      "category": "department_scheme_specific",
+      "config_id": "bm25_only",
+      "config_name": "BM25 Only",
+      "alpha": 0.0,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 8855.32,
+      "embedding_latency_ms": 3551.25,
+      "weaviate_latency_ms": 2443.35,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": true,
+        "first_relevant_rank": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "matched_chunk_id": "a097b1f2-a9ee-4a53-8a85-0f83bf427e38"
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "a097b1f2-a9ee-4a53-8a85-0f83bf427e38",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 2,
+          "score": 1.0,
+          "retrieval_method": "bm25",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "uuid": "69a6b07d-2e0f-4253-bd90-2de75445ab2d",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 1,
+          "score": 0.9542,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "b48a0904-bddc-4a29-adc8-d50e43bddaf8",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 4,
+          "score": 0.8159,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "8775d531-56b0-4164-a449-7d589b37be0a",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 1,
+          "score": 0.6256,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "44317fe9-d307-4843-a82a-04ac76958a3c",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 2,
+          "score": 0.491,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-003",
+      "query": "How is fiscal deficit defined under the Andhra Pradesh Fiscal Responsibility and Budget Management Act 2005?",
+      "category": "policy_and_narrative",
+      "config_id": "bm25_only",
+      "config_name": "BM25 Only",
+      "alpha": 0.0,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 6102.86,
+      "embedding_latency_ms": 2017.55,
+      "weaviate_latency_ms": 1262.06,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": false,
+        "first_relevant_rank": null,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "matched_chunk_id": null
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "8905e034-9e38-46f0-9404-895cfc07aa5e",
+          "title": "budget-mannual-2011",
+          "page_number": 185,
+          "score": 1.0,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "uuid": "5627576f-286b-4918-8fbc-2d5e51344331",
+          "title": "Click Here to Download",
+          "page_number": 1,
+          "score": 0.9998,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "c1ce51c5-49ab-4453-8521-347f02dc4957",
+          "title": "budget-mannual-2011",
+          "page_number": 177,
+          "score": 0.9082,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "2550fab1-0272-4fdd-b2c8-8ace26b3aedd",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 9,
+          "score": 0.8744,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "4ed83b6c-2ea3-4839-8fcf-b22d1e13bdcb",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 9,
+          "score": 0.8744,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-004",
+      "query": "What are the core public finance management principles laid down in the AP FRBM Act?",
+      "category": "policy_and_narrative",
+      "config_id": "bm25_only",
+      "config_name": "BM25 Only",
+      "alpha": 0.0,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 6634.58,
+      "embedding_latency_ms": 2211.5,
+      "weaviate_latency_ms": 2063.33,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": false,
+        "first_relevant_rank": null,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "matched_chunk_id": null
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "864a2615-3c1c-471c-93ea-729adcb68d3b",
+          "title": "Click Here to Download",
+          "page_number": 10,
+          "score": 1.0,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "uuid": "2f8c09a0-c79b-47f4-a6c8-c0fee2865c65",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 8,
+          "score": 0.9877,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "c8f70c6b-1e20-4cdf-b76f-12c6497399cd",
+          "title": "PUBLIC SERVICE - Revision of Pay Scales - Recommendations of the Pay Revision Commission 2005 - Orders - Issued. Dated 27-8-2005.",
+          "page_number": 10,
+          "score": 0.9098,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "9a7e1c6b-a519-4db6-ad2d-ffa09c49ed82",
+          "title": "PUBLIC SERVICES \u2013 Revision of Pay Scales \u2013 Recommendation of the Ninth Pay Revision Commission \u2013 Orders \u2013 Issued. Dated 25-02-2010.",
+          "page_number": 21,
+          "score": 0.9065,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "5a146182-45c0-4801-937b-34e4ce7ae62c",
+          "title": "PUBLIC SERVICE - Revision of Pay Scales - Recommendations of the Pay Revision Commission 1999 - Orders - Issued. Dated 11-8-1999.",
+          "page_number": 12,
+          "score": 0.8564,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-005",
+      "query": "What was the central share utilized for Jal Jeevan Mission in AP between 2019 and 2024-25 according to the 2026-27 Budget Speech?",
+      "category": "exact_financial_figure",
+      "config_id": "bm25_only",
+      "config_name": "BM25 Only",
+      "alpha": 0.0,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 6070.47,
+      "embedding_latency_ms": 2178.2,
+      "weaviate_latency_ms": 1823.41,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": false,
+        "first_relevant_rank": null,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "matched_chunk_id": null
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "96d26cca-2ae3-482a-9798-77e840b599b4",
+          "title": "Scheduled Castes Component (Earlier Scheduled Castes Sub-Plan)",
+          "page_number": 93,
+          "score": 1.0,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "uuid": "a7f0db52-6655-45ac-874c-e08c521ec057",
+          "title": "Scheduled Tribes Component(Earlier Tribal Sub-Plan)",
+          "page_number": 102,
+          "score": 0.9755,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "429f458a-2893-4c21-8570-83bb4c2d3921",
+          "title": "Demands for Grants for Further Expenditure and Detailed Supplementary Estimates thereof for 2025-26",
+          "page_number": 241,
+          "score": 0.8381,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "159dea58-8f76-47f3-bb1f-f70c286b18ba",
+          "title": "Panchayat Raj & Rural Development Department",
+          "page_number": 55,
+          "score": 0.7974,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "244a4e61-346d-42f2-97cc-fe3e971eec32",
+          "title": "Scheduled Castes Component (Earlier Scheduled Castes Sub-Plan)",
+          "page_number": 75,
+          "score": 0.7967,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-006",
+      "query": "How many industrial clusters are planned across Rayalaseema and neighboring districts in the 2026-27 Budget Speech?",
+      "category": "policy_and_narrative",
+      "config_id": "bm25_only",
+      "config_name": "BM25 Only",
+      "alpha": 0.0,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 6780.84,
+      "embedding_latency_ms": 2692.97,
+      "weaviate_latency_ms": 1985.69,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": false,
+        "first_relevant_rank": null,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "matched_chunk_id": null
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "fb8cc459-1519-4b33-9962-4b344c992177",
+          "title": "2017",
+          "page_number": 14,
+          "score": 1.0,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "uuid": "e3656b88-ee97-4dd8-b92e-3a2fa0c3a3ef",
+          "title": "SpeechEnglish",
+          "page_number": 7,
+          "score": 0.8277,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "52dbdfa7-b288-43d8-ac3a-a1734602ee66",
+          "title": "Andhra Pradesh Socio-Economic Survey",
+          "page_number": 115,
+          "score": 0.8001,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "3b8aa5b8-02f7-4fa1-a048-25f064151427",
+          "title": "Andhra Pradesh Socio-Economic Survey",
+          "page_number": 117,
+          "score": 0.663,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "61a45cbf-5101-40ba-8a40-f0cba9480ff0",
+          "title": "Andhra Pradesh Socio-Economic Survey",
+          "page_number": 134,
+          "score": 0.582,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-007",
+      "query": "What is the total budget estimate allocated for School Education in 2026-27 under Major Head 2202?",
+      "category": "exact_financial_figure",
+      "config_id": "bm25_only",
+      "config_name": "BM25 Only",
+      "alpha": 0.0,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 5236.81,
+      "embedding_latency_ms": 1625.82,
+      "weaviate_latency_ms": 1716.39,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": true,
+        "first_relevant_rank": 2,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "mrr": 0.5,
+        "ndcg": 0.6309297535714575,
+        "matched_chunk_id": "3c863be0-0139-4bdd-9361-1731eac70d2a"
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "259f8394-736a-4833-8e43-1ce517b8f0e5",
+          "title": "Education Department",
+          "page_number": 5,
+          "score": 1.0,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "uuid": "3c863be0-0139-4bdd-9361-1731eac70d2a",
+          "title": "Education Department",
+          "page_number": 4,
+          "score": 0.937,
+          "retrieval_method": "bm25",
+          "is_relevant": true
+        },
+        {
+          "rank": 3,
+          "uuid": "399209e3-dc5e-4934-89c2-b595740c4f5b",
+          "title": "Outcome Budget 2026-27",
+          "page_number": 66,
+          "score": 0.7972,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "7d1527b9-c72b-4c22-9057-1244da3f2f4a",
+          "title": "Outcome Budget 2026-27",
+          "page_number": 63,
+          "score": 0.7839,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "60a1b194-050d-4c9f-8d14-07a569d0a56f",
+          "title": "Outcome Budget 2026-27",
+          "page_number": 68,
+          "score": 0.7145,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-008",
+      "query": "guidlines for CBRO and comprehnsive budgt release in AP 2026",
+      "category": "typo_synonym_entity_resolution",
+      "config_id": "bm25_only",
+      "config_name": "BM25 Only",
+      "alpha": 0.0,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 5732.22,
+      "embedding_latency_ms": 1857.56,
+      "weaviate_latency_ms": 1776.84,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": true,
+        "first_relevant_rank": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "matched_chunk_id": "69a6b07d-2e0f-4253-bd90-2de75445ab2d"
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "69a6b07d-2e0f-4253-bd90-2de75445ab2d",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 1,
+          "score": 1.0,
+          "retrieval_method": "bm25",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "uuid": "8775d531-56b0-4164-a449-7d589b37be0a",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 1,
+          "score": 0.7384,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "a097b1f2-a9ee-4a53-8a85-0f83bf427e38",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 2,
+          "score": 0.7306,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "b48a0904-bddc-4a29-adc8-d50e43bddaf8",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 4,
+          "score": 0.6519,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "e8391c02-4c66-424a-bb25-3c2149aa1af4",
+          "title": "2016",
+          "page_number": 58,
+          "score": 0.3439,
+          "retrieval_method": "bm25",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-001",
+      "query": "What are the guidelines and government orders for issue of Comprehensive Budget Release Order (CBRO) for 2026-27?",
+      "category": "policy_and_narrative",
+      "config_id": "dense_only",
+      "config_name": "Dense Only",
+      "alpha": 1.0,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 5150.3,
+      "embedding_latency_ms": 1960.68,
+      "weaviate_latency_ms": 1288.14,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": true,
+        "first_relevant_rank": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "matched_chunk_id": "69a6b07d-2e0f-4253-bd90-2de75445ab2d"
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "69a6b07d-2e0f-4253-bd90-2de75445ab2d",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 1,
+          "score": 1.0,
+          "retrieval_method": "dense",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "uuid": "8775d531-56b0-4164-a449-7d589b37be0a",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 1,
+          "score": 0.819,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "edcfd1fe-c998-4b84-a577-59715199e98f",
+          "title": "GOMS118, GB, 21.5.14",
+          "page_number": 1,
+          "score": 0.36,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "a097b1f2-a9ee-4a53-8a85-0f83bf427e38",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 2,
+          "score": 0.3385,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "48ea60e0-157e-4f7b-8ae9-0ddf9f3d0415",
+          "title": "PUBLIC SERVICES \u2013 Outsourcing of certain services in Government Departments \u2013 Comprehensive Guidelines \u2013 Orders \u2013 Issued. Dated 01-11-2008.",
+          "page_number": 1,
+          "score": 0.3221,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-002",
+      "query": "How is the budget released for Centrally Sponsored Schemes under the 2026-27 CBRO guidelines?",
+      "category": "department_scheme_specific",
+      "config_id": "dense_only",
+      "config_name": "Dense Only",
+      "alpha": 1.0,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 6804.44,
+      "embedding_latency_ms": 1939.74,
+      "weaviate_latency_ms": 2591.2,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": true,
+        "first_relevant_rank": 3,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 0.3333333333333333,
+        "ndcg": 0.5,
+        "matched_chunk_id": "a097b1f2-a9ee-4a53-8a85-0f83bf427e38"
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "8775d531-56b0-4164-a449-7d589b37be0a",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 1,
+          "score": 1.0,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "uuid": "69a6b07d-2e0f-4253-bd90-2de75445ab2d",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 1,
+          "score": 0.9572,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "a097b1f2-a9ee-4a53-8a85-0f83bf427e38",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 2,
+          "score": 0.8524,
+          "retrieval_method": "dense",
+          "is_relevant": true
+        },
+        {
+          "rank": 4,
+          "uuid": "b2c1a1f1-d68b-4d1f-af30-45436ee63fac",
+          "title": "Agriculture & Co-Operation & Food, Civil Supplies & Consumers Affairs Department",
+          "page_number": 102,
+          "score": 0.5145,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "d1bde579-58bb-4057-9d39-a964cebbb1cf",
+          "title": "Agriculture & Co-Operation & Food, Civil Supplies & Consumers Affairs Department",
+          "page_number": 101,
+          "score": 0.4456,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-003",
+      "query": "How is fiscal deficit defined under the Andhra Pradesh Fiscal Responsibility and Budget Management Act 2005?",
+      "category": "policy_and_narrative",
+      "config_id": "dense_only",
+      "config_name": "Dense Only",
+      "alpha": 1.0,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 6831.91,
+      "embedding_latency_ms": 1543.0,
+      "weaviate_latency_ms": 1667.41,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": false,
+        "first_relevant_rank": null,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "matched_chunk_id": null
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "4a594e93-2d62-4479-b71b-9f843b66a0d9",
+          "title": "budget-mannual-2011",
+          "page_number": 177,
+          "score": 1.0,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "uuid": "3e5e44c0-cc80-44a2-9270-05066e8d3266",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 1,
+          "score": 0.9798,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "2550fab1-0272-4fdd-b2c8-8ace26b3aedd",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 9,
+          "score": 0.9291,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "4ed83b6c-2ea3-4839-8fcf-b22d1e13bdcb",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 9,
+          "score": 0.9291,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "b0cdce2b-5a97-49ae-9aa4-34e5968f7c2f",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 9,
+          "score": 0.9291,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-004",
+      "query": "What are the core public finance management principles laid down in the AP FRBM Act?",
+      "category": "policy_and_narrative",
+      "config_id": "dense_only",
+      "config_name": "Dense Only",
+      "alpha": 1.0,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 5034.75,
+      "embedding_latency_ms": 1523.52,
+      "weaviate_latency_ms": 1563.91,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": false,
+        "first_relevant_rank": null,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "matched_chunk_id": null
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "b59e31d3-8377-4749-9331-c043d27cfb19",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 9,
+          "score": 1.0,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "uuid": "32e44ed7-3a90-48bb-a893-0084143ec635",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 2,
+          "score": 0.9971,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "5fc92179-a053-41ea-9c62-5ed1ca09e326",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 2,
+          "score": 0.9971,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "864a2615-3c1c-471c-93ea-729adcb68d3b",
+          "title": "Click Here to Download",
+          "page_number": 10,
+          "score": 0.98,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "636e2341-a16e-4b21-95d2-db0c3df55c96",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 9,
+          "score": 0.9454,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-005",
+      "query": "What was the central share utilized for Jal Jeevan Mission in AP between 2019 and 2024-25 according to the 2026-27 Budget Speech?",
+      "category": "exact_financial_figure",
+      "config_id": "dense_only",
+      "config_name": "Dense Only",
+      "alpha": 1.0,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 4936.69,
+      "embedding_latency_ms": 1515.05,
+      "weaviate_latency_ms": 1592.8,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": true,
+        "first_relevant_rank": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "matched_chunk_id": "e6558528-57bb-4210-8d9f-87d0df963691"
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "e6558528-57bb-4210-8d9f-87d0df963691",
+          "title": "SpeechEnglish",
+          "page_number": 11,
+          "score": 1.0,
+          "retrieval_method": "dense",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "uuid": "96d26cca-2ae3-482a-9798-77e840b599b4",
+          "title": "Scheduled Castes Component (Earlier Scheduled Castes Sub-Plan)",
+          "page_number": 93,
+          "score": 0.4966,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "a7f0db52-6655-45ac-874c-e08c521ec057",
+          "title": "Scheduled Tribes Component(Earlier Tribal Sub-Plan)",
+          "page_number": 102,
+          "score": 0.3635,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "331bbb0b-8313-4912-8c64-cad236745a02",
+          "title": "Detailed Estimates of Revenue & Receipts",
+          "page_number": 98,
+          "score": 0.3154,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "ba0f99ea-2c7f-4e21-914d-3f063bb38ca5",
+          "title": "Labour, Employment, Training & Factories Department & Department for Women, Children, Disabled & Senior Citizens",
+          "page_number": 98,
+          "score": 0.3141,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-006",
+      "query": "How many industrial clusters are planned across Rayalaseema and neighboring districts in the 2026-27 Budget Speech?",
+      "category": "policy_and_narrative",
+      "config_id": "dense_only",
+      "config_name": "Dense Only",
+      "alpha": 1.0,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 5386.09,
+      "embedding_latency_ms": 1598.48,
+      "weaviate_latency_ms": 1467.9,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": true,
+        "first_relevant_rank": 4,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 0.25,
+        "ndcg": 0.43067655807339306,
+        "matched_chunk_id": "501c274e-8a37-4c95-ac36-c221b68a46bc"
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "02cc84e6-ca85-43a8-b909-36e23d7440df",
+          "title": "2016",
+          "page_number": 27,
+          "score": 1.0,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "uuid": "366f9e64-14b2-41a8-81cb-4b7ea1aa532c",
+          "title": "Outcome Budget 2021-22",
+          "page_number": 97,
+          "score": 0.9208,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "fb8cc459-1519-4b33-9962-4b344c992177",
+          "title": "2017",
+          "page_number": 14,
+          "score": 0.8852,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "501c274e-8a37-4c95-ac36-c221b68a46bc",
+          "title": "SpeechEnglish",
+          "page_number": 6,
+          "score": 0.7298,
+          "retrieval_method": "dense",
+          "is_relevant": true
+        },
+        {
+          "rank": 5,
+          "uuid": "6bca3c97-a997-4c6f-bcb9-afe93f650113",
+          "title": "Industries & Commerce Department",
+          "page_number": 82,
+          "score": 0.5406,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-007",
+      "query": "What is the total budget estimate allocated for School Education in 2026-27 under Major Head 2202?",
+      "category": "exact_financial_figure",
+      "config_id": "dense_only",
+      "config_name": "Dense Only",
+      "alpha": 1.0,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 5069.32,
+      "embedding_latency_ms": 1571.26,
+      "weaviate_latency_ms": 1345.29,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": false,
+        "first_relevant_rank": null,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "matched_chunk_id": null
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "32959277-49b2-40f3-b221-1c371154b9ac",
+          "title": "Education Department",
+          "page_number": 8,
+          "score": 1.0,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "uuid": "2a188d8f-78e6-410e-b4de-2db3915fcab1",
+          "title": "Education Department",
+          "page_number": 57,
+          "score": 0.8305,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "b6215cac-7fe6-4547-8a27-cfd1a8ac2043",
+          "title": "Education Department",
+          "page_number": 73,
+          "score": 0.7491,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "e6d8dab9-69a2-4697-ba4a-1672a23530e0",
+          "title": "Education Department",
+          "page_number": 66,
+          "score": 0.6906,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "259f8394-736a-4833-8e43-1ce517b8f0e5",
+          "title": "Education Department",
+          "page_number": 5,
+          "score": 0.6564,
+          "retrieval_method": "dense",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-008",
+      "query": "guidlines for CBRO and comprehnsive budgt release in AP 2026",
+      "category": "typo_synonym_entity_resolution",
+      "config_id": "dense_only",
+      "config_name": "Dense Only",
+      "alpha": 1.0,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 18906.97,
+      "embedding_latency_ms": 0.0,
+      "weaviate_latency_ms": 0.0,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 0,
+      "metrics": {
+        "evaluated": true,
+        "hit": false,
+        "first_relevant_rank": null,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "matched_chunk_id": null
+      },
+      "top_passages": [],
+      "error": "Weaviate hybrid search failed: Query call with protocol GRPC search failed with message Deadline Exceeded."
+    },
+    {
+      "question_id": "AP-RET-001",
+      "query": "What are the guidelines and government orders for issue of Comprehensive Budget Release Order (CBRO) for 2026-27?",
+      "category": "policy_and_narrative",
+      "config_id": "native_hybrid",
+      "config_name": "Native Hybrid",
+      "alpha": 0.65,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 10464.38,
+      "embedding_latency_ms": 1994.73,
+      "weaviate_latency_ms": 1257.55,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": true,
+        "first_relevant_rank": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "matched_chunk_id": "69a6b07d-2e0f-4253-bd90-2de75445ab2d"
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "69a6b07d-2e0f-4253-bd90-2de75445ab2d",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 1,
+          "score": 1.0,
+          "retrieval_method": "hybrid",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "uuid": "8775d531-56b0-4164-a449-7d589b37be0a",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 1,
+          "score": 0.7801,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "a097b1f2-a9ee-4a53-8a85-0f83bf427e38",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 2,
+          "score": 0.5038,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "b48a0904-bddc-4a29-adc8-d50e43bddaf8",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 4,
+          "score": 0.3644,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "e74c37b9-933f-49cc-a1e1-1b5cf530f4e1",
+          "title": "Contracting and Outsourcing of Certain Services in Government Departments \u2013 Enhancement of Remuneration \u2013 Orders \u2013 Issued. Dated 08-08-2016.",
+          "page_number": 1,
+          "score": 0.3181,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-002",
+      "query": "How is the budget released for Centrally Sponsored Schemes under the 2026-27 CBRO guidelines?",
+      "category": "department_scheme_specific",
+      "config_id": "native_hybrid",
+      "config_name": "Native Hybrid",
+      "alpha": 0.65,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 6380.37,
+      "embedding_latency_ms": 2580.22,
+      "weaviate_latency_ms": 1630.75,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": true,
+        "first_relevant_rank": 2,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 0.5,
+        "ndcg": 0.6309297535714575,
+        "matched_chunk_id": "a097b1f2-a9ee-4a53-8a85-0f83bf427e38"
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "69a6b07d-2e0f-4253-bd90-2de75445ab2d",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 1,
+          "score": 0.9562,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "uuid": "a097b1f2-a9ee-4a53-8a85-0f83bf427e38",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 2,
+          "score": 0.904,
+          "retrieval_method": "hybrid",
+          "is_relevant": true
+        },
+        {
+          "rank": 3,
+          "uuid": "8775d531-56b0-4164-a449-7d589b37be0a",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 1,
+          "score": 0.869,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "b48a0904-bddc-4a29-adc8-d50e43bddaf8",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 4,
+          "score": 0.414,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "b2c1a1f1-d68b-4d1f-af30-45436ee63fac",
+          "title": "Agriculture & Co-Operation & Food, Civil Supplies & Consumers Affairs Department",
+          "page_number": 102,
+          "score": 0.3344,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-003",
+      "query": "How is fiscal deficit defined under the Andhra Pradesh Fiscal Responsibility and Budget Management Act 2005?",
+      "category": "policy_and_narrative",
+      "config_id": "native_hybrid",
+      "config_name": "Native Hybrid",
+      "alpha": 0.65,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 8373.24,
+      "embedding_latency_ms": 3327.95,
+      "weaviate_latency_ms": 1304.1,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": false,
+        "first_relevant_rank": null,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "matched_chunk_id": null
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "3e5e44c0-cc80-44a2-9270-05066e8d3266",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 1,
+          "score": 0.9178,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "uuid": "2550fab1-0272-4fdd-b2c8-8ace26b3aedd",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 9,
+          "score": 0.91,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "4ed83b6c-2ea3-4839-8fcf-b22d1e13bdcb",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 9,
+          "score": 0.91,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "b0cdce2b-5a97-49ae-9aa4-34e5968f7c2f",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 9,
+          "score": 0.91,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "c1ce51c5-49ab-4453-8521-347f02dc4957",
+          "title": "budget-mannual-2011",
+          "page_number": 177,
+          "score": 0.8924,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-004",
+      "query": "What are the core public finance management principles laid down in the AP FRBM Act?",
+      "category": "policy_and_narrative",
+      "config_id": "native_hybrid",
+      "config_name": "Native Hybrid",
+      "alpha": 0.65,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 7214.95,
+      "embedding_latency_ms": 2836.69,
+      "weaviate_latency_ms": 1959.57,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": false,
+        "first_relevant_rank": null,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "matched_chunk_id": null
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "864a2615-3c1c-471c-93ea-729adcb68d3b",
+          "title": "Click Here to Download",
+          "page_number": 10,
+          "score": 0.987,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "uuid": "32e44ed7-3a90-48bb-a893-0084143ec635",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 2,
+          "score": 0.8858,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "5fc92179-a053-41ea-9c62-5ed1ca09e326",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 2,
+          "score": 0.8858,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "26a2a1d9-1c67-4a3e-ad8c-6ee2003f03d7",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 8,
+          "score": 0.8811,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "70f38635-6615-43de-aa40-50a458264bcf",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 8,
+          "score": 0.8811,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-005",
+      "query": "What was the central share utilized for Jal Jeevan Mission in AP between 2019 and 2024-25 according to the 2026-27 Budget Speech?",
+      "category": "exact_financial_figure",
+      "config_id": "native_hybrid",
+      "config_name": "Native Hybrid",
+      "alpha": 0.65,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 12820.94,
+      "embedding_latency_ms": 2174.56,
+      "weaviate_latency_ms": 1614.5,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": true,
+        "first_relevant_rank": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "matched_chunk_id": "e6558528-57bb-4210-8d9f-87d0df963691"
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "e6558528-57bb-4210-8d9f-87d0df963691",
+          "title": "SpeechEnglish",
+          "page_number": 11,
+          "score": 0.9191,
+          "retrieval_method": "hybrid",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "uuid": "96d26cca-2ae3-482a-9798-77e840b599b4",
+          "title": "Scheduled Castes Component (Earlier Scheduled Castes Sub-Plan)",
+          "page_number": 93,
+          "score": 0.6728,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "a7f0db52-6655-45ac-874c-e08c521ec057",
+          "title": "Scheduled Tribes Component(Earlier Tribal Sub-Plan)",
+          "page_number": 102,
+          "score": 0.5777,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "5bccd93c-55fa-4f2e-ad20-72188395970b",
+          "title": "Scheduled Tribes Component(Earlier Tribal Sub-Plan)",
+          "page_number": 84,
+          "score": 0.438,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "a0aeb064-71fc-4933-a5d0-c3f1c26f2145",
+          "title": "Scheduled Tribes Component(Earlier Tribal Sub-Plan)",
+          "page_number": 84,
+          "score": 0.438,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-006",
+      "query": "How many industrial clusters are planned across Rayalaseema and neighboring districts in the 2026-27 Budget Speech?",
+      "category": "policy_and_narrative",
+      "config_id": "native_hybrid",
+      "config_name": "Native Hybrid",
+      "alpha": 0.65,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 7687.95,
+      "embedding_latency_ms": 3611.02,
+      "weaviate_latency_ms": 1520.97,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": true,
+        "first_relevant_rank": 4,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 0.25,
+        "ndcg": 0.43067655807339306,
+        "matched_chunk_id": "501c274e-8a37-4c95-ac36-c221b68a46bc"
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "fb8cc459-1519-4b33-9962-4b344c992177",
+          "title": "2017",
+          "page_number": 14,
+          "score": 0.9254,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "uuid": "02cc84e6-ca85-43a8-b909-36e23d7440df",
+          "title": "2016",
+          "page_number": 27,
+          "score": 0.65,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "366f9e64-14b2-41a8-81cb-4b7ea1aa532c",
+          "title": "Outcome Budget 2021-22",
+          "page_number": 97,
+          "score": 0.5985,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "501c274e-8a37-4c95-ac36-c221b68a46bc",
+          "title": "SpeechEnglish",
+          "page_number": 6,
+          "score": 0.5959,
+          "retrieval_method": "hybrid",
+          "is_relevant": true
+        },
+        {
+          "rank": 5,
+          "uuid": "3b8aa5b8-02f7-4fa1-a048-25f064151427",
+          "title": "Andhra Pradesh Socio-Economic Survey",
+          "page_number": 117,
+          "score": 0.4019,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-007",
+      "query": "What is the total budget estimate allocated for School Education in 2026-27 under Major Head 2202?",
+      "category": "exact_financial_figure",
+      "config_id": "native_hybrid",
+      "config_name": "Native Hybrid",
+      "alpha": 0.65,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 7679.46,
+      "embedding_latency_ms": 3840.77,
+      "weaviate_latency_ms": 1406.06,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": true,
+        "first_relevant_rank": 4,
+        "recall_at_k": 0.5,
+        "precision_at_k": 0.2,
+        "mrr": 0.25,
+        "ndcg": 0.43067655807339306,
+        "matched_chunk_id": "3c863be0-0139-4bdd-9361-1731eac70d2a"
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "259f8394-736a-4833-8e43-1ce517b8f0e5",
+          "title": "Education Department",
+          "page_number": 5,
+          "score": 0.7767,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "uuid": "32959277-49b2-40f3-b221-1c371154b9ac",
+          "title": "Education Department",
+          "page_number": 8,
+          "score": 0.65,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "2a188d8f-78e6-410e-b4de-2db3915fcab1",
+          "title": "Education Department",
+          "page_number": 57,
+          "score": 0.5398,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "3c863be0-0139-4bdd-9361-1731eac70d2a",
+          "title": "Education Department",
+          "page_number": 4,
+          "score": 0.5329,
+          "retrieval_method": "hybrid",
+          "is_relevant": true
+        },
+        {
+          "rank": 5,
+          "uuid": "b6215cac-7fe6-4547-8a27-cfd1a8ac2043",
+          "title": "Education Department",
+          "page_number": 73,
+          "score": 0.4869,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-008",
+      "query": "guidlines for CBRO and comprehnsive budgt release in AP 2026",
+      "category": "typo_synonym_entity_resolution",
+      "config_id": "native_hybrid",
+      "config_name": "Native Hybrid",
+      "alpha": 0.65,
+      "reranker_used": false,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 5914.08,
+      "embedding_latency_ms": 2161.51,
+      "weaviate_latency_ms": 1555.31,
+      "rerank_latency_ms": 0.0,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": false,
+        "first_relevant_rank": null,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "matched_chunk_id": null
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "c460727d-e69f-4efb-8ada-f6f5b6e74689",
+          "title": "Andhra Pradesh Socio-Economic Survey",
+          "page_number": 106,
+          "score": 0.65,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "uuid": "7aa19024-717f-49de-b256-8ffe9331a6ed",
+          "title": "Andhra Pradesh Socio-Economic Survey",
+          "page_number": 274,
+          "score": 0.5877,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "7712350e-80e8-40ce-bca3-d8c7cfb967ca",
+          "title": "Andhra Pradesh Socio-Economic Survey",
+          "page_number": 304,
+          "score": 0.5039,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "2d864c88-30e3-4e0a-afe9-84f5cf3fc590",
+          "title": "Andhra Pradesh Socio-Economic Survey",
+          "page_number": 273,
+          "score": 0.5028,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "a85f9eb0-e1c9-400d-a0d4-79f6d43b7786",
+          "title": "Andhra Pradesh Socio-Economic Survey",
+          "page_number": 187,
+          "score": 0.4971,
+          "retrieval_method": "hybrid",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-001",
+      "query": "What are the guidelines and government orders for issue of Comprehensive Budget Release Order (CBRO) for 2026-27?",
+      "category": "policy_and_narrative",
+      "config_id": "hybrid_reranker",
+      "config_name": "Hybrid + Cross-Encoder",
+      "alpha": 0.65,
+      "reranker_used": true,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 15398.93,
+      "embedding_latency_ms": 2465.25,
+      "weaviate_latency_ms": 1459.38,
+      "rerank_latency_ms": 9372.39,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": true,
+        "first_relevant_rank": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "matched_chunk_id": "69a6b07d-2e0f-4253-bd90-2de75445ab2d"
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "69a6b07d-2e0f-4253-bd90-2de75445ab2d",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 1,
+          "score": 6.1338,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "uuid": "a097b1f2-a9ee-4a53-8a85-0f83bf427e38",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 2,
+          "score": 4.764,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "8775d531-56b0-4164-a449-7d589b37be0a",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 1,
+          "score": 2.3602,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "78ec0fc7-be78-4651-8071-806e92cd9d8f",
+          "title": "Outcome Budget 2026-27",
+          "page_number": 157,
+          "score": 1.8948,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "b48a0904-bddc-4a29-adc8-d50e43bddaf8",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 4,
+          "score": 1.1567,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-002",
+      "query": "How is the budget released for Centrally Sponsored Schemes under the 2026-27 CBRO guidelines?",
+      "category": "department_scheme_specific",
+      "config_id": "hybrid_reranker",
+      "config_name": "Hybrid + Cross-Encoder",
+      "alpha": 0.65,
+      "reranker_used": true,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 19788.36,
+      "embedding_latency_ms": 2707.91,
+      "weaviate_latency_ms": 1795.2,
+      "rerank_latency_ms": 12958.8,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": true,
+        "first_relevant_rank": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "matched_chunk_id": "a097b1f2-a9ee-4a53-8a85-0f83bf427e38"
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "a097b1f2-a9ee-4a53-8a85-0f83bf427e38",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 2,
+          "score": 7.2833,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "uuid": "69a6b07d-2e0f-4253-bd90-2de75445ab2d",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 1,
+          "score": 5.0039,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "c21661f9-2212-473a-92ad-cb46b7d9c1c3",
+          "title": "Budget Allocations To Minorities For The Year 2026-27",
+          "page_number": 49,
+          "score": 3.339,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "42430e97-23b9-4015-b86b-28e7d9e427f9",
+          "title": "Law Department & Home Department",
+          "page_number": 182,
+          "score": 2.789,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "ce5f2920-e428-4f99-9997-dfc42e3b1f51",
+          "title": "Agriculture & Co-Operation & Food, Civil Supplies & Consumers Affairs Department",
+          "page_number": 99,
+          "score": 2.7759,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-003",
+      "query": "How is fiscal deficit defined under the Andhra Pradesh Fiscal Responsibility and Budget Management Act 2005?",
+      "category": "policy_and_narrative",
+      "config_id": "hybrid_reranker",
+      "config_name": "Hybrid + Cross-Encoder",
+      "alpha": 0.65,
+      "reranker_used": true,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 28768.32,
+      "embedding_latency_ms": 2653.51,
+      "weaviate_latency_ms": 1407.98,
+      "rerank_latency_ms": 22468.42,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": false,
+        "first_relevant_rank": null,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "matched_chunk_id": null
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "c1ce51c5-49ab-4453-8521-347f02dc4957",
+          "title": "budget-mannual-2011",
+          "page_number": 177,
+          "score": 7.4222,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "uuid": "2550fab1-0272-4fdd-b2c8-8ace26b3aedd",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 9,
+          "score": 7.3884,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "4ed83b6c-2ea3-4839-8fcf-b22d1e13bdcb",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 9,
+          "score": 7.3884,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "b0cdce2b-5a97-49ae-9aa4-34e5968f7c2f",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 9,
+          "score": 7.3884,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "b59e31d3-8377-4749-9331-c043d27cfb19",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 9,
+          "score": 7.1817,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-004",
+      "query": "What are the core public finance management principles laid down in the AP FRBM Act?",
+      "category": "policy_and_narrative",
+      "config_id": "hybrid_reranker",
+      "config_name": "Hybrid + Cross-Encoder",
+      "alpha": 0.65,
+      "reranker_used": true,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 13675.37,
+      "embedding_latency_ms": 2457.31,
+      "weaviate_latency_ms": 1524.79,
+      "rerank_latency_ms": 7389.45,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": false,
+        "first_relevant_rank": null,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "matched_chunk_id": null
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "864a2615-3c1c-471c-93ea-729adcb68d3b",
+          "title": "Click Here to Download",
+          "page_number": 10,
+          "score": 3.168,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "uuid": "26a2a1d9-1c67-4a3e-ad8c-6ee2003f03d7",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 8,
+          "score": 3.0823,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "70f38635-6615-43de-aa40-50a458264bcf",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 8,
+          "score": 3.0823,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "8e0ba88d-f687-4c0f-9cc7-5f15f5554e96",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 8,
+          "score": 3.0742,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "3d8a1067-78af-4396-a05b-b9ef46cd59b8",
+          "title": "Fiscal Responsibility & Budget Management (FRBM) Report",
+          "page_number": 8,
+          "score": 2.8941,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-005",
+      "query": "What was the central share utilized for Jal Jeevan Mission in AP between 2019 and 2024-25 according to the 2026-27 Budget Speech?",
+      "category": "exact_financial_figure",
+      "config_id": "hybrid_reranker",
+      "config_name": "Hybrid + Cross-Encoder",
+      "alpha": 0.65,
+      "reranker_used": true,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 9204.83,
+      "embedding_latency_ms": 1237.49,
+      "weaviate_latency_ms": 2038.33,
+      "rerank_latency_ms": 4397.94,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": true,
+        "first_relevant_rank": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "matched_chunk_id": "e6558528-57bb-4210-8d9f-87d0df963691"
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "e6558528-57bb-4210-8d9f-87d0df963691",
+          "title": "SpeechEnglish",
+          "page_number": 11,
+          "score": 7.629,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "uuid": "46e50ff2-8719-4ad0-8d6f-c070cbe8b074",
+          "title": "Scheduled Tribes Component(Earlier Tribal Sub-Plan)",
+          "page_number": 80,
+          "score": 4.431,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "96d26cca-2ae3-482a-9798-77e840b599b4",
+          "title": "Scheduled Castes Component (Earlier Scheduled Castes Sub-Plan)",
+          "page_number": 93,
+          "score": 4.218,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "244a4e61-346d-42f2-97cc-fe3e971eec32",
+          "title": "Scheduled Castes Component (Earlier Scheduled Castes Sub-Plan)",
+          "page_number": 75,
+          "score": 3.9212,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "45a4aaaf-1518-450a-b036-4098b331c115",
+          "title": "Scheduled Castes Component (Earlier Scheduled Castes Sub-Plan)",
+          "page_number": 75,
+          "score": 3.9212,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-006",
+      "query": "How many industrial clusters are planned across Rayalaseema and neighboring districts in the 2026-27 Budget Speech?",
+      "category": "policy_and_narrative",
+      "config_id": "hybrid_reranker",
+      "config_name": "Hybrid + Cross-Encoder",
+      "alpha": 0.65,
+      "reranker_used": true,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 8376.12,
+      "embedding_latency_ms": 1007.06,
+      "weaviate_latency_ms": 1566.45,
+      "rerank_latency_ms": 4159.77,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": true,
+        "first_relevant_rank": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "matched_chunk_id": "501c274e-8a37-4c95-ac36-c221b68a46bc"
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "501c274e-8a37-4c95-ac36-c221b68a46bc",
+          "title": "SpeechEnglish",
+          "page_number": 6,
+          "score": 1.0586,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "uuid": "aabddbd1-24dc-4d65-8a78-152f3a277802",
+          "title": "Andhra Pradesh Socio-Economic Survey",
+          "page_number": 68,
+          "score": -0.2231,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "fb8cc459-1519-4b33-9962-4b344c992177",
+          "title": "2017",
+          "page_number": 14,
+          "score": -0.4008,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "de7cd369-3de9-4c90-8275-5986e692efc9",
+          "title": "Outcome Budget 2026-27",
+          "page_number": 186,
+          "score": -1.267,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "90f2963b-7fa0-4885-9bd7-43f839b57811",
+          "title": "Outcome Budget 2026-27",
+          "page_number": 203,
+          "score": -1.7639,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-007",
+      "query": "What is the total budget estimate allocated for School Education in 2026-27 under Major Head 2202?",
+      "category": "exact_financial_figure",
+      "config_id": "hybrid_reranker",
+      "config_name": "Hybrid + Cross-Encoder",
+      "alpha": 0.65,
+      "reranker_used": true,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 7966.16,
+      "embedding_latency_ms": 1140.67,
+      "weaviate_latency_ms": 1227.62,
+      "rerank_latency_ms": 4257.62,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": false,
+        "first_relevant_rank": null,
+        "recall_at_k": 0.0,
+        "precision_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg": 0.0,
+        "matched_chunk_id": null
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "259f8394-736a-4833-8e43-1ce517b8f0e5",
+          "title": "Education Department",
+          "page_number": 5,
+          "score": 6.7542,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 2,
+          "uuid": "4cdecf10-3c9f-41c6-bf7b-7018052ddfd6",
+          "title": "Education Department",
+          "page_number": 8,
+          "score": 6.2943,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "82000a89-ba4c-4bdc-a285-3944d1f58ee0",
+          "title": "Education Department",
+          "page_number": 7,
+          "score": 6.2844,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "e5b420a9-04e4-4074-b853-a89088ebadbd",
+          "title": "Education Department",
+          "page_number": 7,
+          "score": 6.2844,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "32959277-49b2-40f3-b221-1c371154b9ac",
+          "title": "Education Department",
+          "page_number": 8,
+          "score": 6.2101,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    },
+    {
+      "question_id": "AP-RET-008",
+      "query": "guidlines for CBRO and comprehnsive budgt release in AP 2026",
+      "category": "typo_synonym_entity_resolution",
+      "config_id": "hybrid_reranker",
+      "config_name": "Hybrid + Cross-Encoder",
+      "alpha": 0.65,
+      "reranker_used": true,
+      "retrieval_backend": "weaviate_cloud",
+      "total_latency_ms": 20069.22,
+      "embedding_latency_ms": 1013.97,
+      "weaviate_latency_ms": 1903.34,
+      "rerank_latency_ms": 9057.99,
+      "passages_retrieved": 5,
+      "metrics": {
+        "evaluated": true,
+        "hit": true,
+        "first_relevant_rank": 1,
+        "recall_at_k": 1.0,
+        "precision_at_k": 0.2,
+        "mrr": 1.0,
+        "ndcg": 1.0,
+        "matched_chunk_id": "69a6b07d-2e0f-4253-bd90-2de75445ab2d"
+      },
+      "top_passages": [
+        {
+          "rank": 1,
+          "uuid": "69a6b07d-2e0f-4253-bd90-2de75445ab2d",
+          "title": "Budget 2026-27 - Release of full Budget - Guidelines for issue of Comprehensive Budget Release Order (CBRO) and Budget Distribution fo",
+          "page_number": 1,
+          "score": -1.3379,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": true
+        },
+        {
+          "rank": 2,
+          "uuid": "f8745cc8-5c3d-4fcd-b281-40be4657b393",
+          "title": "Andhra Pradesh Socio-Economic Survey",
+          "page_number": 204,
+          "score": -9.618,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 3,
+          "uuid": "b97f4c46-4c83-4806-bb8f-ae7b891bb9c3",
+          "title": "Andhra Pradesh Socio-Economic Survey",
+          "page_number": 347,
+          "score": -9.786,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 4,
+          "uuid": "7aa19024-717f-49de-b256-8ffe9331a6ed",
+          "title": "Andhra Pradesh Socio-Economic Survey",
+          "page_number": 274,
+          "score": -10.0254,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        },
+        {
+          "rank": 5,
+          "uuid": "a85f9eb0-e1c9-400d-a0d4-79f6d43b7786",
+          "title": "Andhra Pradesh Socio-Economic Survey",
+          "page_number": 187,
+          "score": -10.1038,
+          "retrieval_method": "hybrid+reranker",
+          "is_relevant": false
+        }
+      ],
+      "error": null
+    }
+  ],
+  "unanswerable_records": [
+    {
+      "question_id": "AP-RET-009",
+      "query": "What is the capital outlay allocated for the Indian Navy aircraft carriers in the 2026-27 Union Budget?",
+      "category": "unanswerable_abstention",
+      "expected_status": "unanswerable",
+      "passages_returned": 5,
+      "max_score": 0.6617893576622009
+    },
+    {
+      "question_id": "AP-RET-010",
+      "query": "What was the external foreign sovereign debt ceiling for Andhra Pradesh in fiscal year 1995?",
+      "category": "unanswerable_abstention",
+      "expected_status": "unanswerable",
+      "passages_returned": 5,
+      "max_score": 0.7866703271865845
+    }
+  ]
+}

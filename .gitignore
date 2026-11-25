@@ -79,5 +79,10 @@ data/raw_documents/
 *.db
 local_weaviate/
 
-# Evaluation run output artifacts
-data/evaluation/results/
+# Temporary scratch and investigation scripts
+scratch/
+
+# Evaluation run output artifacts (track definitive benchmark deliverables only)
+data/evaluation/results/*
+!data/evaluation/results/LIVE_RETRIEVAL_BENCHMARK_REPORT.md
+!data/evaluation/results/live_retrieval_benchmark_results.json

@@ -358,9 +358,14 @@ def retrieve_passages_benchmark(
             "retrieval_method": method
         })
 
+    lat_info = raw_results[0].get("latency_breakdown", {}) if raw_results else {}
+
     return {
         "passages": passages,
         "latency_ms": round(elapsed_ms, 2),
+        "embedding_latency_ms": lat_info.get("embedding_latency_ms", 0.0),
+        "weaviate_latency_ms": lat_info.get("weaviate_latency_ms", 0.0),
+        "rerank_latency_ms": lat_info.get("rerank_latency_ms", 0.0),
         "alpha": alpha,
         "reranker_used": use_reranker,
         "candidate_count": len(passages)
