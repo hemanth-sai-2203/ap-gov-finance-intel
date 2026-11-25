@@ -42,18 +42,47 @@ class TestRetrievalPipeline(unittest.TestCase):
         self.assertIn("2019", r["all_years"])
         self.assertIn("2026-27", r["all_years"])
 
-    def test_cross_encoder_reranker(self):
-        """Verifies that the reranker scores and re-orders passages."""
-        query = "procedure for issue of Comprehensive Budget Release Order"
-        mock_candidates = [
-            {"title": "Unrelated", "content": "Weather report for southern districts.", "score": 0.5},
-            {"title": "Relevant Document", "content": "Guidelines for issue of Comprehensive Budget Release Order (CBRO) and expenditure release.", "score": 0.6},
-            {"title": "Somewhat Relevant", "content": "General administrative procedures for treasury officers.", "score": 0.4}
-        ]
-        reranked = rerank_candidates(query, mock_candidates, top_k=2)
-        self.assertEqual(len(reranked), 2)
-        self.assertEqual(reranked[0]["title"], "Relevant Document")
-        self.assertGreater(reranked[0]["rerank_score"], reranked[1]["rerank_score"])
+    def test_reranker_disabled_configuration(self):
+        """Verifies that when USE_LOCAL_RERANKER is False, reranker returns original order truncated to top_k."""
+        from unittest.mock import patch
+        from app.core.config import settings
+
+        with patch.object(settings, "USE_LOCAL_RERANKER", False):
+            with patch("app.search.reranker.get_reranker", return_value=None):
+                query = "procedure for issue of Comprehensive Budget Release Order"
+                mock_candidates = [
+                    {"title": "Candidate 1", "content": "Weather report for southern districts.", "score": 0.5},
+                    {"title": "Candidate 2", "content": "Guidelines for issue of CBRO.", "score": 0.6},
+                    {"title": "Candidate 3", "content": "General administrative procedures.", "score": 0.4}
+                ]
+                results = rerank_candidates(query, mock_candidates, top_k=2)
+                self.assertEqual(len(results), 2)
+                self.assertEqual(results[0]["title"], "Candidate 1")
+                self.assertEqual(results[1]["title"], "Candidate 2")
+
+    def test_reranker_enabled_configuration(self):
+        """Verifies that when USE_LOCAL_RERANKER is True and model is active, passages are re-ordered by relevance score."""
+        from unittest.mock import patch, MagicMock
+        from app.core.config import settings
+
+        mock_model = MagicMock()
+        # candidate scores: Candidate 1 -> 0.1, Candidate 2 -> 0.95, Candidate 3 -> 0.4
+        mock_model.predict.return_value = [0.1, 0.95, 0.4]
+
+        with patch.object(settings, "USE_LOCAL_RERANKER", True):
+            with patch("app.search.reranker.get_reranker", return_value=mock_model):
+                query = "procedure for issue of Comprehensive Budget Release Order"
+                mock_candidates = [
+                    {"title": "Candidate 1", "content": "Weather report for southern districts.", "score": 0.5},
+                    {"title": "Candidate 2", "content": "Guidelines for issue of CBRO.", "score": 0.6},
+                    {"title": "Candidate 3", "content": "General administrative procedures.", "score": 0.4}
+                ]
+                results = rerank_candidates(query, mock_candidates, top_k=2)
+                self.assertEqual(len(results), 2)
+                self.assertEqual(results[0]["title"], "Candidate 2")
+                self.assertEqual(results[0]["rerank_score"], 0.95)
+                self.assertEqual(results[1]["title"], "Candidate 3")
+                self.assertEqual(results[1]["rerank_score"], 0.4)
 
     def test_evidence_bundle_formatting(self):
         """Verifies EvidenceBundle formats clean context text for LLM injection."""

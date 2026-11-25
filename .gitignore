@@ -78,3 +78,6 @@ data/raw_documents/
 *.sqlite3
 *.db
 local_weaviate/
+
+# Evaluation run output artifacts
+data/evaluation/results/

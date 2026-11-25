@@ -100,6 +100,9 @@ def vector_search(
         logger.info(f"Vector search returned {len(results)} results for query: '{query[:60]}...'")
         return results
 
+    except Exception as e:
+        logger.error(f"Error during Weaviate vector search: {e}")
+        return []
     finally:
         if close_client and client:
             client.close()

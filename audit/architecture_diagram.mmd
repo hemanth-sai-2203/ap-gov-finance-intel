@@ -1,0 +1,90 @@
+flowchart TD
+    subgraph Client_Layer ["Client & Interface Layer"]
+        UI_Web["FastAPI Portal UI (app/ui/index.html)<br/>[Vanilla JS, Chart.js, Marked.js]"]
+        UI_Streamlit["Streamlit Dashboard (app/ui/streamlit_app.py)<br/>[Plotly Express, Pandas]"]
+    end
+
+    subgraph API_Layer ["API Layer (app/main.py)"]
+        FastAPI_App["FastAPI Application (Port 10000 / 8000)"]
+        EP_Query["POST /api/query"]
+        EP_Search["POST /api/search"]
+        EP_Health["GET /health"]
+        EP_Diag["GET /api/diagnostics"]
+        EP_Budget["GET /api/budget/*"]
+        EP_Docs["GET /api/documents"]
+    end
+
+    subgraph Orchestration ["Query Orchestration (app/core/)"]
+        Pipeline["query_pipeline.py: run_query()"]
+        LangGraph_Box["langgraph_workflow.py<br/><b>[DISCONNECTED / UNUSED IN API]</b>"]
+        style LangGraph_Box fill:#fbb,stroke:#f00,stroke-dasharray: 5 5
+    end
+
+    subgraph Routing ["Intent Routing & Normalization (app/search/query_router.py)"]
+        Router["route_query()"]
+        TypoFix["clean_query_text() (Regex & Phonetics)"]
+        EntityRes["Entity & Dept Alias Resolver"]
+        SynonymExp["Domain Synonym Expander"]
+    end
+
+    subgraph Retrieval_Layer ["Retrieval Engines (app/search/)"]
+        SQL_Engine["sql_engine.py: Deterministic SQL<br/>(get_department_allocation, get_total_budget)"]
+        Hybrid_Engine["hybrid_search.py: Weaviate Hybrid<br/>(Dense 768d + Sparse BM25, alpha=0.65)"]
+        PG_Fallback["postgres_search.py: Fallback ILIKE<br/>(Triggered when Weaviate offline)"]
+        RRF_Func["reciprocal_rank_fusion()<br/><b>[DISCONNECTED / UNUSED]</b>"]
+        style RRF_Func fill:#fbb,stroke:#f00,stroke-dasharray: 5 5
+        Reranker["reranker.py: ms-marco-MiniLM-L-6-v2<br/><b>[BYPASSED: USE_LOCAL_RERANKER=False]</b>"]
+        style Reranker fill:#fff3cd,stroke:#ffc107,stroke-dasharray: 5 5
+    end
+
+    subgraph Data_Storage ["Persistent Storage Layer"]
+        Postgres_DB[("Supabase PostgreSQL<br/>• documents<br/>• document_chunks (text only)<br/>• financial_records")]
+        Weaviate_Cloud[("Weaviate Cloud (Serverless)<br/>• Collection: GovIntelDocument<br/>• 768-dim Dense Vectors + BM25")]
+        Local_Disk[("Local Storage<br/>data/raw_pdfs/<br/>780 PDF files (2.46 GB)")]
+    end
+
+    subgraph Generation_Layer ["Synthesis & Grounding (app/core/llm_engine.py)"]
+        Prompt_Builder["Prompt Construction & Context Injection"]
+        Font_Decoder["text_decoder.py: decode_shifted_pdf_text()"]
+        Gemini_API["Google Gemini REST API<br/>(gemini-3.6-flash / 2.5-flash)"]
+        Fallback_Briefing["build_deterministic_briefing()<br/>(Zero-hallucination offline fallback)"]
+    end
+
+    subgraph Ingestion_Pipeline ["Ingestion & Preprocessing Pipeline"]
+        Scraper["scraper.py / audit_entire_portal.py"]
+        Downloader["downloader.py: download_pdf()"]
+        Loader["loader.py: PyMuPDFLoader + Telugu/Boilerplate Filter"]
+        Splitter["splitter.py: RecursiveCharacterTextSplitter (2000/400)"]
+        Embedder["embedder.py: BAAI/bge-base-en-v1.5 (HF API / Local ST)"]
+        Store["store.py: store_document_chunks()"]
+        
+        Broken_Ingest1["run_mass_ingestion.py<br/><b>[BROKEN: ImportError]</b>"]
+        style Broken_Ingest1 fill:#fbb,stroke:#f00,stroke-dasharray: 5 5
+        Broken_Ingest2["ingest_official_portal.py<br/><b>[BROKEN: ImportError]</b>"]
+        style Broken_Ingest2 fill:#fbb,stroke:#f00,stroke-dasharray: 5 5
+        Dead_Chunker["chunker.py<br/><b>[DEAD CODE: Unimported]</b>"]
+        style Dead_Chunker fill:#fbb,stroke:#f00,stroke-dasharray: 5 5
+    end
+
+    %% Connections
+    UI_Web --> EP_Query & EP_Search & EP_Health & EP_Budget & EP_Docs
+    UI_Streamlit --> EP_Query & EP_Health & EP_Budget & EP_Docs
+    EP_Query --> Pipeline
+    Pipeline --> Router
+    Router --> TypoFix --> EntityRes --> SynonymExp
+    SynonymExp -->|SQL / Comparison| SQL_Engine
+    SynonymExp -->|RAG / Hybrid| Hybrid_Engine
+    SQL_Engine --> Postgres_DB
+    Hybrid_Engine -->|Query Vector (embedder.py)| Weaviate_Cloud
+    Hybrid_Engine -.->|On Failure| PG_Fallback
+    PG_Fallback --> Postgres_DB
+    Hybrid_Engine --> Reranker
+    SQL_Engine & Reranker --> Prompt_Builder
+    Prompt_Builder --> Font_Decoder --> Gemini_API
+    Gemini_API -.->|Timeout / Error| Fallback_Briefing
+    Gemini_API & Fallback_Briefing --> Pipeline
+
+    %% Ingestion flow
+    Scraper --> Downloader --> Local_Disk
+    Downloader --> Loader --> Splitter --> Embedder --> Store
+    Store --> Weaviate_Cloud & Postgres_DB

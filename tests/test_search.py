@@ -26,42 +26,47 @@ test_queries = [
     ("Welfare & Schemes", "Farmer welfare Rythu Bharosa input subsidy allocations")
 ]
 
-print("\n" + "=" * 70)
-print("  MULTI-DOMAIN WEAVIATE VECTOR SEARCH TEST (768-dim bge-base-en-v1.5)")
-print("=" * 70)
+def main():
+    print("\n" + "=" * 70)
+    print("  MULTI-DOMAIN WEAVIATE VECTOR SEARCH TEST (768-dim bge-base-en-v1.5)")
+    print("=" * 70)
 
-client = weaviate.connect_to_weaviate_cloud(
-    cluster_url=WEAVIATE_URL,
-    auth_credentials=Auth.api_key(WEAVIATE_API_KEY)
-)
+    client = weaviate.connect_to_weaviate_cloud(
+        cluster_url=WEAVIATE_URL,
+        auth_credentials=Auth.api_key(WEAVIATE_API_KEY)
+    )
 
-try:
-    collection = client.collections.get(WEAVIATE_INDEX_NAME)
+    try:
+        collection = client.collections.get(WEAVIATE_INDEX_NAME)
 
-    for domain, query in test_queries:
-        print(f"\n[{domain.upper()}] \"{query}\"")
-        print("-" * 70)
+        for domain, query in test_queries:
+            print(f"\n[{domain.upper()}] \"{query}\"")
+            print("-" * 70)
 
-        query_vector = embed_texts([query])[0]
+            query_vector = embed_texts([query])[0]
 
-        results = collection.query.near_vector(
-            near_vector=query_vector,
-            limit=2,
-            return_metadata=MetadataQuery(distance=True),
-            return_properties=["title", "category", "financial_year", "page_number", "content"]
-        )
+            results = collection.query.near_vector(
+                near_vector=query_vector,
+                limit=2,
+                return_metadata=MetadataQuery(distance=True),
+                return_properties=["title", "category", "financial_year", "page_number", "content"]
+            )
 
-        for i, obj in enumerate(results.objects, 1):
-            p = obj.properties
-            dist = obj.metadata.distance
-            snippet = p.get("content", "")[:220].replace("\n", " ")
-            print(f"  [{i}] [{p.get('category')}] {p.get('title')[:35]} | Year: {p.get('financial_year','N/A')} | Page: {p.get('page_number','?')} | Distance: {dist:.4f}")
-            print(f"      \"{snippet}...\"\n")
+            for i, obj in enumerate(results.objects, 1):
+                p = obj.properties
+                dist = obj.metadata.distance
+                snippet = p.get("content", "")[:220].replace("\n", " ")
+                print(f"  [{i}] [{p.get('category')}] {p.get('title')[:35]} | Year: {p.get('financial_year','N/A')} | Page: {p.get('page_number','?')} | Distance: {dist:.4f}")
+                print(f"      \"{snippet}...\"\n")
 
-finally:
-    client.close()
+    finally:
+        client.close()
 
-print("=" * 70)
-print("[OK] All domain searches verified successfully!")
-print("=" * 70 + "\n")
+    print("=" * 70)
+    print("[OK] All domain searches verified successfully!")
+    print("=" * 70 + "\n")
+
+
+if __name__ == "__main__":
+    main()
 

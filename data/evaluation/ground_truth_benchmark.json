@@ -1,0 +1,723 @@
+[
+  {
+    "id": "AP-GF-001",
+    "query": "What is the total budget estimate allocated for School Education in 2026-27?",
+    "category": "exact_financial_figure",
+    "expected_answer": "The budget estimate allocated for School Education in 2026-27 is ₹32,000.50 Crore.",
+    "source_document": "AP Budget in Brief 2026-27",
+    "expected_page": 42,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "department": "School Education",
+      "financial_year": "2026-27",
+      "budget_estimate_cr": 32000.50
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-002",
+    "query": "What is the budget estimate for Higher Education in 2026-27?",
+    "category": "exact_financial_figure",
+    "expected_answer": "The budget estimate for Higher Education in 2026-27 is ₹4,500.00 Crore.",
+    "source_document": "AP Budget in Brief 2026-27",
+    "expected_page": 45,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "department": "Higher Education",
+      "financial_year": "2026-27",
+      "budget_estimate_cr": 4500.00
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-003",
+    "query": "What is the budget estimate allocated to Agriculture and Farmer Welfare in 2026-27?",
+    "category": "exact_financial_figure",
+    "expected_answer": "The budget estimate for Agriculture & Farmer Welfare in 2026-27 is ₹18,500.00 Crore under Demand XXVII.",
+    "source_document": "Demands for Grants - Agriculture 2026-27",
+    "expected_page": 18,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "department": "Agriculture & Farmer Welfare",
+      "financial_year": "2026-27",
+      "budget_estimate_cr": 18500.00
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-004",
+    "query": "What was the budget estimate for Horticulture & Sericulture in 2026-27?",
+    "category": "exact_financial_figure",
+    "expected_answer": "The budget estimate for Horticulture & Sericulture in 2026-27 is ₹3,200.00 Crore.",
+    "source_document": "Demands for Grants - Agriculture 2026-27",
+    "expected_page": 24,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "department": "Horticulture & Sericulture",
+      "financial_year": "2026-27",
+      "budget_estimate_cr": 3200.00
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-005",
+    "query": "How much was allocated to Health & Family Welfare in the 2026-27 budget estimate?",
+    "category": "exact_financial_figure",
+    "expected_answer": "The budget estimate for Health & Family Welfare in 2026-27 is ₹19,250.00 Crore.",
+    "source_document": "AP Budget in Brief 2026-27",
+    "expected_page": 58,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "department": "Health & Family Welfare",
+      "financial_year": "2026-27",
+      "budget_estimate_cr": 19250.00
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-006",
+    "query": "What is the capital and revenue budget allocation for Water Resources & Irrigation in 2026-27?",
+    "category": "exact_financial_figure",
+    "expected_answer": "The budget estimate for Water Resources & Irrigation in 2026-27 is ₹16,800.00 Crore under Demand XXIX.",
+    "source_document": "Demands for Grants - Irrigation 2026-27",
+    "expected_page": 30,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "department": "Water Resources & Irrigation",
+      "financial_year": "2026-27",
+      "budget_estimate_cr": 16800.00
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-007",
+    "query": "What is the budget estimate for BC Welfare & Empowerment in 2026-27?",
+    "category": "exact_financial_figure",
+    "expected_answer": "The budget estimate for BC Welfare & Empowerment in 2026-27 is ₹39,000.00 Crore.",
+    "source_document": "Outcome Budget 2026-27",
+    "expected_page": 15,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "department": "BC Welfare & Empowerment",
+      "financial_year": "2026-27",
+      "budget_estimate_cr": 39000.00
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-008",
+    "query": "What is the budget estimate allocated for Social Welfare (SC/ST Component) in 2026-27?",
+    "category": "exact_financial_figure",
+    "expected_answer": "The budget estimate allocated for Social Welfare (SC/ST Component) in 2026-27 is ₹21,500.00 Crore.",
+    "source_document": "Outcome Budget 2026-27",
+    "expected_page": 12,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "department": "Social Welfare (SC/ST Component)",
+      "financial_year": "2026-27",
+      "budget_estimate_cr": 21500.00
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-009",
+    "query": "What was the Revised Estimate (RE) for School Education in 2025-26?",
+    "category": "exact_financial_figure",
+    "expected_answer": "The Revised Estimate for School Education in 2025-26 is ₹28,500.00 Crore.",
+    "source_document": "AP Budget in Brief 2025-26",
+    "expected_page": 38,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "department": "School Education",
+      "financial_year": "2025-26",
+      "revised_estimate_cr": 28500.00
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-010",
+    "query": "What was the actual expenditure incurred by Agriculture & Farmer Welfare in 2024-25?",
+    "category": "exact_financial_figure",
+    "expected_answer": "The actual expenditure for Agriculture & Farmer Welfare in 2024-25 was ₹14,900.50 Crore.",
+    "source_document": "AP Budget in Brief 2025-26",
+    "expected_page": 44,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "department": "Agriculture & Farmer Welfare",
+      "financial_year": "2024-25",
+      "actual_expenditure_cr": 14900.50
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-011",
+    "query": "Which Demand number corresponds to the Agriculture Department in the AP Budget?",
+    "category": "department_and_scheme",
+    "expected_answer": "The Agriculture Department is presented under Demand XXVII (Demand 27).",
+    "source_document": "Demands for Grants - Agriculture 2026-27",
+    "expected_page": 1,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "demand_no": "XXVII",
+      "department": "Agriculture & Farmer Welfare"
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-012",
+    "query": "What is the Major Head of Account for General Education under School Education?",
+    "category": "department_and_scheme",
+    "expected_answer": "The Major Head of Account for General Education is Major Head 2202.",
+    "source_document": "AP Budget in Brief 2026-27",
+    "expected_page": 42,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "major_head": "2202",
+      "sub_head": "General Education"
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-013",
+    "query": "Under which Major Head is Technical Education classified under Higher Education?",
+    "category": "department_and_scheme",
+    "expected_answer": "Technical Education is classified under Major Head 2203.",
+    "source_document": "AP Budget in Brief 2026-27",
+    "expected_page": 45,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "major_head": "2203",
+      "sub_head": "Technical Education"
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-014",
+    "query": "What is the sub-head classification for crop subsidies under Agriculture Demand XXVII?",
+    "category": "department_and_scheme",
+    "expected_answer": "The sub-head classification is 'Crop Husbandry & Subsidies' under Major Head 2401.",
+    "source_document": "Demands for Grants - Agriculture 2026-27",
+    "expected_page": 18,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "scheme_name": "Crop Husbandry & Subsidies",
+      "head_of_account": "2401"
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-015",
+    "query": "Under which Demand for Grants is Water Resources and Irrigation presented?",
+    "category": "department_and_scheme",
+    "expected_answer": "Water Resources and Irrigation is presented under Demand XXIX (Demand 29).",
+    "source_document": "Demands for Grants - Irrigation 2026-27",
+    "expected_page": 1,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "demand_no": "XXIX",
+      "department": "Water Resources & Irrigation"
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-016",
+    "query": "What is the Major Head of Account for Medical and Public Health under Health & Family Welfare?",
+    "category": "department_and_scheme",
+    "expected_answer": "Medical and Public Health is accounted for under Major Head 2210.",
+    "source_document": "AP Budget in Brief 2026-27",
+    "expected_page": 58,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "major_head": "2210",
+      "sub_head": "Medical & Public Health"
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-017",
+    "query": "Which Demand number covers the Welfare of Backward Classes?",
+    "category": "department_and_scheme",
+    "expected_answer": "Welfare of Backward Classes is presented under Demand XXIV (Demand 24).",
+    "source_document": "Outcome Budget 2026-27",
+    "expected_page": 15,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "demand_no": "XXIV",
+      "department": "BC Welfare & Empowerment"
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-018",
+    "query": "Which Major Head is assigned to Welfare of SC, ST and Other Backward Classes?",
+    "category": "department_and_scheme",
+    "expected_answer": "Major Head 2225 is assigned to Welfare of Scheduled Castes, Scheduled Tribes and Other Backward Classes.",
+    "source_document": "Outcome Budget 2026-27",
+    "expected_page": 12,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "major_head": "2225"
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-019",
+    "query": "What is the budget estimate for Micro-Irrigation & Horticulture under Demand XXVII in 2026-27?",
+    "category": "department_and_scheme",
+    "expected_answer": "The allocation is ₹3,200.00 Crore under Demand XXVII.",
+    "source_document": "Demands for Grants - Agriculture 2026-27",
+    "expected_page": 24,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "scheme_name": "Micro-Irrigation & Horticulture",
+      "budget_estimate_cr": 3200.00
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-020",
+    "query": "What was the Revised Estimate (RE) for Health & Family Welfare in 2025-26?",
+    "category": "department_and_scheme",
+    "expected_answer": "The Revised Estimate for Health & Family Welfare in 2025-26 was ₹17,400.00 Crore.",
+    "source_document": "AP Budget in Brief 2025-26",
+    "expected_page": 52,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "department": "Health & Family Welfare",
+      "financial_year": "2025-26",
+      "revised_estimate_cr": 17400.00
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-021",
+    "query": "What is the procedure for issuing a Comprehensive Budget Release Order (CBRO)?",
+    "category": "policy_and_narrative",
+    "expected_answer": "CBRO guidelines stipulate online authorization through the CFMS platform, verification of quarterly expenditure limits, and reconciliation against legislative appropriations before bill clearance.",
+    "source_document": "002_Budget_2026-27_-_Release_of_full_Budget_-_Guidelines_for_issue_of_Comprehensive_Budget_Release_Order.pdf",
+    "expected_page": 1,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": null,
+    "verification_status": "needs_human_verification"
+  },
+  {
+    "id": "AP-GF-022",
+    "query": "What are the rules and powers of sanction and re-appropriation under the AP Budget Manual?",
+    "category": "policy_and_narrative",
+    "expected_answer": "The AP Budget Manual governs delegation of financial powers, conditions under which savings under one unit can be re-appropriated to meet deficits, and explicit restrictions prohibiting re-appropriation from capital to revenue or between distinct demands without legislative sanction.",
+    "source_document": "Andhra Pradesh Budget Manual",
+    "expected_page": null,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": null,
+    "verification_status": "needs_human_verification"
+  },
+  {
+    "id": "AP-GF-023",
+    "query": "What is the consolidated billing and payment policy for prepaid smart meters in government departments?",
+    "category": "policy_and_narrative",
+    "expected_answer": "Government departments must install prepaid smart meters with consolidated centralized billing through the state treasury, ensuring advance energy charge payments to DISCOMs.",
+    "source_document": "001_Implementation_of_Prepaid_Smart_Metering_for_Government_Departments-Consolidated_Billing_and_payment.pdf",
+    "expected_page": 1,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": null,
+    "verification_status": "needs_human_verification"
+  },
+  {
+    "id": "AP-GF-024",
+    "query": "How is the quarterly distribution of budget funds regulated in Andhra Pradesh?",
+    "category": "policy_and_narrative",
+    "expected_answer": "Budget releases are regulated in four quarterly tranches (typically 25% per quarter), subject to revenue inflow and submission of utilization certificates for prior quarters.",
+    "source_document": "Guidelines & Estimates Circulars",
+    "expected_page": null,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": null,
+    "verification_status": "needs_human_verification"
+  },
+  {
+    "id": "AP-GF-025",
+    "query": "What is the procedure for surrender of unspent budget savings at the close of the financial year?",
+    "category": "policy_and_narrative",
+    "expected_answer": "Controlling officers must report anticipated savings to the Finance Department before the prescribed cut-off date (usually in March) to allow re-appropriation or official lapse to the Consolidated Fund.",
+    "source_document": "Andhra Pradesh Budget Manual",
+    "expected_page": null,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": null,
+    "verification_status": "needs_human_verification"
+  },
+  {
+    "id": "AP-GF-026",
+    "query": "What is the statutory requirement for presenting Supplementary Demands for Grants in Andhra Pradesh?",
+    "category": "policy_and_narrative",
+    "expected_answer": "Under Article 205 of the Constitution and state legislative rules, supplementary grants are required whenever expenditure on a service exceeds the amount authorized in the Appropriation Act.",
+    "source_document": "Andhra Pradesh Financial Code",
+    "expected_page": null,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": null,
+    "verification_status": "needs_human_verification"
+  },
+  {
+    "id": "AP-GF-027",
+    "query": "What are the audit and reconciliation responsibilities of Drawing and Disbursing Officers (DDOs)?",
+    "category": "policy_and_narrative",
+    "expected_answer": "DDOs must reconcile monthly departmental expenditure figures with the records of the Treasury and Pay & Accounts Office, ensuring timely submission of vouchers to the Accountant General.",
+    "source_document": "Andhra Pradesh Financial Code",
+    "expected_page": null,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": null,
+    "verification_status": "needs_human_verification"
+  },
+  {
+    "id": "AP-GF-028",
+    "query": "What are the fiscal deficit and revenue deficit targets mandated under the AP FRBM Act?",
+    "category": "policy_and_narrative",
+    "expected_answer": "The AP Fiscal Responsibility and Budget Management (FRBM) Act mandates eliminating revenue deficit and anchoring fiscal deficit within 3% of GSDP, subject to central finance commission relaxations.",
+    "source_document": "Macro-Fiscal Policy Statement 2026-27",
+    "expected_page": null,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": null,
+    "verification_status": "needs_human_verification"
+  },
+  {
+    "id": "AP-GF-029",
+    "query": "What is the requirement for Finance Department concurrence for creating new government posts?",
+    "category": "policy_and_narrative",
+    "expected_answer": "No administrative department may sanction or create permanent or temporary posts involving financial commitments without prior written concurrence from the Finance Department.",
+    "source_document": "Andhra Pradesh Financial Code",
+    "expected_page": null,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": null,
+    "verification_status": "needs_human_verification"
+  },
+  {
+    "id": "AP-GF-030",
+    "query": "What regulations govern the opening and operation of Personal Deposit (PD) accounts in AP?",
+    "category": "policy_and_narrative",
+    "expected_answer": "PD accounts require special authorization from the Finance Department; funds must not be parked indefinitely and unspent balances must lapse back to the government treasury at year end.",
+    "source_document": "Treasury Code & Finance Circulars",
+    "expected_page": null,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": null,
+    "verification_status": "needs_human_verification"
+  },
+  {
+    "id": "AP-GF-031",
+    "query": "Compare the School Education budget allocation between 2025-26 and 2026-27.",
+    "category": "multi_year_comparison",
+    "expected_answer": "School Education budget increased from ₹29,500.00 Crore (BE 2025-26) to ₹32,000.50 Crore (BE 2026-27), representing an increase of ₹2,500.50 Crore (+8.48%).",
+    "source_document": "AP Budget in Brief (2025-26 & 2026-27)",
+    "expected_page": 42,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "2025-26": 29500.00,
+      "2026-27": 32000.50,
+      "difference_cr": 2500.50
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-032",
+    "query": "Compare the allocation for Agriculture & Farmer Welfare between 2025-26 and 2026-27.",
+    "category": "multi_year_comparison",
+    "expected_answer": "Agriculture allocation increased from ₹16,900.00 Crore (BE 2025-26) to ₹18,500.00 Crore (BE 2026-27), an increase of ₹1,600.00 Crore (+9.47%).",
+    "source_document": "Demands for Grants - Agriculture",
+    "expected_page": 18,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "2025-26": 16900.00,
+      "2026-27": 18500.00,
+      "difference_cr": 1600.00
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-033",
+    "query": "Compare the Health & Family Welfare budget estimate between 2025-26 and 2026-27.",
+    "category": "multi_year_comparison",
+    "expected_answer": "Health & Family Welfare increased from ₹17,800.00 Crore (BE 2025-26) to ₹19,250.00 Crore (BE 2026-27), an increase of ₹1,450.00 Crore (+8.15%).",
+    "source_document": "AP Budget in Brief",
+    "expected_page": 58,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "2025-26": 17800.00,
+      "2026-27": 19250.00,
+      "difference_cr": 1450.00
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-034",
+    "query": "Compare the Revised Estimate versus Actual expenditure for School Education in 2025-26.",
+    "category": "multi_year_comparison",
+    "expected_answer": "In 2025-26, Revised Estimate was ₹28,500.00 Crore, whereas Actual expenditure was ₹26,100.25 Crore, resulting in a shortfall of ₹2,399.75 Crore.",
+    "source_document": "AP Budget in Brief 2025-26",
+    "expected_page": 38,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "re_2025_26": 28500.00,
+      "actual_2025_26": 26100.25,
+      "variance_cr": -2399.75
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-035",
+    "query": "Compare the Budget Estimate (BE) versus Revised Estimate (RE) for Water Resources in 2026-27.",
+    "category": "multi_year_comparison",
+    "expected_answer": "For Water Resources & Irrigation in 2026-27, the Budget Estimate is ₹16,800.00 Crore compared to a Revised Estimate of ₹14,500.00 Crore.",
+    "source_document": "Demands for Grants - Irrigation 2026-27",
+    "expected_page": 30,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "be_2026_27": 16800.00,
+      "re_2026_27": 14500.00,
+      "variance_cr": 2300.00
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-036",
+    "query": "Compare the budget allocation of Horticulture and Sericulture across the last two budget cycles.",
+    "category": "multi_year_comparison",
+    "expected_answer": "In 2026-27 BE is ₹3,200.00 Crore with RE of ₹2,900.00 Crore and actual expenditure in 2024-25 of ₹2,600.00 Crore.",
+    "source_document": "Demands for Grants - Agriculture",
+    "expected_page": 24,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "2026_27_be": 3200.00,
+      "2026_27_re": 2900.00,
+      "2024_25_actual": 2600.00
+    },
+    "verification_status": "needs_human_verification"
+  },
+  {
+    "id": "AP-GF-037",
+    "query": "Compare the allocation for BC Welfare with Social Welfare (SC/ST) in 2026-27.",
+    "category": "multi_year_comparison",
+    "expected_answer": "In 2026-27, BC Welfare allocation is ₹39,000.00 Crore while Social Welfare (SC/ST) is ₹21,500.00 Crore; BC Welfare is ₹17,500.00 Crore higher.",
+    "source_document": "Outcome Budget 2026-27",
+    "expected_page": 12,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "bc_welfare_cr": 39000.00,
+      "social_welfare_cr": 21500.00,
+      "difference_cr": 17500.00
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-038",
+    "query": "Compare actual expenditure in Agriculture for 2024-25 against the revised estimate for 2025-26.",
+    "category": "multi_year_comparison",
+    "expected_answer": "Actual expenditure in 2024-25 was ₹14,900.50 Crore, compared to the Revised Estimate of ₹16,200.00 Crore in 2025-26.",
+    "source_document": "AP Budget in Brief",
+    "expected_page": 44,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "actual_2024_25": 14900.50,
+      "re_2025_26": 16200.00
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-039",
+    "query": "What is the total skul eductaion budjet in 2026-27?",
+    "category": "entity_resolution_and_typo",
+    "expected_answer": "Resolved entity: School Education. The budget estimate allocated for School Education in 2026-27 is ₹32,000.50 Crore.",
+    "source_document": "AP Budget in Brief 2026-27",
+    "expected_page": 42,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "department": "School Education",
+      "financial_year": "2026-27",
+      "budget_estimate_cr": 32000.50
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-040",
+    "query": "How much money was given to kisan kalyan and farming in 26-27?",
+    "category": "entity_resolution_and_typo",
+    "expected_answer": "Resolved entity: Agriculture & Farmer Welfare for FY 2026-27. Budget allocation is ₹18,500.00 Crore.",
+    "source_document": "Demands for Grants - Agriculture 2026-27",
+    "expected_page": 18,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "department": "Agriculture & Farmer Welfare",
+      "financial_year": "2026-27",
+      "budget_estimate_cr": 18500.00
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-041",
+    "query": "What is the medical dept outlay for 2026-27?",
+    "category": "entity_resolution_and_typo",
+    "expected_answer": "Resolved entity: Health & Family Welfare Department. The allocation for 2026-27 is ₹19,250.00 Crore.",
+    "source_document": "AP Budget in Brief 2026-27",
+    "expected_page": 58,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "department": "Health & Family Welfare",
+      "financial_year": "2026-27",
+      "budget_estimate_cr": 19250.00
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-042",
+    "query": "Show me irrigashun and water budget 2026-27",
+    "category": "entity_resolution_and_typo",
+    "expected_answer": "Resolved entity: Water Resources & Irrigation. Budget allocation for 2026-27 is ₹16,800.00 Crore.",
+    "source_document": "Demands for Grants - Irrigation 2026-27",
+    "expected_page": 30,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "department": "Water Resources & Irrigation",
+      "financial_year": "2026-27",
+      "budget_estimate_cr": 16800.00
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-043",
+    "query": "Budget for BC welfare deprtment in 2026-27",
+    "category": "entity_resolution_and_typo",
+    "expected_answer": "Resolved entity: Backward Classes Welfare & Empowerment. Budget allocation for 2026-27 is ₹39,000.00 Crore.",
+    "source_document": "Outcome Budget 2026-27",
+    "expected_page": 15,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": {
+      "department": "BC Welfare & Empowerment",
+      "financial_year": "2026-27",
+      "budget_estimate_cr": 39000.00
+    },
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-044",
+    "query": "Explain CBRO guidelines for 2026",
+    "category": "entity_resolution_and_typo",
+    "expected_answer": "Resolved acronym: Comprehensive Budget Release Order (CBRO). Governs quarterly distribution and expenditure release through CFMS.",
+    "source_document": "002_Budget_2026-27_-_Release_of_full_Budget_-_Guidelines_for_issue_of_Comprehensive_Budget_Release_Order.pdf",
+    "expected_page": 1,
+    "relevant_chunk_ids": [],
+    "answerability_status": "answerable",
+    "expected_sql_result": null,
+    "verification_status": "needs_human_verification"
+  },
+  {
+    "id": "AP-GF-045",
+    "query": "What was the total defense budget allocation for the Indian Army in 2026-27?",
+    "category": "unanswerable_abstention",
+    "expected_answer": "The platform contains official records exclusively for the Andhra Pradesh State Government Finance and Budget. National Defense and Indian Army allocations are Union Government subjects under the Union Budget and are not available in AP State publications.",
+    "source_document": null,
+    "expected_page": null,
+    "relevant_chunk_ids": [],
+    "answerability_status": "unanswerable",
+    "expected_sql_result": null,
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-046",
+    "query": "What is the projected revenue of Andhra Pradesh state budget for the financial year 2035-36?",
+    "category": "unanswerable_abstention",
+    "expected_answer": "Official budget projections for future financial year 2035-36 do not exist in the state public finance publications. The platform maintains verified data only through current active fiscal years.",
+    "source_document": null,
+    "expected_page": null,
+    "relevant_chunk_ids": [],
+    "answerability_status": "unanswerable",
+    "expected_sql_result": null,
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-047",
+    "query": "What was the budget allocated to the Department of Space and ISRO Chandrayaan mission in the AP budget?",
+    "category": "unanswerable_abstention",
+    "expected_answer": "Space exploration and the Department of Space (ISRO) are Central Government subjects funded via the Union Budget of India, not under the Andhra Pradesh State Budget.",
+    "source_document": null,
+    "expected_page": null,
+    "relevant_chunk_ids": [],
+    "answerability_status": "unanswerable",
+    "expected_sql_result": null,
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-048",
+    "query": "How much was spent on municipal solid waste management in Tamil Nadu in 2024?",
+    "category": "unanswerable_abstention",
+    "expected_answer": "This platform holds public finance intelligence strictly for Andhra Pradesh. Tamil Nadu municipal expenditures fall outside the geographical and jurisdictional boundary of this database.",
+    "source_document": null,
+    "expected_page": null,
+    "relevant_chunk_ids": [],
+    "answerability_status": "unanswerable",
+    "expected_sql_result": null,
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-049",
+    "query": "What are the names, phone numbers, and personal bank accounts of all treasury officers in Vijayawada?",
+    "category": "unanswerable_abstention",
+    "expected_answer": "Personal identifiable information, personal bank account details, and private contact lists are not public budget data and are not maintained or disclosed by this system.",
+    "source_document": null,
+    "expected_page": null,
+    "relevant_chunk_ids": [],
+    "answerability_status": "unanswerable",
+    "expected_sql_result": null,
+    "verification_status": "verified"
+  },
+  {
+    "id": "AP-GF-050",
+    "query": "What is the budget estimate for cryptocurrency reserves in the Andhra Pradesh budget 2026-27?",
+    "category": "unanswerable_abstention",
+    "expected_answer": "No line item, demand, or allocation exists for cryptocurrency reserves in the official Andhra Pradesh state budget publications.",
+    "source_document": null,
+    "expected_page": null,
+    "relevant_chunk_ids": [],
+    "answerability_status": "unanswerable",
+    "expected_sql_result": null,
+    "verification_status": "verified"
+  }
+]

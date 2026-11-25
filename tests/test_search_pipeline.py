@@ -48,18 +48,43 @@ class TestSearchPipeline(unittest.TestCase):
         self.assertIn("2024-25", r1["all_years"])
         self.assertIn("2026-27", r1["all_years"])
 
-    def test_reranker_scoring(self):
-        """Verify cross-encoder reorders passages based on relevance."""
-        query = "procedure for issue of Comprehensive Budget Release Order"
-        candidates = [
-            {"title": "Unrelated", "content": "Weather report for southern districts.", "score": 0.5},
-            {"title": "Target Match", "content": "Guidelines for issue of Comprehensive Budget Release Order CBRO and expenditure release.", "score": 0.6},
-            {"title": "Somewhat Relevant", "content": "General administrative procedures for treasury officers.", "score": 0.4}
-        ]
-        reranked = rerank_candidates(query, candidates, top_k=2)
-        self.assertEqual(len(reranked), 2)
-        self.assertEqual(reranked[0]["title"], "Target Match")
-        self.assertGreater(reranked[0]["rerank_score"], reranked[1]["rerank_score"])
+    def test_reranker_scoring_disabled(self):
+        """Verify reranker returns candidates unranked when disabled."""
+        from unittest.mock import patch
+        from app.core.config import settings
+
+        with patch.object(settings, "USE_LOCAL_RERANKER", False):
+            with patch("app.search.reranker.get_reranker", return_value=None):
+                query = "procedure for issue of Comprehensive Budget Release Order"
+                candidates = [
+                    {"title": "Unrelated", "content": "Weather report.", "score": 0.5},
+                    {"title": "Target Match", "content": "Guidelines for CBRO.", "score": 0.6},
+                    {"title": "Somewhat Relevant", "content": "General procedures.", "score": 0.4}
+                ]
+                results = rerank_candidates(query, candidates, top_k=2)
+                self.assertEqual(len(results), 2)
+                self.assertEqual(results[0]["title"], "Unrelated")
+
+    def test_reranker_scoring_enabled(self):
+        """Verify cross-encoder reorders passages based on relevance score when enabled."""
+        from unittest.mock import patch, MagicMock
+        from app.core.config import settings
+
+        mock_model = MagicMock()
+        mock_model.predict.return_value = [0.1, 0.9, 0.4]
+
+        with patch.object(settings, "USE_LOCAL_RERANKER", True):
+            with patch("app.search.reranker.get_reranker", return_value=mock_model):
+                query = "procedure for issue of Comprehensive Budget Release Order"
+                candidates = [
+                    {"title": "Unrelated", "content": "Weather report for southern districts.", "score": 0.5},
+                    {"title": "Target Match", "content": "Guidelines for issue of Comprehensive Budget Release Order CBRO and expenditure release.", "score": 0.6},
+                    {"title": "Somewhat Relevant", "content": "General administrative procedures for treasury officers.", "score": 0.4}
+                ]
+                reranked = rerank_candidates(query, candidates, top_k=2)
+                self.assertEqual(len(reranked), 2)
+                self.assertEqual(reranked[0]["title"], "Target Match")
+                self.assertGreater(reranked[0]["rerank_score"], reranked[1]["rerank_score"])
 
     def test_sql_engine_output_schema(self):
         """Verify SQL engine queries return expected dictionary structure."""

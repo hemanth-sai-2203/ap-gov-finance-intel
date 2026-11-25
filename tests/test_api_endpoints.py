@@ -4,6 +4,7 @@ FastAPI REST Endpoints Verification Suite with In-Memory SQLite Mock Fixture.
 import sys
 import os
 import unittest
+from unittest.mock import patch, MagicMock
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
@@ -89,14 +90,75 @@ class TestFastAPIEndpoints(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         self.assertIn("text/html", r.headers.get("content-type", ""))
 
-    def test_health_endpoint(self):
-        """Verify GET /health returns system status."""
+    @patch("app.main.postgres_health_check")
+    @patch("app.core.weaviate_client.get_weaviate_client")
+    def test_health_endpoint(self, mock_get_weaviate, mock_pg_check):
+        """Verify GET /health returns system status without external network dependencies."""
+        mock_pg_check.return_value = {
+            "postgres_status": "ok",
+            "document_count": 1,
+            "chunk_count": 120
+        }
+        mock_wv = MagicMock()
+        mock_coll = MagicMock()
+        mock_coll.aggregate.over_all.return_value = MagicMock(total_count=120)
+        mock_wv.collections.get.return_value = mock_coll
+        mock_get_weaviate.return_value = mock_wv
+
         r = self.client.get("/health")
         self.assertEqual(r.status_code, 200)
         data = r.json()
         self.assertEqual(data.get("status"), "healthy")
         self.assertIn("database", data)
         self.assertEqual(data["database"]["total_documents"], 1)
+        self.assertEqual(data["vector_store"]["weaviate_cloud"], "connected")
+        self.assertEqual(data["vector_store"]["total_vectors"], 120)
+
+    @patch("app.main.run_query")
+    def test_query_endpoint_offline(self, mock_run_query):
+        """Verify POST /api/query runs end-to-end question answering pipeline with mock."""
+        mock_run_query.return_value = {
+            "answer": "The School Education budget for 2026-27 is ₹32,000.50 Crore.",
+            "query_type": "sql",
+            "citations": [
+                {
+                    "citation_label": "[Source: AP Budget in Brief 2026-27, 2026-27, Page 12]",
+                    "document": "AP Budget in Brief 2026-27",
+                    "financial_year": "2026-27",
+                    "page": 12
+                }
+            ],
+            "model_used": "deterministic-sql-briefing",
+            "retrieved_passages_count": 1
+        }
+        payload = {"query": "What is the education budget in 2026-27?", "financial_year": "2026-27"}
+        r = self.client.post("/api/query", json=payload)
+        self.assertEqual(r.status_code, 200)
+        data = r.json()
+        self.assertIn("answer", data)
+        self.assertEqual(data["query_type"], "sql")
+        self.assertEqual(len(data["citations"]), 1)
+
+    @patch("app.main.hybrid_search")
+    def test_search_endpoint_offline(self, mock_hybrid):
+        """Verify POST /api/search returns hybrid search passages with mock."""
+        mock_hybrid.return_value = [
+            {
+                "rank": 1,
+                "title": "AP Budget Speech 2026-27",
+                "content": "Key priorities include agriculture and irrigation infrastructure.",
+                "financial_year": "2026-27",
+                "page_number": 5,
+                "score": 0.88
+            }
+        ]
+        payload = {"query": "agriculture priorities", "top_k": 5}
+        r = self.client.post("/api/search", json=payload)
+        self.assertEqual(r.status_code, 200)
+        data = r.json()
+        self.assertIn("results", data)
+        self.assertEqual(len(data["results"]), 1)
+        self.assertEqual(data["results"][0]["title"], "AP Budget Speech 2026-27")
 
     def test_stats_endpoint(self):
         """Verify GET /api/stats returns document count distribution."""
