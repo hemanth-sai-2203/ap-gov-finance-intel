@@ -77,13 +77,15 @@ class TestRetrievalBenchmarkReadiness(unittest.TestCase):
         # When force=False, returns None without loading model
         self.assertIsNone(get_reranker(force=False))
 
-        # When force=True, instantiates CrossEncoder
-        with patch("app.search.reranker._reranker_instance", None):
-            with patch("sentence_transformers.CrossEncoder", create=True) as mock_ce:
-                mock_model = MagicMock()
-                mock_ce.return_value = mock_model
+        # When force=True, instantiates CrossEncoder via mocked sentence_transformers module
+        mock_model = MagicMock()
+        mock_ce_cls = MagicMock(return_value=mock_model)
+        mock_st = MagicMock(CrossEncoder=mock_ce_cls)
+        with patch.dict(sys.modules, {"sentence_transformers": mock_st}):
+            with patch("app.search.reranker._reranker_instance", None):
                 reranker = get_reranker(force=True)
                 self.assertIsNotNone(reranker)
+                self.assertEqual(reranker, mock_model)
 
         # Test rerank_candidates with force_reranker=True
         mock_model = MagicMock()
