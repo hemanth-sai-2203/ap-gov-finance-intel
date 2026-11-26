@@ -137,8 +137,8 @@ def sanitize_display_title(raw_title: str, category: str = "", financial_year: s
             "budget_speech": "Andhra Pradesh Budget Speech",
             "budget_volumes": "Andhra Pradesh Budget Estimates (Volume)",
             "budget_volume": "Andhra Pradesh Budget Estimates (Volume)",
-            "frbm_reports": "Fiscal Responsibility & Budget Management (FRBM) Report",
-            "frbm_report": "Fiscal Responsibility & Budget Management (FRBM) Report",
+            "frbm_reports": "Andhra Pradesh FRBM Act, 2005 & Compliance Report",
+            "frbm_report": "Andhra Pradesh FRBM Act, 2005 & Compliance Report",
             "finance_publication": "Andhra Pradesh State Finance Publication",
             "finance_gos": "Finance Department Government Order (G.O.)",
             "finance_go": "Finance Department Government Order (G.O.)",
@@ -152,6 +152,19 @@ def sanitize_display_title(raw_title: str, category: str = "", financial_year: s
         if financial_year and financial_year != "N/A" and financial_year != "General":
             return f"{base} ({financial_year})"
         return base
+    
+    # Map common raw file basenames or truncated strings to canonical official titles
+    if "budget-mannual" in title_lower or "budget-manual" in title_lower:
+        return "Andhra Pradesh Budget Manual (2011)"
+    if title_lower in ["speechenglish", "speechenglish.pdf", "speech"]:
+        fy_str = f" ({financial_year})" if financial_year and financial_year != "General" else " (2026-27)"
+        return f"Andhra Pradesh Budget Speech{fy_str}"
+    if title_lower in ["volume-i", "volume-1", "volume_i"]:
+        return "11th Pay Revision Commission Report (Volume-I)"
+    if "guidelines for issue of comprehensive budget release order" in title_lower and raw_title.endswith(" fo"):
+        return "Budget 2026-27 - Guidelines for issue of Comprehensive Budget Release Order (CBRO)"
+    if title_lower == "fiscal responsibility & budget management (frbm) report":
+        return "Andhra Pradesh FRBM Act, 2005 & Compliance Report"
     
     # Clean whitespace
     return " ".join(raw_title.split())

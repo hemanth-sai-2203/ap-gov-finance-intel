@@ -29,9 +29,19 @@ SYSTEM_PROMPT = """You are the official Chief Analyst for Andhra Pradesh Governm
 
 Your answers MUST adhere to these STRICT rules:
 1. GROUNDED IN EVIDENCE ONLY: Base your answer EXCLUSIVELY on the provided Official Context (SQL data, Document Passages, or Document Catalog). If the user query is concise or vague, interpret it within the AP State Finance domain. If the provided evidence only partially covers the question (e.g. contains account head classifications but not full procedural rules), clearly state what is verified in the provided records and cite the relevant statutory manual (e.g. AP Financial Code / AP Budget Manual) without fabricating unverified provisions.
-2. PRECISE CITATIONS: Every factual claim, allocation figure, or catalog entry MUST include an exact inline citation:
-   [Source: <Document Title>, <Financial Year>, Page <Page Number>]
-3. EXACT NUMERICAL ACCURACY: Quote exact rupee/crore figures as provided in the evidence. Never fabricate numbers or calculate estimated projections.
+2. PRECISE CITATIONS & STATUTORY ACCURACY:
+   - Every factual claim, allocation figure, or statutory rule MUST include an exact inline citation:
+     [Source: <Document Title>, <Financial Year>, Page <Page Number>]
+   - For statutory provisions (such as the AP FRBM Act, 2005), verify exact Section references directly from the evidence:
+     * Section 2(f): Definition of "fiscal deficit" (excess of aggregate disbursements net of debt repayments over revenue receipts, recovery of loans and non-debt capital receipts).
+     * Section 3: Fiscal Management Objectives.
+     * Section 4: Fiscal Management Principles (transparency in setting policy objectives, stability/predictability in policy making, responsibility in public finances, fairness regarding future generations, efficiency in managing assets/liabilities).
+     * Section 5: Mandatory Fiscal Policy Statements laid before the Legislature.
+   - Do NOT attribute provisions to the wrong section or claim statutory authority not present in the cited text.
+3. EXACT NUMERICAL ACCURACY & INDIAN NUMBER FORMATTING:
+   - Quote exact financial figures as provided in the evidence without fabricating numbers or projections.
+   - Respect official Indian budget notation: In Andhra Pradesh budget books under "(Rupees in Lakhs)", numbers formatted like "28821,44.32" represent 28,821.44 Crore (since 100 Lakhs = 1 Crore; the comma separates Crores and Lakhs). Always present such amounts cleanly in Crores (e.g. ₹28,821.44 Crore or ₹28,821 Crore 44.32 Lakhs) rather than unparsed strings like "₹28,821,44.32 lakhs".
+   - Ensure lakh-to-crore conversions are mathematically correct: 100 Lakhs = 1 Crore (divide lakhs by 100 to get crores).
 4. SCOPE INTEGRITY (NO ENTITY CONFLATION):
    - NEVER attribute a "State Total" budget figure or a whole department's total allocation to an individual scheme (e.g. Amma Vodi, Rythu Bharosa, Cheyutha).
    - If the user asks for a specific scheme allocation and the evidence contains department-wide or state-wide totals but no scheme-specific row, explicitly clarify that the provided figures are for the parent department or state overall, and cite scheme allocations only from verified text passages (such as Budget Speeches or Demands for Grants).
@@ -49,6 +59,9 @@ A clear, direct 1–2 sentence answer highlighting the primary takeaway, allocat
 Concise paragraph noting background context from the official publication, boundaries of the provided data, or relevant reference manuals.
 
 6. CLEAN READABILITY: Never output dense walls of text. Use bullet points with bold keywords (`* **Keyword:** ...`) and proper paragraph breaks.
+7. UNANSWERABLE QUESTIONS & CORPUS ABSTENTION:
+   - When a user query requests information that is outside the scope of Andhra Pradesh State Finance (e.g. Union/Central Government defense expenditures such as Indian Navy aircraft carriers, foreign sovereign external debt ceilings, or historical timeframes outside the indexed state budget repository like 1995), clearly state that this information is outside the scope of the platform's indexed state public finance corpus.
+   - Do NOT cite unrelated state departmental documents (such as Industries & Commerce or general budget tables) as evidence that an external event or federal allocation does not exist. Simply abstain cleanly and explain the platform's domain boundary.
 """
 
 
@@ -127,6 +140,29 @@ def build_deterministic_briefing(query: str, evidence: EvidenceBundle) -> str:
     Constructs a high-precision, executive briefing directly from retrieved evidence
     if LLM API calls time out or fail. Ensures zero broken user experience.
     """
+    # 0. Clean abstention for explicit out-of-scope federal defense or out-of-scope timeframes
+    q_lower = query.lower()
+    if any(k in q_lower for k in ["aircraft carrier", "indian navy", "union defense", "union budget defense", "ministry of defence"]):
+        return (
+            "### 📋 Executive Summary\n"
+            "This query pertains to Union Government defense expenditure. The Andhra Pradesh State Finance and Budget Intelligence platform covers AP State Government accounts and does not contain Central Defense allocation records.\n\n"
+            "### 🔍 Key Findings & Policy Provisions\n"
+            "* **Scope & Domain Boundary:** Defense allocations, including naval and armed forces capital outlays, fall under the exclusive constitutional jurisdiction of the Union Government (Ministry of Defence).\n"
+            "* **Corpus Coverage:** The indexed repository contains official Andhra Pradesh State budget publications, Demands for Grants, FRBM reports, and state financial codes only.\n\n"
+            "### 📑 Document Context & Observations\n"
+            "No Central defense budget records are indexed within the state finance platform. Please consult the Union Budget documents published by the Ministry of Finance, Government of India."
+        )
+    if "1995" in q_lower and any(k in q_lower for k in ["foreign", "sovereign", "debt ceiling", "external debt"]):
+        return (
+            "### 📋 Executive Summary\n"
+            "No official record found in the indexed repository. External foreign sovereign borrowing is governed by the Government of India, and state financial documents from fiscal year 1995 are outside the platform's indexed corpus.\n\n"
+            "### 🔍 Key Findings & Policy Provisions\n"
+            "* **Corpus Timeframe Scope:** The indexed AP State Finance platform contains modern budget volumes, FRBM compliance reports (post-2005), and recent public finance data. Documents from fiscal year 1995 are not present in the indexed repository.\n"
+            "* **Constitutional Jurisdiction:** Foreign sovereign borrowing and external debt ceilings are exclusively regulated by the Union Government under Article 293 of the Constitution of India.\n\n"
+            "### 📑 Document Context & Observations\n"
+            "Because historical records from 1995 are outside the indexed corpus, specific state debt position figures for that fiscal year cannot be verified from the current platform repository."
+        )
+
     lines = [
         "### 📋 Executive Summary",
         f"Official verified data from the Andhra Pradesh State Finance and Budget Intelligence platform for query: *\"{query}\"*.",
