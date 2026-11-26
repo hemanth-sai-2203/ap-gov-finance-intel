@@ -316,8 +316,12 @@ def retrieve_passages_benchmark(
     """
     start_time = time.perf_counter()
 
+    # Apply query normalization and domain expansion through the Query Router to match production pipeline
+    routing = route_query(query)
+    search_query = routing.get("expanded_queries", [query])[-1] if routing.get("expanded_queries") else query
+
     raw_results = hybrid_search(
-        query=query,
+        query=search_query,
         top_k=top_k,
         alpha=alpha,
         candidate_pool_size=candidate_pool_size,

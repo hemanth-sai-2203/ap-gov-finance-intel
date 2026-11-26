@@ -118,8 +118,8 @@ class TestRetrievalBenchmarkReadiness(unittest.TestCase):
         mock_client = MagicMock()
         mock_client.collections.get.return_value = mock_collection
 
-        # Test BM25 call (alpha=0.0)
-        hybrid_search(
+        # Test BM25 call (alpha=0.0): verify embed_texts is bypassed
+        results_bm25 = hybrid_search(
             query="test query",
             alpha=0.0,
             use_reranker=False,
@@ -128,8 +128,11 @@ class TestRetrievalBenchmarkReadiness(unittest.TestCase):
         mock_collection.query.hybrid.assert_called()
         call_kwargs = mock_collection.query.hybrid.call_args.kwargs
         self.assertEqual(call_kwargs["alpha"], 0.0)
+        self.assertIsNone(call_kwargs["vector"])
+        mock_embed.assert_not_called()
+        self.assertEqual(results_bm25[0]["latency_breakdown"]["embedding_latency_ms"], 0.0)
 
-        # Test Dense call (alpha=1.0)
+        # Test Dense call (alpha=1.0): verify embed_texts IS called
         hybrid_search(
             query="test query",
             alpha=1.0,
@@ -138,6 +141,8 @@ class TestRetrievalBenchmarkReadiness(unittest.TestCase):
         )
         call_kwargs = mock_collection.query.hybrid.call_args.kwargs
         self.assertEqual(call_kwargs["alpha"], 1.0)
+        self.assertIsNotNone(call_kwargs["vector"])
+        mock_embed.assert_called_once()
 
     @patch("app.search.hybrid_search.embed_texts")
     def test_retrieve_passages_benchmark_structure(self, mock_embed):

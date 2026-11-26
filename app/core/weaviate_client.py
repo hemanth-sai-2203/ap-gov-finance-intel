@@ -13,10 +13,10 @@ WEAVIATE_INDEX_NAME = settings.WEAVIATE_INDEX_NAME or "GovIntelDocument"
 
 
 _WEAVIATE_LAST_FAILED = 0
-_WEAVIATE_COOLDOWN = 120  # seconds to skip Weaviate after failure
+_WEAVIATE_COOLDOWN = 10  # seconds to skip Weaviate after failure
 
 
-def get_weaviate_client(max_retries: int = 1, retry_delay: float = 0.5):
+def get_weaviate_client(max_retries: int = 2, retry_delay: float = 0.5):
     """
     Returns a connected Weaviate Cloud client with fast failover and circuit breaker protection.
     """
@@ -34,13 +34,15 @@ def get_weaviate_client(max_retries: int = 1, retry_delay: float = 0.5):
                 cluster_url=WEAVIATE_URL,
                 auth_credentials=Auth.api_key(WEAVIATE_API_KEY),
                 additional_config=AdditionalConfig(
-                    timeout=Timeout(init=10, query=15, insert=15)
+                    timeout=Timeout(init=20, query=25, insert=25)
                 ),
                 skip_init_checks=True
             )
             return client
         except Exception as e:
-            _WEAVIATE_LAST_FAILED = time.time()
-            logger.warning(f"Weaviate connection failed ({e}). Circuit breaker activated.")
-            raise e
+            if attempt == max_retries:
+                _WEAVIATE_LAST_FAILED = time.time()
+                logger.warning(f"Weaviate connection failed after {max_retries} attempts ({e}). Circuit breaker activated.")
+                raise e
+            time.sleep(retry_delay)
 

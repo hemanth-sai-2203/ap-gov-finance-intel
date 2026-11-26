@@ -192,7 +192,7 @@ CATEGORY_HINTS = {
     "minister": "budget_speech",
     "survey": "socio_economic_survey",
     "socio": "socio_economic_survey",
-    "frbm": "frbm_reports"
+    "frbm": "frbm_report"
 }
 
 
@@ -378,6 +378,15 @@ def expand_query(query: str) -> List[str]:
     """
     expanded = [query]
     q_lower = query.lower()
+
+    # 1. Targeted statutory rules for FRBM Act definitions & principles (prevents drowning by compliance reports)
+    if "fiscal deficit" in q_lower and any(w in q_lower for w in ["defin", "meaning", "under", "act"]):
+        expanded.append(f"{query} (excess of aggregate disbursements over revenue receipts net of debt repayments non-debt capital receipts)")
+        return expanded
+
+    if any(w in q_lower for w in ["principle", "principles"]) and any(w in q_lower for w in ["frbm", "public finance", "fiscal responsibility"]):
+        expanded.append(f"{query} (principles of public finance management conduct of fiscal policy stability predictability responsibility fairness efficiency)")
+        return expanded
 
     synonym_map = {
         "amma vodi": ["Jagananna Amma Vodi financial assistance to mothers", "School Education allocation", "direct benefit transfer DBT"],

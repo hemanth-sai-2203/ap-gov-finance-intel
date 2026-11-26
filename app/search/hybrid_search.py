@@ -113,10 +113,14 @@ def hybrid_search(
 
         collection = client.collections.get(WEAVIATE_INDEX_NAME)
 
-        # 1. Generate 768-dim query vector for the dense component
+        # 1. Generate 768-dim query vector for the dense component (bypass when alpha == 0.0 for pure BM25)
         t_embed_start = time.perf_counter()
-        query_vector = embed_texts([query])[0]
-        embed_latency_ms = (time.perf_counter() - t_embed_start) * 1000.0
+        if alpha > 0.0:
+            query_vector = embed_texts([query])[0]
+            embed_latency_ms = (time.perf_counter() - t_embed_start) * 1000.0
+        else:
+            query_vector = None
+            embed_latency_ms = 0.0
 
         # 2. Build metadata filters if specified
         filters = []
