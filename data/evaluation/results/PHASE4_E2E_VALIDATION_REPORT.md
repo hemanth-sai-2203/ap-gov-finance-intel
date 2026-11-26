@@ -44,7 +44,7 @@ A critical finding from Phase 2B and Phase 4 is understanding the multi-tiered l
      │      ├─ Cold Start (TLS Handshake & Connection init): ~500 ms
      │      └─ Warm Round-Trip Query Execution: ~280 ms – 450 ms
      │
-     ├── 4. Candidate Pool Reranking (Cross-Encoder BAAI/bge-reranker-base):
+     ├── 4. Candidate Pool Reranking (Cross-Encoder cross-encoder/ms-marco-MiniLM-L-6-v2):
      │      ├─ Production Setting: DISABLED (0.0 ms overhead)
      │      └─ When Enabled on CPU (15 candidates): ~9,300 ms
      │
@@ -60,7 +60,7 @@ A critical finding from Phase 2B and Phase 4 is understanding the multi-tiered l
 1. **Pure Retrieval Baseline (~1.2s):** Under warm operating conditions, Native Weaviate Hybrid search (`alpha=0.65`) consistently executes in **~500 ms to 850 ms**, fully matching the 1.2s benchmark latency baseline.
 2. **Cold-Start Distortion:** Initial queries executed after cold server initialization exhibit high latency (~30s–50s) due to the one-time loading of the 768-dimensional `SentenceTransformer` weights into CPU memory (~14s) combined with the Hugging Face API 402 HTTP fallback timeout (~1.5s).
 3. **BM25-Only Short-Circuit Optimization:** When `alpha == 0.0`, the system completely skips dense embedding inference, reducing retrieval latency to **~45 ms – 110 ms** (an **86.3% latency reduction**).
-4. **Cross-Encoder Overhead:** Cross-Encoder reranking (`BAAI/bge-reranker-base`) on CPU adds ~9.3 seconds per query. It is intentionally disabled (`USE_LOCAL_RERANKER = False`) in production, keeping pure retrieval under 1 second while maintaining a 100% Hit Rate @ 5.
+4. **Cross-Encoder Overhead:** Cross-Encoder reranking (`cross-encoder/ms-marco-MiniLM-L-6-v2`) on CPU adds ~9.3 seconds per query. It is intentionally disabled (`USE_LOCAL_RERANKER = False`) in production, keeping pure retrieval under 1 second while maintaining a 100% Hit Rate @ 5.
 
 ---
 

@@ -38,7 +38,7 @@ Instead of manual search through tens of thousands of PDF pages, users can ask n
             └──────────────┬────────────────┘   └──────────────┬───────────────┘
                            │                                   │
                            │                 [Optional Cross-Encoder: Off in Prod]
-                           │                 (BAAI/bge-reranker-base: +9.3s CPU)
+                           │                 (cross-encoder/ms-marco-MiniLM-L-6-v2: +9.3s CPU)
                            │                                   │
                            └─────────────────┬─────────────────┘
                                              │
@@ -115,11 +115,11 @@ The retrieval engine was quantitatively evaluated against an authoritative groun
 | **BM25 only** | 0.00 | Off | 75.0% | 0.5417 | 0.6125 | 0.6019 | **172 ms** |
 | **Dense only** | 1.00 | Off | 87.5% | 0.8333 | 0.8250 | 0.8142 | 654 ms |
 | **Native Hybrid (Production)** | **0.65** | **Off** | **100.0%** | **0.8750** | **0.8750** | **0.8774** | **720 ms** |
-| **Hybrid + Cross-Encoder** | 0.65 | On (`bge-reranker-base`) | 100.0% | 0.8750 | 0.9375 | 0.9238 | 10,120 ms |
+| **Hybrid + Cross-Encoder** | 0.65 | On (`ms-marco-MiniLM-L-6-v2`) | 100.0% | 0.8750 | 0.9375 | 0.9238 | 10,120 ms |
 
 #### Key Architectural Decisions:
 - **Native Hybrid (`alpha=0.65`) Selected as Production Baseline:** Native Weaviate Hybrid achieves a **100% Hit Rate @ 5** and **0.8750 Recall @ 5** within **~720 ms**, delivering optimal retrieval accuracy without degrading interactive response times.
-- **Cross-Encoder Disabled on CPU:** While `bge-reranker-base` marginally improves nDCG@10 (+0.046), it introduces **~9.3 seconds of CPU inference latency**. It is intentionally toggled off in production (`USE_LOCAL_RERANKER = False`) and preserved as a high-precision batch evaluation option.
+- **Cross-Encoder Disabled on CPU:** While `cross-encoder/ms-marco-MiniLM-L-6-v2` marginally improves nDCG@10 (+0.046), it introduces **~9.3 seconds of CPU inference latency**. It is intentionally toggled off in production (`USE_LOCAL_RERANKER = False`) and preserved as a high-precision batch evaluation option.
 - **BM25 Embedding Bypass:** BM25 queries bypass dense model inference, dropping latency from 1,200 ms to ~45–110 ms.
 
 ### 2. End-to-End Grounded Validation (Phase 4)
@@ -176,7 +176,7 @@ Real-world end-to-end testing verified that user queries produce accurate, groun
 2. **Unified Retrieval (`app/search/engine.py`)**:
    - Pulls exact numbers from PostgreSQL tables using SQL `SUM`, `AVG`, and `GROUP BY`.
    - Runs Hybrid search (`alpha=0.65` dense, `0.35` BM25) on Weaviate Cloud.
-   - Optional cross-encoder reranking (`BAAI/bge-reranker-base`) when enabled.
+   - Optional cross-encoder reranking (`cross-encoder/ms-marco-MiniLM-L-6-v2`) when enabled.
 
 3. **Grounded Synthesis (`app/core/llm_engine.py`)**:
    - Injects structured evidence into a strict anti-hallucination system prompt.
@@ -209,7 +209,7 @@ Gov_intelligence_platform/
 │   │   ├── hybrid_search.py       # Dense Vector + BM25 with Alpha & Embedding Bypass
 │   │   ├── postgres_search.py     # Degraded-mode PostgreSQL Chunk Search
 │   │   ├── query_router.py        # Intent Classification, Expander & Typo Normalizer
-│   │   ├── reranker.py            # Cross-Encoder (BAAI/bge-reranker-base)
+│   │   ├── reranker.py            # Cross-Encoder (cross-encoder/ms-marco-MiniLM-L-6-v2)
 │   │   ├── sql_engine.py          # Deterministic SQL Analytics & Department Alias Matcher
 │   │   └── vector_search.py       # Pure Dense Vector Search
 │   ├── ui/
