@@ -10,6 +10,30 @@ The **Andhra Pradesh Government Finance Intelligence Platform** solves the chall
 
 Instead of manual search through tens of thousands of PDF pages, users can ask natural language questions and receive **statistically exact, policy-compliant, and fully cited answers** backed by clickable source provenance: `[Source: <Document Title>, <Financial Year>, Page <Page Number>]`.
 
+```mermaid
+flowchart TD
+    UserQuery["User Natural Language Query"] --> QueryRouter["Query Router & Expander<br/>(Intent Classification & Normalization)"]
+    
+    QueryRouter -->|SQL / Macro Totals| SQLEngine["Deterministic SQL Engine<br/>(Supabase PostgreSQL)"]
+    QueryRouter -->|Semantic / Policy Text| WeaviateSearch["Native Hybrid Retrieval<br/>(Weaviate Cloud • alpha=0.65)"]
+    
+    subgraph WeaviateCluster["Weaviate Cloud (65,653 Objects)"]
+        Dense["768-dim Dense Vectors<br/>(BAAI/bge-base-en-v1.5)"]
+        BM25["BM25 Lexical Keyword Search<br/>(With alpha=0.0 short-circuit)"]
+    end
+    
+    WeaviateSearch --- WeaviateCluster
+    
+    SQLEngine --> EvidenceBundle["Unified Evidence Bundle<br/>(SQL Numbers + Ranked Chunks)"]
+    WeaviateSearch --> EvidenceBundle
+    
+    EvidenceBundle --> LLMEngine["Grounded LLM Synthesis<br/>(Google Gemini API / Flash-Lite)"]
+    EvidenceBundle -.->|Offline / API Fallback| DeterministicBriefing["Deterministic Analyst Briefing"]
+    
+    LLMEngine --> StructuredAnswer["Final Structured Briefing<br/>(Summary + Findings + Citations)"]
+    DeterministicBriefing --> StructuredAnswer
+```
+
 ```
                   ┌─────────────────────────────────────────────────────────┐
                   │          USER NATURAL LANGUAGE QUERY                   │
