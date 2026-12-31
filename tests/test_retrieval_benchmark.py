@@ -22,6 +22,7 @@ from unittest.mock import patch, MagicMock
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.core.config import settings
+from app.core.weaviate_client import get_weaviate_collection_count
 from app.search.vector_search import VectorSearchError
 from app.search.reranker import get_reranker, rerank_candidates
 from app.search.hybrid_search import hybrid_search
@@ -35,6 +36,17 @@ class TestRetrievalBenchmarkReadiness(unittest.TestCase):
         """Verifies global production settings are not altered."""
         self.assertFalse(settings.USE_LOCAL_RERANKER)
         self.assertEqual(settings.EMBEDDING_DIMENSION, 768)
+
+    def test_v4_collection_count_uses_collection_api(self):
+        mock_client = MagicMock()
+        mock_collection = MagicMock()
+        mock_collection.aggregate.over_all.return_value = MagicMock(total_count=63068)
+        mock_client.collections.get.return_value = mock_collection
+
+        count = get_weaviate_collection_count(mock_client)
+
+        self.assertEqual(count, 63068)
+        mock_collection.aggregate.over_all.assert_called_once_with(total_count=True)
 
     def test_four_experiment_configs_defined_and_distinct(self):
         """Verifies all four benchmark configurations are present and genuinely different."""
@@ -99,6 +111,24 @@ class TestRetrievalBenchmarkReadiness(unittest.TestCase):
             mock_get.assert_called_with(force=True)
             self.assertEqual(ranked[0]["title"], "Doc B")
             self.assertEqual(ranked[0]["rerank_score"], 0.95)
+
+    @patch("app.search.hybrid_search.embed_texts")
+    def test_hybrid_category_alias_normalizes_guidelines(self, mock_embed):
+        mock_embed.return_value = [[0.05] * 768]
+        mock_collection = MagicMock()
+        mock_collection.query.hybrid.return_value = MagicMock(objects=[])
+        mock_client = MagicMock()
+        mock_client.collections.get.return_value = mock_collection
+
+        hybrid_search(
+            query="CBRO guidelines",
+            category="guidelines_circulars",
+            use_reranker=False,
+            client=mock_client,
+        )
+
+        call_kwargs = mock_collection.query.hybrid.call_args.kwargs
+        self.assertIsNotNone(call_kwargs["filters"])
 
     @patch("app.search.hybrid_search.embed_texts")
     def test_hybrid_search_alpha_and_reranker_propagation(self, mock_embed):
@@ -258,6 +288,43 @@ class TestRetrievalBenchmarkReadiness(unittest.TestCase):
         self.assertIsNone(metrics["hit"])
         self.assertIsNone(metrics["recall_at_k"])
         self.assertEqual(metrics["match_type"], "skipped_unanswerable")
+
+    def test_evaluator_skips_unverified_phase3c_entries(self):
+        evaluator = RAGEvaluator(mock_mode=True)
+
+        needs_review_entry = {
+            "id": "CTX-002",
+            "answerability_status": "answerable",
+            "validation_status": "NEEDS_REVIEW",
+            "source_document": "Synthetic source",
+            "relevant_chunk_ids": ["uncertain-chunk"]
+        }
+        rejected_entry = {
+            "id": "AP-GF-001",
+            "answerability_status": "answerable",
+            "validation_status": "REJECTED",
+            "source_document": "Synthetic source",
+            "relevant_chunk_ids": ["rejected-chunk"]
+        }
+        missing_chunk_entry = {
+            "id": "AP-GF-012",
+            "answerability_status": "answerable",
+            "validation_status": "VERIFIED",
+            "source_document": "AP Budget in Brief 2026-27",
+            "relevant_chunk_ids": []
+        }
+
+        retrieved = [
+            {"weaviate_id": "uncertain-chunk", "title": "Synthetic source", "page_number": 1}
+        ]
+        for entry, match_type in (
+            (needs_review_entry, "skipped_unverified"),
+            (rejected_entry, "skipped_unverified"),
+            (missing_chunk_entry, "skipped_missing_chunk_ground_truth"),
+        ):
+            metrics = evaluator.evaluate_retrieval_query(entry, retrieved, k=5)
+            self.assertFalse(metrics["evaluated"])
+            self.assertEqual(metrics["match_type"], match_type)
 
     def test_hybrid_search_raises_on_error_when_flagged(self):
         """Verifies hybrid_search raises VectorSearchError when raise_on_error=True."""

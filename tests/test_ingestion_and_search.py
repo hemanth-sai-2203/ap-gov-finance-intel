@@ -8,7 +8,9 @@ Validates:
 """
 import sys
 import os
+import tempfile
 import unittest
+from unittest.mock import patch
 
 # Add project root directory to Python path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -17,6 +19,8 @@ from langchain_core.documents import Document
 from app.ingestion.loader import clean_and_filter_telugu_text
 from app.ingestion.splitter import split_documents
 from app.ingestion.downloader import compute_sha256, sanitize_filename
+from app.ingestion.ingest_budget import ingest_pdf_document
+from app.db.init_db import reset_supabase_tables, reset_weaviate_collection
 
 
 class TestIngestionAndSplitter(unittest.TestCase):
@@ -62,6 +66,27 @@ class TestIngestionAndSplitter(unittest.TestCase):
         self.assertNotIn("/", safe)
         self.assertNotIn("?", safe)
         self.assertNotIn(":", safe)
+
+    def test_destructive_reset_requires_explicit_confirmation(self):
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(RuntimeError, "Refusing destructive"):
+                reset_supabase_tables()
+            with self.assertRaisesRegex(RuntimeError, "Refusing destructive"):
+                reset_weaviate_collection()
+
+    def test_ingestion_rejects_invalid_pdf_before_database_updates(self):
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as handle:
+            handle.write(b"not a pdf")
+            path = handle.name
+        try:
+            with self.assertRaisesRegex(RuntimeError, "Document ingestion failed"):
+                ingest_pdf_document(
+                    file_path=path,
+                    title="Invalid fixture",
+                    financial_year_str="2026-27",
+                )
+        finally:
+            os.unlink(path)
 
 
 if __name__ == "__main__":

@@ -11,6 +11,7 @@ Validates:
 import sys
 import os
 import unittest
+from unittest.mock import patch
 
 # Add project root directory to Python path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -18,10 +19,54 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from app.search.query_router import route_query, QueryType
 from app.search.reranker import rerank_candidates
 from app.search.sql_engine import get_total_budget_by_year
-from app.search.engine import EvidenceBundle, RetrievedPassage
+from app.search.engine import EvidenceBundle, RetrievedPassage, is_out_of_scope_query, retrieve_evidence
 
 
 class TestRetrievalPipeline(unittest.TestCase):
+
+    def test_out_of_scope_query_is_detected(self):
+        """Verify federal defense and historical external debt queries are suppressible."""
+        self.assertTrue(is_out_of_scope_query(
+            "What was the Indian Navy aircraft carrier capital outlay?"
+        ))
+        self.assertTrue(is_out_of_scope_query(
+            "What was the external sovereign debt ceiling in 1995?"
+        ))
+        self.assertFalse(is_out_of_scope_query(
+            "What are the guidelines for CBRO in 2026-27?"
+        ))
+
+    @patch("app.search.engine.get_department_allocation", return_value=[])
+    @patch("app.search.engine.hybrid_search")
+    def test_mismatched_year_category_and_department_passages_are_removed(
+        self, mock_hybrid, mock_department
+    ):
+        mock_hybrid.return_value = [
+            {
+                "title": "Agriculture Department",
+                "category": "budget_speech",
+                "financial_year": "2026-27",
+                "page_number": 10,
+                "content": "Agriculture budget allocation",
+                "rerank_score": 0.9,
+                "retrieval_method": "hybrid",
+            },
+            {
+                "title": "School Education Department",
+                "category": "budget_volumes",
+                "financial_year": "2025-26",
+                "page_number": 20,
+                "content": "School Education 2025-26 allocation",
+                "rerank_score": 0.8,
+                "retrieval_method": "hybrid",
+            },
+        ]
+        evidence = retrieve_evidence(
+            "What is the School Education budget in 2026-27?",
+            top_k=5,
+            force_category="guidelines_circulars"
+        )
+        self.assertEqual(evidence.passages, [])
 
     def test_query_router_policy(self):
         """Verifies policy/statutory queries route to RAG or Hybrid."""

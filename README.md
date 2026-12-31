@@ -256,6 +256,8 @@ Gov_intelligence_platform/
 |---|---|---|
 | `GET` | `/` | Serves the interactive Web Portal Dashboard |
 | `GET` | `/health` | System health status (Supabase SQL + Weaviate Cloud + Gemini LLM) |
+| `GET` | `/health/live` | Process liveness without dependency probes |
+| `GET` | `/health/ready` | PostgreSQL and Weaviate readiness status |
 | `GET` | `/api/stats` | Summary statistics of all ingested categories and years |
 | `POST` | `/api/query` | **Main Intelligence Query**: Hybrid Search + SQL + Gemini LLM synthesis |
 | `POST` | `/api/search` | **Raw Search**: Returns ranked evidence passages with scores without LLM synthesis |
@@ -338,12 +340,17 @@ GEMINI_API_KEY="your-gemini-api-key"
 GEMINI_MODEL="gemini-flash-lite-latest"
 EMBEDDING_MODEL_NAME="BAAI/bge-base-en-v1.5"
 USE_LOCAL_RERANKER=false
+CORS_ORIGINS="http://localhost:3000,http://127.0.0.1:3000,http://localhost:8501,http://127.0.0.1:8501,http://localhost:8000,http://127.0.0.1:8000"
+ADMIN_API_KEY="private-administrator-key"
+MAX_REQUEST_BODY_BYTES=2000000
+ALLOW_SQLITE_FALLBACK=false
+DATABASE_AUTO_CREATE=false
 ```
 
 ### 4. Running Tests
-Run the offline regression suite (33 tests):
+Run the complete offline regression suite:
 ```bash
-pytest tests/test_retrieval_benchmark.py tests/test_search_pipeline.py tests/test_llm_engine.py tests/test_embedder.py tests/test_vector_search.py -v
+python -m unittest discover -s tests -p 'test*.py'
 ```
 
 ### 5. Running the Application
@@ -354,12 +361,21 @@ Navigate to:
 - **Web Dashboard**: `http://localhost:8000`
 - **Swagger Documentation**: `http://localhost:8000/docs`
 
+### 6. Docker
+Docker configuration is available for local PostgreSQL and application startup:
+```bash
+docker compose up --build
+```
+Set `WEAVIATE_URL`, `WEAVIATE_API_KEY` and `GEMINI_API_KEY` in the shell or local environment before startup.
+
+The Docker setup does not run database migrations or reset Weaviate. `DATABASE_AUTO_CREATE=true` in Compose creates only missing tables for local disposable startup.
+
 ---
 
 ## ⚠️ Known Limitations & Operational Considerations
 
 1. **Free-Tier Database Connection Drops:** Supabase free-tier project poolers may pause after periods of inactivity. The application includes graceful error handling that falls back to Weaviate vector retrieval when relational SQL queries fail.
-2. **CPU Inference Latency for Cross-Encoder:** On standard CPU compute environments without discrete GPUs, cross-encoder reranking requires ~9.3s per query. Production configurations default to Native Hybrid (`alpha=0.65`), achieving 100% Hit Rate @ 5 in <1s.
+2. **CPU Inference Latency for Cross-Encoder:** Historical evaluation data reported approximately 9.3 seconds of reranking latency on CPU. Current reranking remains disabled unless explicitly enabled; no current live reranking acceptance claim is made.
 3. **Cold-Start Latency:** The initial query on a fresh application boot takes ~15–20s to load the PyTorch sentence-transformer weights into CPU memory. All subsequent queries operate in the fast warm retrieval regime (~500–850 ms).
 
 ---

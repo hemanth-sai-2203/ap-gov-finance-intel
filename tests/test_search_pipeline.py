@@ -121,6 +121,19 @@ class TestSearchPipeline(unittest.TestCase):
         self.assertEqual(len(allocs), 1)
         self.assertEqual(allocs[0]["department"], "School Education")
 
+        db.add(FinancialRecordModel(
+            financial_year="2026-27",
+            department="Higher Education",
+            scheme_name="Technical Education",
+            head_of_account="2203",
+            budget_estimate_cr=4500.00
+        ))
+        db.commit()
+
+        higher = get_department_allocation("Higher Education", financial_year="2026-27", db=db)
+        self.assertEqual(len(higher), 1)
+        self.assertEqual(higher[0]["department"], "Higher Education")
+
         db.close()
 
 

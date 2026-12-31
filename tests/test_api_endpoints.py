@@ -83,6 +83,11 @@ class TestFastAPIEndpoints(unittest.TestCase):
         r = self.client.get("/")
         self.assertEqual(r.status_code, 200)
         self.assertIn("text/html", r.headers.get("content-type", ""))
+        html = r.text
+        self.assertNotIn("590 official government publications", html)
+        self.assertNotIn("367 Documents · All Departments", html)
+        self.assertNotIn("100% Evidence Grounded", html)
+        self.assertIn("Live official publications", html)
 
     def test_ui_alias_endpoint(self):
         """Verify GET /ui returns the Portal UI HTML."""
@@ -185,6 +190,30 @@ class TestFastAPIEndpoints(unittest.TestCase):
         self.assertIn("financial_year", data)
         self.assertEqual(data["financial_year"], "2026-27")
         self.assertEqual(data["total_budget_estimate_cr"], 32000.50)
+
+    def test_query_request_rejects_overlong_input(self):
+        r = self.client.post("/api/query", json={"query": "x" * 4001, "top_k": 5})
+        self.assertEqual(r.status_code, 422)
+
+    @patch("app.main.run_query")
+    def test_query_error_does_not_disclose_internal_detail(self, mock_run_query):
+        mock_run_query.side_effect = RuntimeError("secret internal connection string")
+        r = self.client.post("/api/query", json={"query": "Test query"})
+        self.assertEqual(r.status_code, 503)
+        self.assertNotIn("secret", r.text)
+        self.assertEqual(r.json()["detail"], "The intelligence service is temporarily unavailable.")
+
+    def test_admin_diagnostics_is_disabled_without_admin_key(self):
+        r = self.client.get("/api/diagnostics")
+        self.assertIn(r.status_code, (503, 401))
+
+    def test_cors_rejects_unapproved_origin(self):
+        r = self.client.post(
+            "/api/query",
+            json={"query": "hello"},
+            headers={"Origin": "https://untrusted.example"},
+        )
+        self.assertIsNone(r.headers.get("access-control-allow-origin"))
 
 
 if __name__ == "__main__":
