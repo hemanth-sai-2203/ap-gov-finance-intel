@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AP Finance Intelligence Portal | Government of Andhra Pradesh</title>
-  <meta name="description" content="Official Evidence-Grounded AI Research Platform for Andhra Pradesh Government Finance publications. 63,068 passages indexed from 590 publications across 2011-2027." />
+  <meta name="description" content="Official evidence-grounded AI research platform for Andhra Pradesh government finance publications." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -847,16 +847,16 @@
     <div class="gov-hero">
       <div class="gov-badge">OFFICIAL FISCAL RESEARCH PORTAL</div>
       <h2>Andhra Pradesh State Finance Intelligence</h2>
-      <p>An evidence-grounded AI intelligence engine indexing 63,068 verified passages from 590 official government publications across 15 Financial Years (2011–2027). Every generated figure and policy finding includes exact page-level citations.</p>
+      <p>An evidence-grounded AI intelligence engine for official Andhra Pradesh government finance publications. Figures and policy findings include source documents and page-level citations.</p>
 
       <div class="gov-stats">
         <div class="stat-box">
-          <span class="stat-num" id="stat-docs">590</span>
+          <span class="stat-num" id="stat-docs">—</span>
           <span class="stat-lbl">Publications</span>
         </div>
         <div class="stat-div"></div>
         <div class="stat-box">
-          <span class="stat-num" id="stat-chunks">63,068</span>
+          <span class="stat-num" id="stat-chunks">—</span>
           <span class="stat-lbl">Indexed Passages</span>
         </div>
         <div class="stat-div"></div>
@@ -866,13 +866,13 @@
         </div>
         <div class="stat-div"></div>
         <div class="stat-box">
-          <span class="stat-num">100%</span>
-          <span class="stat-lbl">Evidence Grounded</span>
+          <span class="stat-num">Page</span>
+          <span class="stat-lbl">Level Citations</span>
         </div>
       </div>
 
       <div class="search-box-wrap">
-        <input id="hero-query" type="text" placeholder="Search budget allocations, FRBM targets, CBRO rules, PRC scales..." />
+        <input id="hero-query" type="text" maxlength="4000" placeholder="Search budget allocations, FRBM targets, CBRO rules, PRC scales..." />
         <button onclick="heroSearch()">Ask Intelligence Engine →</button>
       </div>
 
@@ -887,10 +887,10 @@
     <!-- Category Grid -->
     <div class="card-grid">
       <div class="cat-card" onclick="quickFilter('budget_speech')"><div class="cat-icon">🗣️</div><div class="cat-name">Budget Speeches</div><div class="cat-count">16 Documents · 2011–2027</div></div>
-      <div class="cat-card" onclick="quickFilter('budget_volumes')"><div class="cat-icon">📚</div><div class="cat-name">Budget Volumes (I–VIII)</div><div class="cat-count">367 Documents · All Departments</div></div>
-      <div class="cat-card" onclick="quickFilter('frbm_report')"><div class="cat-icon">⚖️</div><div class="cat-name">FRBM Review Statements</div><div class="cat-count">48 Documents · Quarterly & Annual</div></div>
-      <div class="cat-card" onclick="quickFilter('finance_manuals')"><div class="cat-icon">💼</div><div class="cat-name">AP Financial Code & Rules</div><div class="cat-count">83 Documents · Treasury & Budget Manuals</div></div>
-      <div class="cat-card" onclick="quickFilter('prc_report')"><div class="cat-icon">👔</div><div class="cat-name">Pay Revision Commission (PRC)</div><div class="cat-count">26 Documents · Scales & Reports</div></div>
+      <div class="cat-card" onclick="quickFilter('budget_volumes')"><div class="cat-icon">📚</div><div class="cat-name">Budget Volumes (I–VIII)</div><div class="cat-count">Departmental estimates · All available years</div></div>
+      <div class="cat-card" onclick="quickFilter('frbm_report')"><div class="cat-icon">⚖️</div><div class="cat-name">FRBM Review Statements</div><div class="cat-count">Fiscal compliance publications</div></div>
+      <div class="cat-card" onclick="quickFilter('finance_manuals')"><div class="cat-icon">💼</div><div class="cat-name">AP Financial Code & Rules</div><div class="cat-count">Treasury and budget manuals</div></div>
+      <div class="cat-card" onclick="quickFilter('prc_report')"><div class="cat-icon">👔</div><div class="cat-name">Pay Revision Commission (PRC)</div><div class="cat-count">Scales and reports</div></div>
       <div class="cat-card" onclick="quickFilter('socio_economic_survey')"><div class="cat-icon">📈</div><div class="cat-name">Socio-Economic Surveys</div><div class="cat-count">9 Documents · Macro Indicators</div></div>
     </div>
   </section>
@@ -923,7 +923,7 @@
             <div class="msg-bubble">
               <div class="msg-content">
                 <p><strong>Welcome to the Andhra Pradesh State Finance Intelligence Assistant.</strong></p>
-                <p>I am connected to <strong>63,068 verified passages</strong> across <strong>590 official government publications</strong> (2011–2027).</p>
+                <p>I am connected to the indexed AP government finance corpus and will report source documents and page numbers when evidence is available.</p>
                 <p>Ask any inquiry regarding AP State Finances — budget allocations, FRBM fiscal compliance, AP Financial Code provisions, CBRO procedures, or departmental expenditures.</p>
               </div>
             </div>
@@ -931,7 +931,7 @@
         </div>
 
         <div class="chat-input-wrap">
-          <textarea class="chat-input" id="chat-input" rows="1" placeholder="Enter inquiry regarding AP State Budget, FRBM, Financial Code, circulars..." onkeydown="handleKey(event)"></textarea>
+          <textarea class="chat-input" id="chat-input" rows="1" maxlength="4000" aria-label="Question for the AP Government Intelligence Assistant" placeholder="Enter inquiry regarding AP State Budget, FRBM, Financial Code, circulars..." onkeydown="handleKey(event)"></textarea>
           <button class="btn-send" id="btn-send" onclick="sendMessage()">→</button>
         </div>
       </div>
@@ -989,7 +989,7 @@
   <section id="tab-documents" class="tab-panel">
     <div style="margin-bottom:20px;">
       <h2 style="font-size:20px;font-weight:700;color:var(--gov-navy);">Official Document Repository</h2>
-      <p style="font-size:13px;color:var(--text-muted);">590 official publications ingested from the Andhra Pradesh Finance Department portal.</p>
+      <p style="font-size:13px;color:var(--text-muted);">Live official publications indexed from the Andhra Pradesh Finance Department corpus.</p>
     </div>
     <div class="doc-filters">
       <input type="text" class="doc-search" id="doc-search" placeholder="🔍 Search publication title..." oninput="filterDocs()" />
@@ -1051,7 +1051,7 @@
           <div class="status-pill">Connected</div>
         </div>
         <div class="meta-row"><span class="meta-key">Collection</span><span class="meta-val">GovIntelDocument</span></div>
-        <div class="meta-row"><span class="meta-key">Vector Chunks</span><span class="meta-val" id="weaviate-chunks">63,068</span></div>
+        <div class="meta-row"><span class="meta-key">Vector Chunks</span><span class="meta-val" id="weaviate-chunks">—</span></div>
         <div class="meta-row"><span class="meta-key">Embedding Dim</span><span class="meta-val">768-dim (bge-base)</span></div>
       </div>
       <div class="status-card">
@@ -1059,8 +1059,8 @@
           <div class="status-card-title">🗄️ Supabase PostgreSQL</div>
           <div class="status-pill">Connected</div>
         </div>
-        <div class="meta-row"><span class="meta-key">Official Documents</span><span class="meta-val" id="db-docs">590</span></div>
-        <div class="meta-row"><span class="meta-key">Chunk Metadata Rows</span><span class="meta-val" id="db-chunks">63,068</span></div>
+        <div class="meta-row"><span class="meta-key">Official Documents</span><span class="meta-val" id="db-docs">—</span></div>
+        <div class="meta-row"><span class="meta-key">Chunk Metadata Rows</span><span class="meta-val" id="db-chunks">—</span></div>
       </div>
       <div class="status-card">
         <div class="status-card-header">
@@ -1332,11 +1332,71 @@
 
   /* ────── CHARTS ────── */
   let chartsInitialized = false;
-  function initCharts() {
+  async function initCharts() {
     if (chartsInitialized) return;
     chartsInitialized = true;
 
-    // Budget Trend
+    // Budget trend is not drawn because no verified live series is exposed.
+    const trendCanvas = document.getElementById('chart-budget-trend');
+    trendCanvas.replaceWith(
+      Object.assign(document.createElement('div'), {
+        id: 'chart-budget-trend',
+        style: 'min-height:120px;display:flex;align-items:center;justify-content:center;color:#64748B;font-size:13px',
+        textContent: 'Verified multi-year live trend data is not currently available.'
+      })
+    );
+
+    // Fiscal deficit chart is not drawn from unverified static values.
+    const frbmCanvas = document.getElementById('chart-frbm');
+    frbmCanvas.replaceWith(
+      Object.assign(document.createElement('div'), {
+        id: 'chart-frbm',
+        style: 'min-height:120px;display:flex;align-items:center;justify-content:center;color:#64748B;font-size:13px',
+        textContent: 'FRBM chart unavailable until source-recorded figures are verified.'
+      })
+    );
+
+    // Top departments are loaded from the live SQL endpoint.
+    let topDepartments = [];
+    try {
+      const response = await fetch(`${API}/api/budget/top-departments?financial_year=2026-27&limit=10`);
+      if (response.ok) {
+        const payload = await response.json();
+        topDepartments = payload.top_departments || payload.departments || payload || [];
+      }
+    } catch (_) {
+      topDepartments = [];
+    }
+
+    const labels = topDepartments.map(row => row.department);
+    const values = topDepartments.map(row =>
+      Number(row.budget_estimate_cr ?? row.budget_estimate ?? 0)
+    );
+
+    new Chart(document.getElementById('chart-dept'), {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: '2026-27 Budget Estimate (₹ Cr)',
+          data: values,
+          backgroundColor: '#1E3A8A'
+        }]
+      },
+      options: {
+        responsive: true,
+        indexAxis: 'y',
+        plugins: {
+          legend: { display: false },
+          title: { display: labels.length === 0, text: 'No verified live departmental rows available.' }
+        }
+      }
+    });
+  }
+
+  /*
+  // Retired static chart definitions:
+  /*
     new Chart(document.getElementById('chart-budget-trend'), {
       type: 'line',
       data: {
@@ -1380,7 +1440,7 @@
       },
       options: { responsive: true }
     });
-  }
+  */
 
   /* ────── DOCUMENT REPOSITORY ────── */
   let allDocs = [];
@@ -1432,12 +1492,24 @@
   /* ────── STATUS REFRESH ────── */
   async function refreshStatus() {
     try {
-      const res = await fetch(`${API}/health`);
+      const res = await fetch(`${API}/health/ready`);
       const data = await res.json();
       if (data.status === 'healthy') {
         document.getElementById('api-status').textContent = 'Operational';
-        document.getElementById('stat-docs').textContent = data.database?.total_documents || '590';
-        document.getElementById('stat-chunks').textContent = (data.database?.total_sql_chunks || 63068).toLocaleString();
+        const documents = data.database?.total_documents;
+        const chunks = data.database?.total_chunks;
+        const vectors = data.vector_store?.total_vectors;
+        if (documents != null) {
+          document.getElementById('stat-docs').textContent = documents.toLocaleString();
+          document.getElementById('db-docs').textContent = documents.toLocaleString();
+        }
+        if (chunks != null) {
+          document.getElementById('stat-chunks').textContent = chunks.toLocaleString();
+          document.getElementById('db-chunks').textContent = chunks.toLocaleString();
+        }
+        if (vectors != null) {
+          document.getElementById('weaviate-chunks').textContent = vectors.toLocaleString();
+        }
       }
     } catch(e) {}
   }

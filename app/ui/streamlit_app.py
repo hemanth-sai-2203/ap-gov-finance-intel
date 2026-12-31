@@ -68,7 +68,7 @@ API_BASE_URL = os.getenv("API_BASE_URL", "http://localhost:8000")
 
 def check_backend():
     try:
-        r = httpx.get(f"{API_BASE_URL}/health", timeout=3.0)
+        r = httpx.get(f"{API_BASE_URL}/health/live", timeout=3.0)
         return r.status_code == 200
     except Exception:
         return False
@@ -115,11 +115,11 @@ with tab1:
     st.markdown("**Quick Prompts (Click to try):**")
     chip_cols = st.columns(3)
     
-    if chip_cols[0].button("📊 Education Budget in 2026-27", use_container_width=True):
+    if chip_cols[0].button("📊 Education Budget in 2026-27", width="stretch"):
         st.session_state.current_query = "What was the school education budget in 2026-27?"
-    if chip_cols[1].button("🌾 Agriculture & Subsidy Schemes", use_container_width=True):
+    if chip_cols[1].button("🌾 Agriculture & Subsidy Schemes", width="stretch"):
         st.session_state.current_query = "What are the key schemes funded under Agriculture?"
-    if chip_cols[2].button("⚖️ Compare Education 2025-26 vs 2026-27", use_container_width=True):
+    if chip_cols[2].button("⚖️ Compare Education 2025-26 vs 2026-27", width="stretch"):
         st.session_state.current_query = "Compare education spending between 2025-26 and 2026-27."
 
     col_input, col_filters = st.columns([3, 1])
@@ -130,7 +130,7 @@ with tab1:
             placeholder="e.g. What is the budget allocation for Agriculture in 2026-27?",
             key="query_input"
         )
-        ask_btn = st.button("🚀 Analyze & Generate Evidence", type="primary", use_container_width=True)
+        ask_btn = st.button("🚀 Analyze & Generate Evidence", type="primary", width="stretch")
 
     with col_filters:
         st.markdown("**Filters (Optional)**")
@@ -238,7 +238,7 @@ with tab2:
                 allocs = d_resp.json().get("allocations", [])
                 if allocs:
                     df = pd.DataFrame(allocs)
-                    st.dataframe(df, use_container_width=True)
+                    st.dataframe(df, width="stretch")
                 else:
                     st.info(f"No structured rows found for '{dept_query}' in {sel_year}.")
         except Exception as e:
@@ -255,7 +255,7 @@ with tab3:
             docs_data = docs_resp.json().get("documents", [])
             if docs_data:
                 docs_df = pd.DataFrame(docs_data)
-                st.dataframe(docs_df, use_container_width=True)
+                st.dataframe(docs_df, width="stretch")
             else:
                 st.info("No documents found in repository.")
     except Exception as e:

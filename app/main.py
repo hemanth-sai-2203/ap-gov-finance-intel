@@ -17,8 +17,8 @@ import logging
 from contextlib import asynccontextmanager
 from typing import Optional, List, Dict, Any
 
-from fastapi import FastAPI, Depends, HTTPException, Query
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi import FastAPI, Depends, HTTPException, Query, Header, Request
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
@@ -54,6 +54,13 @@ async def lifespan(app: FastAPI):
     Heavy models and connections are verified lazily or asynchronously.
     """
     logger.info("Initializing AP Government Finance Intelligence API (Fast Startup)...")
+    if settings.DATABASE_AUTO_CREATE:
+        try:
+            from app.db.session import engine, Base
+            Base.metadata.create_all(bind=engine)
+            logger.info("Database tables verified through the explicitly enabled auto-create setting.")
+        except Exception as exc:
+            logger.error("Database auto-create verification failed: %s", type(exc).__name__)
     yield
     logger.info("Shutting down AP Government Finance Intelligence API.")
 
@@ -67,11 +74,26 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=[origin.strip() for origin in settings.CORS_ORIGINS.split(",") if origin.strip()],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Accept", "X-Admin-Key"],
 )
+
+
+@app.middleware("http")
+async def limit_request_body(request: Request, call_next):
+    content_length = request.headers.get("content-length")
+    if content_length:
+        try:
+            if int(content_length) > settings.MAX_REQUEST_BODY_BYTES:
+                return JSONResponse(
+                    status_code=413,
+                    content={"detail": "Request body exceeds the configured size limit."},
+                )
+        except ValueError:
+            pass
+    return await call_next(request)
 
 UI_HTML_PATH = os.path.join(os.path.dirname(__file__), "ui", "index.html")
 
@@ -79,7 +101,7 @@ UI_HTML_PATH = os.path.join(os.path.dirname(__file__), "ui", "index.html")
 # ─── Pydantic Request & Response Models ────────────────────────────────────────
 
 class QueryRequest(BaseModel):
-    query: str = Field(..., description="Natural language question about AP budget, rules, or circulars", json_schema_extra={"example": "What is the procedure for Comprehensive Budget Release Order CBRO in 2026-27?"})
+    query: str = Field(..., min_length=1, max_length=4000, description="Natural language question about AP budget, rules, or circulars", json_schema_extra={"example": "What is the procedure for Comprehensive Budget Release Order CBRO in 2026-27?"})
     financial_year: Optional[str] = Field(None, description="Optional financial year filter (e.g. '2026-27', '2021')", json_schema_extra={"example": "2026-27"})
     category: Optional[str] = Field(None, description="Optional document category ('budget_speech', 'finance_manual', 'guidelines_circulars')")
     department: Optional[str] = Field(None, description="Optional department name")
@@ -87,7 +109,7 @@ class QueryRequest(BaseModel):
 
 
 class SearchRequest(BaseModel):
-    query: str = Field(..., description="Search keyword or phrase", json_schema_extra={"example": "Rythu Bharosa farmer welfare"})
+    query: str = Field(..., min_length=1, max_length=4000, description="Search keyword or phrase", json_schema_extra={"example": "Rythu Bharosa farmer welfare"})
     financial_year: Optional[str] = Field(None, description="Optional financial year filter")
     category: Optional[str] = Field(None, description="Optional category filter")
     alpha: float = Field(0.65, ge=0.0, le=1.0, description="Dense (1.0) vs Sparse BM25 (0.0) weighting")
@@ -109,8 +131,13 @@ def serve_portal_ui_alias():
     """Alias to access the Web Portal Interface."""
     return serve_portal_ui()
 
-@app.get("/health", tags=["System"])
-def health_check():
+@app.get("/health/live", tags=["System"])
+def health_live():
+    return {"status": "alive", "service": settings.PROJECT_NAME}
+
+
+@app.get("/health/ready", tags=["System"])
+def health_ready():
     """
     Live health check — actively probes Supabase PostgreSQL and Weaviate Cloud.
     Reports real connectivity status. Returns 'degraded' if either backend is down.
@@ -134,10 +161,10 @@ def health_check():
             "total_chunks": pg_check["chunk_count"]
         }
     else:
-        err = pg_check.get("error", "unknown error")
+        err = pg_check.get("error", "database unavailable")
         health["database"] = {
             "supabase_postgresql": "UNREACHABLE",
-            "error": err,
+            "error": type(err).__name__ if isinstance(err, BaseException) else "database connection failed",
             "action_required": "Log into Supabase dashboard and resume the project (free tier pauses after 1 week of inactivity)"
         }
         issues.append(f"Supabase PostgreSQL unreachable: {err[:120]}")
@@ -146,10 +173,11 @@ def health_check():
     try:
         from app.core.weaviate_client import get_weaviate_client, WEAVIATE_INDEX_NAME
         wv_client = get_weaviate_client(max_retries=1)
-        coll = wv_client.collections.get(WEAVIATE_INDEX_NAME)
-        agg = coll.aggregate.over_all(total_count=True)
-        wv_count = agg.total_count if agg else 0
-        wv_client.close()
+        try:
+            from app.core.weaviate_client import get_weaviate_collection_count
+            wv_count = get_weaviate_collection_count(wv_client)
+        finally:
+            wv_client.close()
         health["vector_store"] = {
             "weaviate_cloud": "connected",
             "total_vectors": wv_count,
@@ -159,11 +187,11 @@ def health_check():
     except Exception as wv_err:
         health["vector_store"] = {
             "weaviate_cloud": "UNREACHABLE",
-            "error": str(wv_err)[:200],
+            "error": type(wv_err).__name__,
             "fallback_active": "PostgreSQL full-text search (degraded quality)",
             "action_required": "Log into Weaviate Cloud console and resume the cluster (free tier pauses after inactivity)"
         }
-        issues.append(f"Weaviate Cloud unreachable: {str(wv_err)[:120]}")
+        issues.append(f"Weaviate Cloud unreachable: {type(wv_err).__name__}")
 
     if issues:
         health["status"] = "degraded"
@@ -179,8 +207,21 @@ def health_check():
     return health
 
 
+@app.get("/health", tags=["System"], include_in_schema=True)
+def health_check():
+    """Compatibility alias for the readiness endpoint."""
+    return health_ready()
+
+
+def require_admin(x_admin_key: Optional[str] = Header(None)):
+    if not settings.ADMIN_API_KEY:
+        raise HTTPException(status_code=503, detail="Administrative diagnostics are disabled.")
+    if x_admin_key != settings.ADMIN_API_KEY:
+        raise HTTPException(status_code=401, detail="Admin authentication required.")
+
+
 @app.get("/api/diagnostics", tags=["System"])
-def diagnostics():
+def diagnostics(_: None = Depends(require_admin)):
     """
     Full diagnostic report: connectivity, config presence, and service status.
     Use this when queries return empty results to identify the root cause.
@@ -196,23 +237,30 @@ def diagnostics():
     }
 
     pg_check = postgres_health_check()
-    diag["supabase_postgresql"] = pg_check
+    if pg_check["postgres_status"] == "ok":
+        diag["supabase_postgresql"] = pg_check
+    else:
+        diag["supabase_postgresql"] = {
+            "postgres_status": "error",
+            "document_count": 0,
+            "chunk_count": 0,
+        }
 
     try:
         from app.core.weaviate_client import get_weaviate_client, WEAVIATE_INDEX_NAME
         wv_client = get_weaviate_client(max_retries=1)
-        coll = wv_client.collections.get(WEAVIATE_INDEX_NAME)
-        agg = coll.aggregate.over_all(total_count=True)
+        from app.core.weaviate_client import get_weaviate_collection_count
+        object_count = get_weaviate_collection_count(wv_client)
         diag["weaviate_cloud"] = {
             "status": "connected",
             "collection": WEAVIATE_INDEX_NAME,
-            "total_objects": agg.total_count if agg else 0
+            "total_objects": object_count
         }
         wv_client.close()
     except Exception as wv_err:
         diag["weaviate_cloud"] = {
             "status": "error",
-            "error": str(wv_err),
+            "error": type(wv_err).__name__,
             "hint": "Weaviate Cloud free tier pauses after ~14 days inactivity. Resume at https://console.weaviate.cloud"
         }
 
@@ -242,17 +290,19 @@ def keepalive(db: Session = Depends(get_db)):
         db.execute(text("SELECT 1"))
         results["supabase"] = "active"
     except Exception as e:
-        results["supabase"] = f"error: {str(e)[:120]}"
+        results["supabase"] = f"error: {type(e).__name__}"
 
     try:
         from app.core.weaviate_client import get_weaviate_client, WEAVIATE_INDEX_NAME
         wv = get_weaviate_client(max_retries=1)
-        coll = wv.collections.get(WEAVIATE_INDEX_NAME)
-        agg = coll.aggregate.over_all(total_count=True)
-        results["weaviate"] = f"active ({agg.total_count} objects)"
-        wv.close()
+        try:
+            from app.core.weaviate_client import get_weaviate_collection_count
+            object_count = get_weaviate_collection_count(wv)
+            results["weaviate"] = f"active ({object_count} objects)"
+        finally:
+            wv.close()
     except Exception as e:
-        results["weaviate"] = f"error: {str(e)[:120]}"
+        results["weaviate"] = f"error: {type(e).__name__}"
 
     return results
 
@@ -298,8 +348,11 @@ def intelligence_query(request: QueryRequest, db: Session = Depends(get_db)):
         )
         return result
     except Exception as e:
-        logger.error(f"Intelligence query failed: {e}", exc_info=True)
-        raise HTTPException(status_code=500, detail=str(e))
+        logger.error("Intelligence query failed: %s", type(e).__name__)
+        raise HTTPException(
+            status_code=503,
+            detail="The intelligence service is temporarily unavailable.",
+        ) from e
 
 
 @app.post("/api/search", tags=["Search"])
@@ -323,14 +376,19 @@ def document_search(request: SearchRequest):
             "results": results
         }
     except Exception as e:
-        logger.error(f"Raw search failed: {e}", exc_info=True)
-        raise HTTPException(status_code=500, detail=str(e))
+        logger.error("Raw search failed: %s", type(e).__name__)
+        raise HTTPException(
+            status_code=503,
+            detail="Document search is temporarily unavailable.",
+        ) from e
 
 
 @app.get("/api/documents", tags=["Documents"])
 def list_documents(
     category: Optional[str] = Query(None, description="Filter by category ('budget_speech', 'finance_manual', 'guidelines_circulars')"),
     financial_year: Optional[str] = Query(None, description="Filter by financial year (e.g. '2026-27')"),
+    limit: int = Query(100, ge=1, le=1000),
+    offset: int = Query(0, ge=0),
     db: Session = Depends(get_db),
 ):
     """Lists all official government documents ingested into the platform."""
@@ -340,10 +398,14 @@ def list_documents(
     if financial_year:
         q = q.filter(DocumentModel.financial_year == financial_year)
 
-    docs = q.order_by(DocumentModel.id.asc()).all()
+    total = q.order_by(None).count()
+    docs = q.order_by(DocumentModel.id.asc()).offset(offset).limit(limit).all()
 
     return {
         "count": len(docs),
+        "total": total,
+        "limit": limit,
+        "offset": offset,
         "documents": [
             {
                 "id": d.id,

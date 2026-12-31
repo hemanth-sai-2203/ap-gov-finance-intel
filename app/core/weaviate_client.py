@@ -46,3 +46,18 @@ def get_weaviate_client(max_retries: int = 2, retry_delay: float = 0.5):
                 raise e
             time.sleep(retry_delay)
 
+
+def get_weaviate_collection_count(client=None) -> int:
+    """Return collection count using the v4 collection API and gRPC aggregate support."""
+    close_client = False
+    if client is None:
+        client = get_weaviate_client()
+        close_client = True
+    try:
+        collection = client.collections.get(WEAVIATE_INDEX_NAME)
+        aggregate = collection.aggregate.over_all(total_count=True)
+        return int(aggregate.total_count or 0)
+    finally:
+        if close_client:
+            client.close()
+

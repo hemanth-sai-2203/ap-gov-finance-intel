@@ -8,8 +8,14 @@ logger = logging.getLogger(__name__)
 
 DATABASE_URL = settings.DATABASE_URL
 if not DATABASE_URL:
-    logger.warning("DATABASE_URL is not set in environment. Using safe local fallback for server startup.")
-    DATABASE_URL = "sqlite:///./fallback.db"
+    if settings.ALLOW_SQLITE_FALLBACK:
+        logger.warning("DATABASE_URL is not set. SQLite fallback is explicitly enabled.")
+        DATABASE_URL = "sqlite:///./fallback.db"
+    else:
+        raise RuntimeError(
+            "DATABASE_URL is not configured. Set DATABASE_URL or explicitly set "
+            "ALLOW_SQLITE_FALLBACK=true for local development."
+        )
 
 # Ensure proper dialect prefix for SQLAlchemy (postgresql+psycopg2://)
 if DATABASE_URL.startswith("postgres://"):
@@ -30,15 +36,11 @@ try:
             max_overflow=10
         )
 except Exception as e:
-    logger.error(f"Failed to initialize PostgreSQL engine with ({e}). Retrying with default dialect...")
-    try:
-        raw_url = settings.DATABASE_URL or ""
-        if raw_url.startswith("postgres://"):
-            raw_url = raw_url.replace("postgres://", "postgresql://", 1)
-        engine = create_engine(raw_url, pool_pre_ping=True)
-    except Exception as e2:
-        logger.error(f"Failed to initialize database engine ({e2}). Falling back to SQLite.")
+    logger.error("Failed to initialize configured database engine: %s", type(e).__name__)
+    if DATABASE_URL.startswith("sqlite"):
         engine = create_engine("sqlite:///./fallback.db", connect_args={"check_same_thread": False})
+    else:
+        raise RuntimeError("Could not initialize the configured PostgreSQL database.") from e
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()

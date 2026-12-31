@@ -13,6 +13,32 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ap_gov_intelligence"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    ports:
+      - "7860:7860"
+    environment:
+      DATABASE_URL: "postgresql://postgres:${POSTGRES_PASSWORD:-password}@db:5432/ap_gov_intelligence"
+      DATABASE_AUTO_CREATE: "true"
+      WEAVIATE_URL: "${WEAVIATE_URL:-}"
+      WEAVIATE_API_KEY: "${WEAVIATE_API_KEY:-}"
+      WEAVIATE_INDEX_NAME: "${WEAVIATE_INDEX_NAME:-GovIntelDocument}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GOOGLE_API_KEY: "${GOOGLE_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-3.6-flash}"
+      USE_LOCAL_EMBEDDER: "${USE_LOCAL_EMBEDDER:-false}"
+      USE_LOCAL_RERANKER: "${USE_LOCAL_RERANKER:-false}"
+      CORS_ORIGINS: "${CORS_ORIGINS:-http://localhost:7860,http://127.0.0.1:7860}"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
 
 volumes:
   pgdata:

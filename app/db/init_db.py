@@ -23,6 +23,11 @@ logger = logging.getLogger(__name__)
 
 def reset_supabase_tables():
     """Truncates Supabase SQL tables and ensures schema tables exist."""
+    if os.getenv("CONFIRM_DATABASE_RESET", "").strip().lower() not in {"true", "1", "yes"}:
+        raise RuntimeError(
+            "Refusing destructive database reset. Set CONFIRM_DATABASE_RESET=true only "
+            "for an explicitly authorized disposable environment."
+        )
     from app.db.session import engine, Base
     from app.db.models import DocumentModel, DocumentChunkModel, FinancialRecordModel
 
@@ -47,6 +52,11 @@ def reset_supabase_tables():
 
 def reset_weaviate_collection():
     """Deletes old Weaviate collection and confirms it will be recreated fresh."""
+    if os.getenv("CONFIRM_DATABASE_RESET", "").strip().lower() not in {"true", "1", "yes"}:
+        raise RuntimeError(
+            "Refusing destructive Weaviate reset. Set CONFIRM_DATABASE_RESET=true only "
+            "for an explicitly authorized disposable environment."
+        )
     from app.core.weaviate_client import get_weaviate_client, WEAVIATE_INDEX_NAME
 
     logger.info("Connecting to Weaviate Cloud...")
