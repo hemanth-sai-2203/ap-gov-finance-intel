@@ -40,6 +40,12 @@ def ingest_pdf_document(
     """
     db: Session = SessionLocal()
     try:
+        if not file_path or not os.path.isfile(file_path):
+            raise ValueError("PDF file is missing or inaccessible.")
+        with open(file_path, "rb") as pdf_handle:
+            if pdf_handle.read(4) != b"%PDF":
+                raise ValueError("The source file is not a valid PDF.")
+
         # 1. Check existing document by URL or title
         existing_doc = None
         if source_url:
@@ -61,6 +67,8 @@ def ingest_pdf_document(
         else:
             doc = existing_doc
             doc.local_path = file_path
+        doc.status = "processing"
+        db.commit()
 
         logger.info(f"Ingesting Document ID {doc.id}: '{title}' ({financial_year_str})")
 
@@ -85,6 +93,8 @@ def ingest_pdf_document(
         # 3. Split and store chunks in Weaviate + Supabase
         chunks, _ = split_documents(doc_pages, chunk_size=2000, chunk_overlap=400)
         chunks_stored = store_document_chunks(doc.id, chunks, db=db)
+        if chunks_stored <= 0:
+            raise RuntimeError("No document chunks were persisted.")
         doc.total_chunks = chunks_stored
         doc.status = "processed"
         db.commit()
@@ -100,7 +110,14 @@ def ingest_pdf_document(
 
     except Exception as e:
         db.rollback()
-        logger.error(f"Error during document ingestion: {e}")
-        raise e
+        logger.error("Error during document ingestion: %s", type(e).__name__)
+        try:
+            doc = locals().get("doc")
+            if doc:
+                doc.status = "processing_failed"
+                db.commit()
+        except Exception:
+            db.rollback()
+        raise RuntimeError("Document ingestion failed.") from e
     finally:
         db.close()

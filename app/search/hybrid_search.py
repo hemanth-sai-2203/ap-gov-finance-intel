@@ -31,6 +31,11 @@ from app.search.reranker import rerank_candidates
 
 logger = logging.getLogger(__name__)
 
+CATEGORY_ALIASES = {
+    "guidelines_circulars": "circulars_memos",
+    "finance_manuals": "finance_manual",
+}
+
 
 def reciprocal_rank_fusion(
     result_lists: List[List[Dict[str, Any]]],
@@ -107,6 +112,8 @@ def hybrid_search(
     """
     close_client = False
     try:
+        if category in CATEGORY_ALIASES:
+            category = CATEGORY_ALIASES[category]
         if client is None:
             client = get_weaviate_client()
             close_client = True
@@ -137,6 +144,7 @@ def hybrid_search(
 
         # 3. Native Weaviate Hybrid Query
         t_weaviate_start = time.perf_counter()
+        filter_was_relaxed = False
         response = collection.query.hybrid(
             query=query,
             vector=query_vector,
@@ -157,28 +165,10 @@ def hybrid_search(
             ]
         )
 
-        # Fallback to unrestricted search if filter produced zero candidates
+        # Do not silently relax year/category filters. A filtered zero-result set is
+        # an explicit no-match, not evidence for another scope.
         if not response.objects and combined_filter is not None:
-            logger.info(f"Filtered search ({combined_filter}) returned 0 candidates. Falling back to open hybrid search...")
-            response = collection.query.hybrid(
-                query=query,
-                vector=query_vector,
-                alpha=alpha,
-                filters=None,
-                limit=candidate_pool_size,
-                return_metadata=MetadataQuery(score=True, distance=True),
-                return_properties=[
-                    "document_id",
-                    "supabase_chunk_id",
-                    "title",
-                    "category",
-                    "financial_year",
-                    "language",
-                    "page_number",
-                    "chunk_index",
-                    "content"
-                ]
-            )
+            logger.info(f"Filtered search ({combined_filter}) returned 0 candidates. No fallback is allowed.")
 
         weaviate_latency_ms = (time.perf_counter() - t_weaviate_start) * 1000.0
 
@@ -200,7 +190,9 @@ def hybrid_search(
                 "content": p.get("content"),
                 "score": float(score) if score is not None else 0.0,
                 "distance": distance,
-                "retrieval_method": "hybrid"
+                "retrieval_method": "hybrid",
+                "filter_relaxed": filter_was_relaxed,
+                "filter_applied": bool(combined_filter is not None),
             })
 
         logger.info(f"Hybrid candidate search retrieved {len(candidates)} candidates for: '{query[:60]}...'")

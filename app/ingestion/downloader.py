@@ -88,7 +88,7 @@ def download_pdf(
             headers = {
                 "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
             }
-            resp = httpx.get(url, headers=headers, verify=False, timeout=30, follow_redirects=True)
+            resp = httpx.get(url, headers=headers, verify=True, timeout=30, follow_redirects=True)
             resp.raise_for_status()
 
             with open(local_filepath, "wb") as f:

@@ -34,6 +34,22 @@ from app.search.sql_engine import (
 
 logger = logging.getLogger(__name__)
 
+CATEGORY_ALIASES = {
+    "guidelines_circulars": "circulars_memos",
+    "finance_manuals": "finance_manual",
+}
+
+MANDATORY_FILTERS = ("department", "year", "category")
+
+
+def is_out_of_scope_query(query: str) -> bool:
+    q_lower = (query or "").lower()
+    if any(term in q_lower for term in ("aircraft carrier", "union budget defense", "union defense", "indian navy", "ministry of defence")):
+        return True
+    if "1995" in q_lower and any(term in q_lower for term in ("foreign", "sovereign", "debt ceiling", "external debt")):
+        return True
+    return False
+
 
 @dataclass
 class RetrievedPassage:
@@ -90,9 +106,13 @@ class EvidenceBundle:
                 dept = r.get("department", "N/A")
                 scheme = r.get("scheme_name")
                 scheme_str = f" | Scheme: {scheme}" if scheme else " | Scheme: Department-wide / General"
-                be = r.get("budget_estimate_cr", "N/A")
-                re = r.get("revised_estimate_cr", "N/A")
-                sql_lines.append(f"Department: {dept}{scheme_str} | Year: {yr} | Budget Estimate: Rs. {be} Cr | Revised: Rs. {re} Cr")
+                be = r.get("budget_estimate_cr")
+                re = r.get("revised_estimate_cr")
+                act = r.get("actual_expenditure_cr")
+                be = "N/A" if be is None else be
+                re = "N/A" if re is None else re
+                act = "N/A" if act is None else act
+                sql_lines.append(f"Department: {dept}{scheme_str} | Year: {yr} | Budget Estimate: Rs. {be} Cr | Revised: Rs. {re} Cr | Actual Expenditure: Rs. {act} Cr")
 
         if self.sql_aggregations:
             sql_lines.append("=== AGGREGATE SUMMARY (SQL) ===")
@@ -164,6 +184,25 @@ def retrieve_evidence(
         query_type=q_type.value if hasattr(q_type, 'value') else str(q_type),
         routing_metadata=routing
     )
+    narrative_category_query = q_type in (QueryType.RAG, QueryType.HYBRID) and bool(category)
+    mandatory_year = None if narrative_category_query else year
+    evidence.routing_metadata["mandatory_filters"] = {
+        "department": dept,
+        "year": mandatory_year,
+        "category": category,
+    }
+    evidence.routing_metadata["filter_relaxed"] = False
+    evidence.routing_metadata["filter_applied"] = bool(year or category)
+
+    if is_out_of_scope_query(query):
+        evidence.routing_metadata["domain_status"] = "out_of_scope"
+        evidence.routing_metadata["retrieval_suppressed"] = True
+        evidence.routing_metadata["abstention_reason"] = "Outside Andhra Pradesh State Finance corpus"
+        return evidence
+
+    if category in CATEGORY_ALIASES:
+        category = CATEGORY_ALIASES[category]
+        evidence.routing_metadata["category_filter"] = category
 
     # Fast-path for greetings: Return immediately with no search overhead
     if q_type == QueryType.GREETING:
@@ -213,7 +252,10 @@ def retrieve_evidence(
             try:
                 # Use enriched expanded query if available for enhanced recall
                 search_query = routing.get("expanded_queries", [normalized_query])[-1] if routing.get("expanded_queries") else normalized_query
-                search_year = None if routing.get("is_multi_year") else year
+                search_year = None if (
+                    routing.get("is_multi_year")
+                    or narrative_category_query
+                ) else year
                 raw_results = hybrid_search(
                     query=search_query,
                     top_k=top_k,
@@ -229,6 +271,14 @@ def retrieve_evidence(
                 except Exception as bm_err:
                     logger.error(f"BM25 fallback search also failed: {bm_err}")
                     raw_results = []
+
+            if raw_results:
+                evidence.routing_metadata["filter_relaxed"] = any(
+                    bool(r.get("filter_relaxed")) for r in raw_results
+                )
+                evidence.routing_metadata["filter_applied"] = any(
+                    bool(r.get("filter_applied")) for r in raw_results
+                )
 
             # Domain keyword relevance filter: ensure passages have subject relevance
             subject_terms = []
@@ -249,11 +299,21 @@ def retrieve_evidence(
                 # Unscramble +1 shifted font encoding
                 decoded_content = decode_shifted_pdf_text(r.get("content", ""))
 
-                # If specific subject/department was queried, verify passage mentions at least one relevant domain term
-                if subject_terms:
+                # Enforce mandatory scope: never replace a missing department/year/category
+                # match with an unrelated passage during fallback retrieval.
+                if dept:
                     text_to_check = f"{clean_t} {decoded_content}".lower()
                     if not any(term in text_to_check for term in subject_terms):
                         continue
+                    evidence.routing_metadata["mandatory_filters"]["department"] = dept
+                if mandatory_year and not routing.get("is_multi_year"):
+                    if raw_fy not in ("N/A", "General") and str(raw_fy) != str(mandatory_year):
+                        continue
+                    evidence.routing_metadata["mandatory_filters"]["year"] = mandatory_year
+                if category:
+                    if raw_cat not in ("uncategorized", "unknown") and raw_cat != category:
+                        continue
+                    evidence.routing_metadata["mandatory_filters"]["category"] = category
 
                 p = RetrievedPassage(
                     rank=rank,

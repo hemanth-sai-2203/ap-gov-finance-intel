@@ -1,6 +1,7 @@
 import fitz  # PyMuPDF
 import pdfplumber
 import logging
+import os
 import re
 from typing import List, Dict, Any, Tuple
 
@@ -57,6 +58,56 @@ def extract_tables_from_pdf(pdf_path: str) -> List[Dict[str, Any]]:
                     })
                     
     return extracted_tables
+
+
+def extract_tables_from_pages(pdf_path: str, page_numbers: List[int]) -> Dict[str, Any]:
+    """
+    Extract tables from selected 1-indexed pages using the project's existing
+    pdfplumber-based table parser.
+
+    Returns page-level availability and extraction diagnostics for benchmark
+    reconciliation. This function does not modify PDFs or database records.
+    """
+    result = {
+        "extraction_method": "pdfplumber",
+        "available": False,
+        "reason": None,
+        "tables": [],
+        "pages_requested": sorted(set(page_numbers)),
+    }
+    if not os.path.exists(pdf_path):
+        result["reason"] = "SOURCE_EVIDENCE_NOT_FOUND: local PDF is missing."
+        return result
+
+    try:
+        with pdfplumber.open(pdf_path) as pdf:
+            result["available"] = True
+            for page_number in sorted(set(page_numbers)):
+                if page_number < 1 or page_number > len(pdf.pages):
+                    continue
+                for table_index, table in enumerate(pdf.pages[page_number - 1].extract_tables()):
+                    if not table:
+                        continue
+                    cleaned_rows = []
+                    for row in table:
+                        cleaned_row = [
+                            str(cell).strip() if cell is not None else ""
+                            for cell in row
+                        ]
+                        if any(cleaned_row):
+                            cleaned_rows.append(cleaned_row)
+                    if cleaned_rows:
+                        result["tables"].append({
+                            "page_number": page_number,
+                            "table_index": table_index + 1,
+                            "rows": cleaned_rows,
+                        })
+            if not result["tables"]:
+                result["reason"] = "TABLE_EXTRACTION_FAILED: no structured tables detected on selected pages."
+    except Exception as exc:
+        result["available"] = False
+        result["reason"] = f"TABLE_EXTRACTION_FAILED: {type(exc).__name__}"
+    return result
 
 def parse_budget_allocation_rows(table_data: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """

@@ -10,10 +10,11 @@ Phase 3: Generation Pipeline
 """
 import os
 import logging
+import re
 from typing import Dict, Any, Optional, List
 import httpx
 from app.core.config import settings
-from app.search.engine import EvidenceBundle, retrieve_evidence
+from app.search.engine import EvidenceBundle, retrieve_evidence, is_out_of_scope_query
 from app.core.text_decoder import decode_shifted_pdf_text, sanitize_display_title
 
 logger = logging.getLogger(__name__)
@@ -66,7 +67,18 @@ Concise paragraph noting background context from the official publication, bound
 
 
 def call_gemini_api(prompt: str, model_name: str = "gemini-3-flash-preview") -> str:
-    """Calls Gemini REST API via httpx with low temperature and anti-hallucination prompt."""
+    """
+    Calls Gemini REST API via httpx with low temperature and anti-hallucination prompt.
+
+    Intended order:
+    1. gemini-flash-lite-latest for low latency/cost first.
+    2. gemini-flash-latest as the general flash fallback.
+    3. The caller-selected model for compatibility.
+    4. Known legacy/primary candidates for deployment compatibility.
+
+    This ordering reduces timeout/cost exposure but may change answer quality.
+    Each candidate has a 12-second timeout. The policy is sequential, not parallel.
+    """
     global _LAST_SUCCESSFUL_MODEL
     api_key = (settings.GEMINI_API_KEY or settings.GOOGLE_API_KEY or "").strip()
     if not api_key:
@@ -74,9 +86,9 @@ def call_gemini_api(prompt: str, model_name: str = "gemini-3-flash-preview") -> 
 
     # Order models by live verified responsiveness & speed
     candidate_models = [
-        model_name,
         "gemini-flash-lite-latest",
         "gemini-flash-latest",
+        model_name,
         "gemini-3.6-flash",
         "gemini-3.5-flash",
         "gemini-2.5-pro"
@@ -91,7 +103,7 @@ def call_gemini_api(prompt: str, model_name: str = "gemini-3-flash-preview") -> 
 
     last_error = None
     for m in models_to_try:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={api_key}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
 
         payload = {
             "system_instruction": {
@@ -194,12 +206,14 @@ def build_deterministic_briefing(query: str, evidence: EvidenceBundle) -> str:
             scheme_item = r.get("scheme_name")
             be = r.get("budget_estimate_cr")
             re = r.get("revised_estimate_cr")
+            act = r.get("actual_expenditure_cr")
             be_str = f"₹{be:,.2f} Cr" if be is not None else "N/A"
             re_str = f" | Revised: ₹{re:,.2f} Cr" if re is not None else ""
+            act_str = f" | Actual: ₹{act:,.2f} Cr" if act is not None else ""
             if scheme_item and scheme_item != "General Departmental Allocation":
-                lines.append(f"  * **{scheme_item} ({yr}):** Allocation: {be_str}{re_str} [Source: {dept or 'State'} Budget Record, {yr}]")
+                lines.append(f"  * **{scheme_item} ({yr}):** Allocation: {be_str}{re_str}{act_str} [Source: {dept or 'State'} Budget Record, {yr}]")
             elif dept:
-                lines.append(f"  * **{dept} ({yr}):** Department Budget Estimate: {be_str}{re_str} [Source: {dept} Financial Record, {yr}]")
+                lines.append(f"  * **{dept} ({yr}):** Department Budget Estimate: {be_str}{re_str}{act_str} [Source: {dept} Financial Record, {yr}]")
             else:
                 lines.append(f"  * **Financial Year {yr}:** Total Allocation: {be_str} [Source: Annual Financial Statement, {yr}]")
         findings_added = True
@@ -225,6 +239,79 @@ def build_deterministic_briefing(query: str, evidence: EvidenceBundle) -> str:
 
     return "\n".join(lines)
 
+
+def _normalized_support_text(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", (value or "").lower()).strip()
+
+
+def _financial_value_variants(value: Any) -> List[str]:
+    if value is None:
+        return []
+    try:
+        numeric = float(value)
+    except (TypeError, ValueError):
+        return []
+
+    variants = {
+        f"{numeric:.2f}",
+        f"{numeric:,.2f}",
+        str(numeric),
+        str(int(numeric)) if numeric.is_integer() else "",
+    }
+    return [v.strip() for v in variants if v.strip()]
+
+
+def _source_label_matches(answer_lower: str, citation: Dict[str, Any]) -> bool:
+    label = _normalized_support_text(str(citation.get("citation_label") or ""))
+    title = _normalized_support_text(str(citation.get("title") or citation.get("document") or ""))
+    answer_normalized = _normalized_support_text(answer_lower)
+    if label and label in answer_normalized:
+        return True
+    if title and title in answer_normalized:
+        return True
+
+    title_words = [word for word in title.split() if len(word) >= 5]
+    return bool(title_words and all(word in answer_normalized for word in title_words[:2]))
+
+
+def filter_supported_citations(answer_text: str, citations: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """
+    Keep citations that are explicitly named by the answer or supported by a
+    matching exact SQL financial value. This is deliberately bounded: it does
+    not infer claim-level semantic support.
+    """
+    answer_lower = (answer_text or "").lower()
+    supported = []
+    for citation in citations:
+        if citation.get("page_number") != "SQL Data":
+            if _source_label_matches(answer_lower, citation):
+                supported.append(citation)
+            continue
+
+        fields = citation.get("financial_fields") or {}
+        department = str(fields.get("department") or "")
+        year = str(citation.get("financial_year") or "")
+
+        department_named = bool(department and department.lower() in answer_lower)
+        year_named = bool(year and year in answer_lower)
+        label_named = bool(citation.get("citation_label") and
+                           _normalized_support_text(str(citation.get("citation_label"))) in
+                           _normalized_support_text(answer_lower))
+
+        matching_value = False
+        for field_name in ("budget_estimate_cr", "revised_estimate_cr", "actual_expenditure_cr"):
+            for variant in _financial_value_variants(fields.get(field_name)):
+                if variant.lower() in answer_lower:
+                    matching_value = True
+                    break
+            if matching_value:
+                break
+
+        if matching_value and department_named and year_named:
+            supported.append(citation)
+        elif label_named and department_named and year_named:
+            supported.append(citation)
+    return supported
 
 
 
@@ -268,7 +355,27 @@ def generate_answer(
             "model_used": "greeting_handler"
         }
 
+    if (
+        getattr(evidence, "routing_metadata", {}).get("domain_status") == "out_of_scope"
+        or is_out_of_scope_query(query)
+    ):
+        return {
+            "query": query,
+            "answer": build_deterministic_briefing(query, evidence),
+            "citations": [],
+            "evidence_bundle": evidence.to_dict(),
+            "model_used": "domain_abstention"
+        }
+
     if not evidence.passages and not evidence.sql_records and not evidence.sql_aggregations:
+        if is_out_of_scope_query(query):
+            return {
+                "query": query,
+                "answer": build_deterministic_briefing(query, evidence),
+                "citations": [],
+                "evidence_bundle": evidence.to_dict(),
+                "model_used": "domain_abstention"
+            }
         return {
             "query": query,
             "answer": "No relevant records or policy documents were found in the Andhra Pradesh Finance Intelligence database for your query. Please verify if the relevant financial year or document has been ingested.",
@@ -328,13 +435,30 @@ Please synthesize a comprehensive, highly accurate response strictly grounded in
             if dept:
                 be = r.get("budget_estimate_cr")
                 re = r.get("revised_estimate_cr")
-                excerpt = f"Department: {dept} | Budget Estimate: ₹{be} Cr" + (f" | Revised Estimate: ₹{re} Cr" if re else "")
+                act = r.get("actual_expenditure_cr")
+                excerpt = f"Department: {dept} | Budget Estimate: ₹{be} Cr" + (f" | Revised Estimate: ₹{re} Cr" if re is not None else "") + (f" | Actual Expenditure: ₹{act} Cr" if act is not None else "")
                 cite_label = f"[Source: {dept} Financial Record, {r.get('financial_year')}]"
+                financial_fields = {
+                    "department": dept,
+                    "budget_estimate_cr": be,
+                    "revised_estimate_cr": re,
+                    "actual_expenditure_cr": act,
+                }
             else:
                 be = r.get("budget_estimate_cr")
+                re = r.get("revised_estimate_cr")
+                act = r.get("actual_expenditure_cr")
                 be_txt = f"₹{be:,.2f} Cr" if be is not None else "N/A"
-                excerpt = f"Financial Year: {r.get('financial_year')} | Total Budget: {be_txt}"
+                re_txt = f" | Revised Estimate: ₹{re:,.2f} Cr" if re is not None else ""
+                act_txt = f" | Actual Expenditure: ₹{act:,.2f} Cr" if act is not None else ""
+                excerpt = f"Financial Year: {r.get('financial_year')} | Total Budget: {be_txt}{re_txt}{act_txt}"
                 cite_label = f"[Source: {clean_title}, {r.get('financial_year')}]"
+                financial_fields = {
+                    "department": None,
+                    "budget_estimate_cr": be,
+                    "revised_estimate_cr": re,
+                    "actual_expenditure_cr": act,
+                }
 
             citations.append({
                 "title": clean_title,
@@ -347,7 +471,8 @@ Please synthesize a comprehensive, highly accurate response strictly grounded in
                 "content": excerpt,
                 "relevance_score": 1.0,
                 "source_url": r.get("source_url"),
-                "citation_label": cite_label
+                "citation_label": cite_label,
+                "financial_fields": financial_fields
             })
 
     try:
@@ -358,6 +483,8 @@ Please synthesize a comprehensive, highly accurate response strictly grounded in
         logger.warning(f"LLM API synthesis unavailable or timed out ({e}). Engaging deterministic analyst briefing...")
         answer_text = build_deterministic_briefing(query, evidence)
         model_used = "deterministic_analyst_briefing"
+
+    citations = filter_supported_citations(answer_text, citations)
 
     return {
         "query": query,

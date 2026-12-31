@@ -20,6 +20,10 @@ def get_department_search_terms(department_name: str) -> List[str]:
     if not department_name:
         return []
     d_low = department_name.lower().strip()
+    if d_low in ("higher education", "higher education department"):
+        return ["Higher Education"]
+    if d_low in ("school education", "school education department", "education", "education department"):
+        return ["School Education"]
     if "health" in d_low or "medical" in d_low:
         return ["Health"]
     if "transport" in d_low or "roads" in d_low or "r&b" in d_low:
@@ -32,10 +36,6 @@ def get_department_search_terms(department_name: str) -> List[str]:
         return ["Municipal"]
     if "panchayat" in d_low or "rural" in d_low:
         return ["Panchayat", "Rural Development"]
-    if "higher education" in d_low:
-        return ["Higher Education"]
-    if "school education" in d_low or ("education" in d_low and "higher" not in d_low):
-        return ["School Education", "Education"]
     if "energy" in d_low:
         return ["Energy"]
     if "social welfare" in d_low:

@@ -14,6 +14,11 @@ from app.core.weaviate_client import get_weaviate_client, WEAVIATE_INDEX_NAME
 
 logger = logging.getLogger(__name__)
 
+CATEGORY_ALIASES = {
+    "guidelines_circulars": "circulars_memos",
+    "finance_manuals": "finance_manual",
+}
+
 
 def bm25_search(
     query: str,
@@ -41,6 +46,8 @@ def bm25_search(
         close_client = True
 
     try:
+        if category in CATEGORY_ALIASES:
+            category = CATEGORY_ALIASES[category]
         collection = client.collections.get(WEAVIATE_INDEX_NAME)
 
         # 1. Build metadata filters if specified
@@ -93,7 +100,9 @@ def bm25_search(
                 "content": p.get("content"),
                 "score": float(bm25_score),
                 "bm25_score": float(bm25_score),
-                "retrieval_method": "bm25"
+                "retrieval_method": "bm25",
+                "filter_relaxed": False,
+                "filter_applied": bool(financial_year or category)
             })
 
         logger.info(f"BM25 search returned {len(results)} results for query: '{query[:60]}...'")

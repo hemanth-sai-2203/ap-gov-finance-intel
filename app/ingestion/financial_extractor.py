@@ -197,6 +197,59 @@ def extract_financial_data_from_pdf(
     return records
 
 
+def extract_and_store_financial_records(
+    document_id: int,
+    db: Optional[Session] = None
+) -> int:
+    """Extract and reconcile financial records for one document without clearing other documents."""
+    close_db = False
+    if db is None:
+        db = SessionLocal()
+        close_db = True
+
+    try:
+        doc = db.query(DocumentModel).filter(DocumentModel.id == document_id).first()
+        if not doc:
+            raise ValueError("Document not found for financial record extraction.")
+        if not doc.local_path or not os.path.exists(doc.local_path):
+            return 0
+
+        records = extract_financial_data_from_pdf(
+            pdf_path=doc.local_path,
+            financial_year=doc.financial_year or "N/A",
+            document_id=doc.id,
+        )
+
+        db.query(FinancialRecordModel).filter(
+            FinancialRecordModel.source_document_id == doc.id
+        ).delete()
+
+        db_objects = [
+            FinancialRecordModel(
+                financial_year=record["financial_year"],
+                department=record["department"],
+                scheme_name=record["scheme_name"],
+                head_of_account=None,
+                budget_estimate_cr=record["budget_estimate_cr"],
+                revised_estimate_cr=record["revised_estimate_cr"],
+                actual_expenditure_cr=record["actual_expenditure_cr"],
+                source_document_id=record["source_document_id"],
+                extra_details=record["extra_details"],
+            )
+            for record in records
+        ]
+        if db_objects:
+            db.bulk_save_objects(db_objects)
+        db.commit()
+        return len(db_objects)
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        if close_db:
+            db.close()
+
+
 def run_full_financial_extraction(db: Optional[Session] = None) -> int:
     """
     Extracts and stores structured financial records across all ingested documents.
@@ -212,11 +265,6 @@ def run_full_financial_extraction(db: Optional[Session] = None) -> int:
         # Get all budget speech documents from database
         docs = db.query(DocumentModel).filter(DocumentModel.category == "budget_speech").all()
         logger.info(f"Found {len(docs)} budget speech documents in database for structured extraction.")
-
-        # Clear existing records to allow clean idempotency
-        db.query(FinancialRecordModel).delete()
-        db.commit()
-        logger.info("Cleared existing financial_records table.")
 
         for doc in docs:
             if not doc.local_path or not os.path.exists(doc.local_path):
@@ -243,6 +291,10 @@ def run_full_financial_extraction(db: Optional[Session] = None) -> int:
                 for r in records
             ]
 
+            db.query(FinancialRecordModel).filter(
+                FinancialRecordModel.source_document_id == doc.id
+            ).delete()
+            db.commit()
             if db_objects:
                 db.bulk_save_objects(db_objects)
                 db.commit()

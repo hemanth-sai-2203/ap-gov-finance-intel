@@ -115,8 +115,8 @@ def run_phase4_validation():
     # 1. Preflight connection verification
     wv_client = get_weaviate_client(max_retries=2)
     try:
-        col = wv_client.collections.get(settings.WEAVIATE_INDEX_NAME)
-        count = col.aggregate.over_all(total_count=True).total_count
+        from app.core.weaviate_client import get_weaviate_collection_count
+        count = get_weaviate_collection_count(wv_client)
         print(f"[OK] Weaviate Cloud connected successfully ({count} objects in collection '{settings.WEAVIATE_INDEX_NAME}')")
     finally:
         wv_client.close()

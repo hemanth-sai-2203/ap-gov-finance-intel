@@ -96,16 +96,7 @@ def postgres_hybrid_search(
         rows = q.all()
 
         if not rows and (financial_year or category):
-            # Relax filters if no results with constraints
-            logger.info("PostgreSQL fallback: No results with filters — retrying without year/category constraints.")
-            q2 = (
-                db.query(DocumentChunkModel, DocumentModel)
-                .join(DocumentModel, DocumentChunkModel.document_id == DocumentModel.id)
-            )
-            if conditions:
-                q2 = q2.filter(or_(*conditions))
-            q2 = q2.limit(candidate_pool_size)
-            rows = q2.all()
+            logger.info("PostgreSQL fallback: No results with filters; filter relaxation is disabled.")
 
         candidates = []
         for chunk, doc in rows:
@@ -130,7 +121,9 @@ def postgres_hybrid_search(
                 "score": simple_score,
                 "rerank_score": simple_score,
                 "source_url": doc.source_url if doc else None,
-                "retrieval_method": "postgres_fulltext_fallback"
+                "retrieval_method": "postgres_fulltext_fallback",
+                "filter_relaxed": False,
+                "filter_applied": bool(financial_year or category)
             })
 
         logger.warning(
@@ -181,7 +174,7 @@ def postgres_health_check() -> Dict[str, Any]:
     except Exception as e:
         return {
             "postgres_status": "error",
-            "error": str(e),
+            "error": type(e).__name__,
             "document_count": 0,
             "chunk_count": 0
         }

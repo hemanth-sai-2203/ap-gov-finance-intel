@@ -141,6 +141,33 @@ class RAGEvaluator:
         target_doc = (entry.get("source_document") or "").lower().strip()
         target_page = entry.get("expected_page")
 
+        # Phase 3C validated benchmarks must use exact chunk labels.
+        # Entries with NEEDS_REVIEW, REJECTED or missing chunk IDs are
+        # excluded rather than promoted through document/page fallback.
+        if "validation_status" in entry:
+            if entry.get("validation_status") != "VERIFIED":
+                return {
+                    "hit": None,
+                    "first_relevant_rank": None,
+                    "recall_at_k": None,
+                    "precision_at_k": None,
+                    "mrr": None,
+                    "ndcg": None,
+                    "evaluated": False,
+                    "match_type": "skipped_unverified"
+                }
+            if is_answerable and not gt_chunk_ids:
+                return {
+                    "hit": None,
+                    "first_relevant_rank": None,
+                    "recall_at_k": None,
+                    "precision_at_k": None,
+                    "mrr": None,
+                    "ndcg": None,
+                    "evaluated": False,
+                    "match_type": "skipped_missing_chunk_ground_truth"
+                }
+
         if not is_answerable or (not gt_chunk_ids and not target_doc):
             return {
                 "hit": None,

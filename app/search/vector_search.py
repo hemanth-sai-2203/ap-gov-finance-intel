@@ -9,6 +9,11 @@ from app.ingestion.embedder import embed_texts
 
 logger = logging.getLogger(__name__)
 
+CATEGORY_ALIASES = {
+    "guidelines_circulars": "circulars_memos",
+    "finance_manuals": "finance_manual",
+}
+
 
 class VectorSearchError(RuntimeError):
     """Raised when Weaviate vector search encounters an internal or connection failure."""
@@ -39,6 +44,8 @@ def vector_search(
     """
     close_client = False
     try:
+        if category in CATEGORY_ALIASES:
+            category = CATEGORY_ALIASES[category]
         if client is None:
             client = get_weaviate_client()
             close_client = True
