@@ -89,6 +89,15 @@ class TestFastAPIEndpoints(unittest.TestCase):
         self.assertNotIn("100% Evidence Grounded", html)
         self.assertIn("Live official publications", html)
 
+    def test_ui_retries_transient_service_errors(self):
+        """Verify the browser UI retries cold-start and upstream 502/503/504 failures."""
+        r = self.client.get("/")
+        self.assertEqual(r.status_code, 200)
+        html = r.text
+        self.assertIn("fetchQueryWithWakeRetry", html)
+        self.assertIn("502, 503, 504", html)
+        self.assertIn("Waking services, retrying inquiry", html)
+
     def test_ui_alias_endpoint(self):
         """Verify GET /ui returns the Portal UI HTML."""
         r = self.client.get("/ui")

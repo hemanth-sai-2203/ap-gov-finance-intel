@@ -1042,7 +1042,7 @@
           <div class="status-card-title">⚡ FastAPI Backend Server</div>
           <div class="status-pill" id="api-status">Active</div>
         </div>
-        <div class="meta-row"><span class="meta-key">API Base</span><span class="meta-val">http://localhost:8000</span></div>
+        <div class="meta-row"><span class="meta-key">API Base</span><span class="meta-val" id="api-base-url">—</span></div>
         <div class="meta-row"><span class="meta-key">Protocol</span><span class="meta-val">REST + JSON</span></div>
       </div>
       <div class="status-card">
@@ -1163,6 +1163,41 @@
     });
   }
 
+  async function fetchQueryWithWakeRetry(query, year, typingId) {
+    const transientStatuses = new Set([502, 503, 504]);
+    const delays = [3000, 7000];
+
+    for (let attempt = 0; attempt <= delays.length; attempt++) {
+      if (attempt > 0) {
+        const indicator = document.getElementById(typingId);
+        if (indicator) {
+          indicator.querySelector('.msg-bubble').innerHTML =
+            `<div style="font-size:12px;color:#64748B;">Waking services, retrying inquiry (${attempt}/${delays.length + 1})…</div>`;
+        }
+        await new Promise(resolve => setTimeout(resolve, delays[attempt - 1]));
+      }
+
+      try {
+        const res = await fetch(`${API}/api/query`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            query,
+            financial_year: year || null,
+            top_k: 5
+          })
+        });
+
+        if (res.ok || !transientStatuses.has(res.status)) return res;
+        if (attempt === delays.length) return res;
+      } catch (err) {
+        if (attempt === delays.length) throw err;
+      }
+    }
+
+    throw new Error('Unable to contact the intelligence service.');
+  }
+
   async function sendMessage() {
     if (isLoading) return;
     const input = document.getElementById('chat-input');
@@ -1202,15 +1237,7 @@
     const year = document.getElementById('filter-year').value;
 
     try {
-      const res = await fetch(`${API}/api/query`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          query,
-          financial_year: year || null,
-          top_k: 5
-        })
-      });
+      const res = await fetchQueryWithWakeRetry(query, year, typingId);
 
       if (!res.ok) {
         const errJson = await res.json().catch(() => ({}));
@@ -1491,6 +1518,8 @@
 
   /* ────── STATUS REFRESH ────── */
   async function refreshStatus() {
+    const apiBaseElement = document.getElementById('api-base-url');
+    if (apiBaseElement) apiBaseElement.textContent = API;
     try {
       const res = await fetch(`${API}/health/ready`);
       const data = await res.json();
