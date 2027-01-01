@@ -31,16 +31,15 @@ def _embed_via_hf_api(texts: List[str], model_name: str = DEFAULT_MODEL_NAME) ->
     if token:
         headers["Authorization"] = f"Bearer {token}"
 
-    # Standard HF Inference endpoints
+    # Use one canonical endpoint with a short timeout. Multiple legacy endpoints
+    # compound latency and can push constrained web requests past proxy limits.
     endpoints = [
         f"https://router.huggingface.co/hf-inference/models/{model_name}",
-        f"https://api-inference.huggingface.co/pipeline/feature-extraction/{model_name}",
-        f"https://api-inference.huggingface.co/models/{model_name}",
     ]
 
     for url in endpoints:
         try:
-            with httpx.Client(timeout=10.0) as client:
+            with httpx.Client(timeout=5.0) as client:
                 response = client.post(
                     url,
                     headers=headers,
