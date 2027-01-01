@@ -33,6 +33,9 @@ class TestEmbedderSafety(unittest.TestCase):
             "Comprehensive Budget Release Order guidelines and circulars."
         ]
         self.expected_dim = settings.EMBEDDING_DIMENSION  # 768
+        self.fallback_patcher = patch.object(settings, "ALLOW_LOCAL_EMBEDDER_FALLBACK", True)
+        self.fallback_patcher.start()
+        self.addCleanup(self.fallback_patcher.stop)
 
     def test_empty_input(self):
         """Verify empty input texts list returns empty list immediately."""
@@ -67,6 +70,17 @@ class TestEmbedderSafety(unittest.TestCase):
         self.assertEqual(len(vecs[0]), self.expected_dim)
         self.assertEqual(vecs[0][0], 0.5)
         mock_model.encode.assert_called_once()
+
+    @patch("app.ingestion.embedder._embed_via_hf_api")
+    @patch("app.ingestion.embedder.get_embedding_model")
+    def test_disabled_local_fallback_does_not_load_model(self, mock_get_local, mock_hf_api):
+        """Constrained deployments must not load PyTorch/SentenceTransformer after remote failure."""
+        mock_hf_api.return_value = None
+        with patch.object(settings, "ALLOW_LOCAL_EMBEDDER_FALLBACK", False):
+            with patch.object(settings, "USE_LOCAL_EMBEDDER", False):
+                with self.assertRaises(EmbeddingGenerationError):
+                    embed_texts(self.sample_texts)
+        mock_get_local.assert_not_called()
 
     @patch("app.ingestion.embedder._embed_via_hf_api")
     @patch("app.ingestion.embedder.get_embedding_model")

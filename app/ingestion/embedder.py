@@ -113,23 +113,26 @@ def embed_texts(texts: List[str], model_name: str = DEFAULT_MODEL_NAME) -> List[
         except Exception as e:
             logger.warning(f"Remote HF API call failed ({e}). Attempting local fallback.")
 
-    # 2. Fallback to local SentenceTransformer if installed and available
-    model = get_embedding_model(model_name)
-    if model is not None:
-        try:
-            logger.info(f"Generating local embeddings for {len(texts)} chunks...")
-            vectors = model.encode(
-                texts,
-                batch_size=128,
-                show_progress_bar=False,
-                normalize_embeddings=True
-            )
-            vec_list = vectors.tolist()
-            if len(vec_list) == len(texts) and all(len(v) == settings.EMBEDDING_DIMENSION for v in vec_list):
-                return vec_list
-            logger.warning("Local SentenceTransformer returned vectors with invalid dimensions.")
-        except Exception as e:
-            logger.error(f"Local SentenceTransformer encoding failed: {e}")
+    # 2. Local fallback is opt-in because loading PyTorch/SentenceTransformer
+    # can exceed memory limits on constrained web-service instances.
+    allow_local_fallback = settings.USE_LOCAL_EMBEDDER or settings.ALLOW_LOCAL_EMBEDDER_FALLBACK
+    if allow_local_fallback:
+        model = get_embedding_model(model_name)
+        if model is not None:
+            try:
+                logger.info(f"Generating local embeddings for {len(texts)} chunks...")
+                vectors = model.encode(
+                    texts,
+                    batch_size=128,
+                    show_progress_bar=False,
+                    normalize_embeddings=True
+                )
+                vec_list = vectors.tolist()
+                if len(vec_list) == len(texts) and all(len(v) == settings.EMBEDDING_DIMENSION for v in vec_list):
+                    return vec_list
+                logger.warning("Local SentenceTransformer returned vectors with invalid dimensions.")
+            except Exception as e:
+                logger.error(f"Local SentenceTransformer encoding failed: {e}")
 
     # 3. Explicit exception — NEVER return silent zero-vectors to prevent vector store corruption
     err_msg = (

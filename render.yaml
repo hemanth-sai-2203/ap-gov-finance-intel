@@ -21,3 +21,9 @@ services:
         value: "false"
       - key: USE_LOCAL_RERANKER
         value: "false"
+      - key: ALLOW_LOCAL_EMBEDDER_FALLBACK
+        value: "false"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: MKL_NUM_THREADS
+        value: "1"

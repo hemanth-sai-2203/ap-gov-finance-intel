@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     HF_TOKEN: Optional[str] = None
     HUGGINGFACE_API_KEY: Optional[str] = None
     USE_LOCAL_EMBEDDER: bool = False
+    ALLOW_LOCAL_EMBEDDER_FALLBACK: bool = False
     USE_LOCAL_RERANKER: bool = False
     
     GEMINI_API_KEY: Optional[str] = None
